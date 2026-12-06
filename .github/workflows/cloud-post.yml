@@ -1,0 +1,45 @@
+name: Cloud poster (Buffer)
+
+# Every 30 minutes: hands the queued posts (R2 bucket, folder queue/pending) over to Buffer - no laptop, no approval.
+# The review bot on the laptop only FILLS the queue (days ahead); this job posts, even when the laptop is off.
+# Secrets (Settings > Secrets and variables > Actions): BUFFER_API_KEY, BUFFER_API_KEY_SISTER, R2_ENDPOINT, R2_ACCESS_KEY_ID,
+# R2_SECRET_ACCESS_KEY, R2_BUCKET, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Without them the job does nothing.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would be scheduled"
+        type: boolean
+        default: false
+
+concurrency:
+  group: cloud-post
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the S3 client
+        run: npm install --no-save --no-audit --no-fund @aws-sdk/client-s3
+      - name: Schedule the due posts in Buffer
+        run: node scripts/cloud-post.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_API_KEY_SISTER: ${{ secrets.BUFFER_API_KEY_SISTER }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

@@ -1,0 +1,61 @@
+name: Monthly Minefield research (Claude)
+
+# Once a month Claude (with web search) comes up with new Minefield question types that cannot be computed from the player table,
+# a second Claude run checks every tile against sources, and only fully confirmed questions are added (scripts/research-challenges.mjs).
+# New days are committed, inserted into Supabase and summarised in a GitHub issue. Needs the secret ANTHROPIC_API_KEY (without it the job skips).
+on:
+  schedule:
+    - cron: "15 5 1 * *" # 1st of the month, 05:15 UTC
+  workflow_dispatch: {}
+
+concurrency:
+  group: auto-challenges
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Research new categories and fact-check them
+        run: node scripts/research-challenges.mjs --count 10
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Commit and push the new days
+        run: |
+          git config user.name "topbin-bot"
+          git config user.email "topbin-bot@users.noreply.github.com"
+          git add src/data/minefield_categories.json src/data/minefield_daily.json
+          if git diff --cached --quiet; then
+            echo "nothing new"
+          else
+            git commit -m "Data: Minefield days from the monthly Claude research (automatic)"
+            git pull --rebase -q
+            git push
+          fi
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Insert new Minefield days into Supabase (existing dates untouched)
+        run: node scripts/seed-minefield-challenges-safe.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+      - name: Summary issue
+        if: ${{ hashFiles('research-summary.md') != '' }}
+        run: gh issue create --title "Monthly Minefield research $(date +%Y-%m)" --body-file research-summary.md
+        env:
+          GH_TOKEN: ${{ github.token }}
