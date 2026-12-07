@@ -5608,6 +5608,95 @@
  },
  {
   "date": "2026-12-11",
+  "title": "Players whose biggest transfer fee was €80m or more",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Kylian Mbappé",
+    "meets_criteria": true,
+    "actual_value": "€180m"
+   },
+   {
+    "name": "Antoine Griezmann",
+    "meets_criteria": true,
+    "actual_value": "€120m"
+   },
+   {
+    "name": "Vinícius Júnior",
+    "meets_criteria": false,
+    "actual_value": "€45m"
+   },
+   {
+    "name": "Harry Kane",
+    "meets_criteria": true,
+    "actual_value": "€95m"
+   },
+   {
+    "name": "Khvicha Kvaratskhelia",
+    "meets_criteria": true,
+    "actual_value": "€80m"
+   },
+   {
+    "name": "Eden Hazard",
+    "meets_criteria": true,
+    "actual_value": "€121m"
+   },
+   {
+    "name": "Alexander Isak",
+    "meets_criteria": true,
+    "actual_value": "€145m"
+   },
+   {
+    "name": "Yan Diomande",
+    "meets_criteria": true,
+    "actual_value": "€125m"
+   },
+   {
+    "name": "Vitinha",
+    "meets_criteria": false,
+    "actual_value": "€41.5m"
+   },
+   {
+    "name": "Martin Ødegaard",
+    "meets_criteria": false,
+    "actual_value": "€35m"
+   },
+   {
+    "name": "Jude Bellingham",
+    "meets_criteria": true,
+    "actual_value": "€127m"
+   },
+   {
+    "name": "Ousmane Dembélé",
+    "meets_criteria": true,
+    "actual_value": "€148m"
+   },
+   {
+    "name": "Mohamed Salah",
+    "meets_criteria": false,
+    "actual_value": "€42m"
+   },
+   {
+    "name": "Paulo Dybala",
+    "meets_criteria": false,
+    "actual_value": "€41m"
+   },
+   {
+    "name": "Victor Osimhen",
+    "meets_criteria": false,
+    "actual_value": "€78.9m"
+   },
+   {
+    "name": "Declan Rice",
+    "meets_criteria": true,
+    "actual_value": "€117m"
+   }
+  ],
+  "source": "Verified player data, as of 2026-11-30",
+  "verified_date": "2026-12-07"
+ },
+ {
+  "date": "2026-12-12",
   "title": "Players with 150+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -5696,7 +5785,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "title": "Players born in the 1970s",
   "criteria_description": null,
   "tiles": [
@@ -5785,7 +5874,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "title": "Players with 60+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -5874,7 +5963,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "title": "Players worth €50M or more",
   "criteria_description": null,
   "tiles": [
@@ -5963,7 +6052,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "title": "Active players with 125+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -6052,7 +6141,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "title": "Players born in the 2000s",
   "criteria_description": null,
   "tiles": [
@@ -6141,7 +6230,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "title": "Active players with 60+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -6230,7 +6319,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "title": "Players worth €40M or more",
   "criteria_description": null,
   "tiles": [
@@ -6319,7 +6408,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "title": "Players with 100+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -6408,7 +6497,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "title": "Players born in the 1980s",
   "criteria_description": null,
   "tiles": [
@@ -6497,7 +6586,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "title": "Players with 100+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -6586,7 +6675,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "title": "Forwards worth €80M or more",
   "criteria_description": null,
   "tiles": [
@@ -6675,7 +6764,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "title": "Forwards with 150+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -6764,7 +6853,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "title": "Active players with 40+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -6853,7 +6942,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "title": "Players worth €100M or more",
   "criteria_description": null,
   "tiles": [
@@ -6942,7 +7031,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "title": "Active players with 100+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -7031,7 +7120,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "title": "Players with 75+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -7120,7 +7209,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "title": "Players worth €90M or more",
   "criteria_description": null,
   "tiles": [
@@ -7209,7 +7298,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "title": "Active players with 75+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -7298,7 +7387,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "title": "Active players with 75+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -7387,7 +7476,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "title": "Forwards worth €60M or more",
   "criteria_description": null,
   "tiles": [
@@ -7476,7 +7565,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "title": "Players with 75+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -7565,7 +7654,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-02",
+  "date": "2027-01-03",
   "title": "Retired players with 75+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -7654,7 +7743,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-03",
+  "date": "2027-01-04",
   "title": "Players worth €80M or more",
   "criteria_description": null,
   "tiles": [
@@ -7743,7 +7832,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-04",
+  "date": "2027-01-05",
   "title": "Players with 200+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -7832,7 +7921,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-05",
+  "date": "2027-01-06",
   "title": "Forwards with 75+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -7921,7 +8010,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-06",
+  "date": "2027-01-07",
   "title": "Players worth €70M or more",
   "criteria_description": null,
   "tiles": [
@@ -8010,7 +8099,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-07",
+  "date": "2027-01-08",
   "title": "Retired players with 125+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8099,7 +8188,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-08",
+  "date": "2027-01-09",
   "title": "Active players with 50+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -8188,7 +8277,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-09",
+  "date": "2027-01-10",
   "title": "Players with 350+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8277,7 +8366,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-10",
+  "date": "2027-01-11",
   "title": "Active players with 90+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -8366,7 +8455,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-11",
+  "date": "2027-01-12",
   "title": "Retired players with 350+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8455,7 +8544,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-12",
+  "date": "2027-01-13",
   "title": "Retired players with 60+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -8544,7 +8633,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-13",
+  "date": "2027-01-14",
   "title": "Active players with 150+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8633,7 +8722,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-14",
+  "date": "2027-01-15",
   "title": "Forwards with 100+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -8722,7 +8811,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-15",
+  "date": "2027-01-16",
   "title": "Retired players with 175+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8811,7 +8900,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-16",
+  "date": "2027-01-17",
   "title": "Players with 50+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -8900,7 +8989,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-17",
+  "date": "2027-01-18",
   "title": "Players with 125+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8989,7 +9078,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-18",
+  "date": "2027-01-19",
   "title": "Retired players with 40+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -9078,7 +9167,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-19",
+  "date": "2027-01-20",
   "title": "Players with 250+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -9167,7 +9256,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-20",
+  "date": "2027-01-21",
   "title": "Players with 40+ career assists",
   "criteria_description": null,
   "tiles": [
