@@ -4779,6 +4779,58 @@
  },
  {
   "date": "2026-12-09",
+  "title": "Who has Federico Valverde played the most games alongside as a teammate?",
+  "sort_hint": "Sorted by games played together, most first",
+  "question_type": "player",
+  "entries": [
+   {
+    "rank": 1,
+    "name": "Vinícius Júnior"
+   },
+   {
+    "rank": 2,
+    "name": "Thibaut Courtois"
+   },
+   {
+    "rank": 3,
+    "name": "Rodrygo"
+   },
+   {
+    "rank": 4,
+    "name": "Luka Modrić"
+   },
+   {
+    "rank": 5,
+    "name": "Eduardo Camavinga"
+   },
+   {
+    "rank": 6,
+    "name": "Daniel Carvajal"
+   },
+   {
+    "rank": 7,
+    "name": "Toni Kroos"
+   },
+   {
+    "rank": 8,
+    "name": "Aurélien Tchouaméni"
+   },
+   {
+    "rank": 9,
+    "name": "Lucas Vázquez"
+   },
+   {
+    "rank": 10,
+    "name": "Antonio Rüdiger"
+   }
+  ],
+  "also_ran": [],
+  "source_primary": "Verified player data, as of 2026-11-30",
+  "source_secondary": null,
+  "verified_date": "2026-12-07"
+ },
+ {
+  "date": "2026-12-10",
   "title": "Who has played the most games alongside Paulo Dybala (career, all competitions)?",
   "sort_hint": "Ranked by games played together, most first",
   "entries": [
@@ -4871,7 +4923,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "title": "Barcelona's youngest goalscorers since 2000/01",
   "sort_hint": null,
   "entries": [
@@ -4921,7 +4973,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "title": "Global's most career goals (still active)",
   "sort_hint": "Sorted by career goals, highest to lowest",
   "entries": [
@@ -4971,7 +5023,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "title": "Which players have won the most Premier League titles (all-time)?",
   "sort_hint": "Ranked by titles won, most first",
   "entries": [
@@ -5064,7 +5116,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "title": "PSG's top scorers, 2015/16 title-winning season",
   "sort_hint": "Sorted by goals scored that season, highest to lowest",
   "entries": [
@@ -5114,7 +5166,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "title": "Who are Serie A's top scorers (all-time)?",
   "sort_hint": "Ranked by goals, most first",
   "entries": [
@@ -5207,7 +5259,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "title": "Who were the most recent Premier League top scorers (season by season, 2025/26 back to 2005/06)?",
   "sort_hint": "Newest season first, going back in time",
   "entries": [
@@ -5300,7 +5352,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "title": "Which players left Ligue 1 for the highest transfer fees (all-time)?",
   "sort_hint": "Ranked by transfer fee, highest first",
   "entries": [
@@ -5393,7 +5445,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "title": "Who were the most recent Serie A top scorers (season by season, 2025/26 back to 2003/04)?",
   "sort_hint": "Newest season first, going back in time",
   "entries": [
@@ -5486,7 +5538,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "title": "Bayern's starting XI, 2020 Champions League Quarter-Final vs Barcelona (8-2)",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -5536,7 +5588,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "title": "Who has the most assists in Premier League history (all-time)?",
   "sort_hint": "Ranked by assists, most first",
   "entries": [
@@ -5629,7 +5681,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "title": "Real Madrid's record sales",
   "sort_hint": "Sorted by transfer fee, highest to lowest",
   "entries": [
@@ -5679,7 +5731,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "title": "Bayern Munich's record sales",
   "sort_hint": "Sorted by transfer fee, highest to lowest",
   "entries": [
@@ -5729,7 +5781,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "title": "Man United's starting XI, 2011 Champions League Final vs Barcelona",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -5779,7 +5831,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "title": "Who are the Bundesliga's top scorers (all-time)?",
   "sort_hint": "Ranked by goals, most first",
   "entries": [
@@ -5872,7 +5924,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "title": "Liverpool's record signings",
   "sort_hint": "Sorted by transfer fee, highest to lowest",
   "entries": [
@@ -5922,7 +5974,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "title": "Which foreign players have made the most LaLiga appearances (all-time)?",
   "sort_hint": "Ranked by appearances, most first",
   "entries": [
@@ -6015,7 +6067,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "title": "Who leads the Premier League table after 5 matchdays of the 2026/27 season?",
   "sort_hint": "League table order, leader first",
   "entries": [
@@ -6108,7 +6160,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "title": "Who has scored the most LaLiga goals since 2000/01?",
   "sort_hint": "Ranked by goals, most first",
   "entries": [
@@ -6201,7 +6253,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "title": "AC Milan's starting XI, 2005 Champions League Final vs Liverpool",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -6251,7 +6303,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "title": "Real Madrid's starting XI, 2022 Champions League Final vs Liverpool (1-0)",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -6301,7 +6353,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "title": "Which players joined LaLiga clubs for the highest transfer fees (all-time)?",
   "sort_hint": "Ranked by transfer fee, highest first",
   "entries": [
@@ -6394,7 +6446,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "title": "Man United's top scorers, 2007/08 title & Champions League season",
   "sort_hint": "Sorted by goals scored that season, highest to lowest",
   "entries": [
@@ -6444,7 +6496,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "title": "Tottenham's top scorers, 2016/17 runners-up season",
   "sort_hint": "Sorted by goals scored that season, highest to lowest",
   "entries": [
@@ -6494,7 +6546,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-02",
+  "date": "2027-01-03",
   "title": "Argentina's starting XI, 2022 World Cup Final vs France (3-3, won on penalties)",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -6544,7 +6596,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-03",
+  "date": "2027-01-04",
   "title": "Manchester City's record signings",
   "sort_hint": "Sorted by transfer fee, highest to lowest",
   "entries": [
@@ -6594,7 +6646,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-04",
+  "date": "2027-01-05",
   "title": "PSG's record sales",
   "sort_hint": "Sorted by transfer fee, highest to lowest",
   "entries": [
@@ -6644,7 +6696,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-05",
+  "date": "2027-01-06",
   "title": "Most Premier League goals all time",
   "sort_hint": "Sorted by goals, highest to lowest",
   "entries": [
@@ -6694,7 +6746,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-06",
+  "date": "2027-01-07",
   "title": "Manchester United's record signings",
   "sort_hint": "Sorted by transfer fee, highest to lowest",
   "entries": [
@@ -6744,7 +6796,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-07",
+  "date": "2027-01-08",
   "title": "Which players have won the most Bundesliga titles (all-time)?",
   "sort_hint": "Ranked by titles won, most first",
   "entries": [
@@ -6837,7 +6889,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-08",
+  "date": "2027-01-09",
   "title": "Which goalkeepers have the most clean sheets in the Champions League (all-time)?",
   "sort_hint": "Ranked by clean sheets, most first",
   "entries": [
@@ -6930,7 +6982,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-09",
+  "date": "2027-01-10",
   "title": "Barcelona's starting XI, 2011 Copa del Rey Final Clásico",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -6980,7 +7032,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-10",
+  "date": "2027-01-11",
   "title": "Which foreign players have made the most Serie A appearances (all-time)?",
   "sort_hint": "Ranked by appearances, most first",
   "entries": [
@@ -7073,7 +7125,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-11",
+  "date": "2027-01-12",
   "title": "Dortmund's record sales",
   "sort_hint": "Sorted by transfer fee, highest to lowest",
   "entries": [
@@ -7123,7 +7175,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-12",
+  "date": "2027-01-13",
   "title": "Bayern Munich's youngest goalscorers since 2000/01",
   "sort_hint": null,
   "entries": [
@@ -7173,7 +7225,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-13",
+  "date": "2027-01-14",
   "title": "Most Bundesliga goals since 1990",
   "sort_hint": "Sorted by goals, highest to lowest",
   "entries": [
@@ -7223,7 +7275,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-14",
+  "date": "2027-01-15",
   "title": "Which players left Serie A for the highest transfer fees (all-time)?",
   "sort_hint": "Ranked by transfer fee, highest first",
   "entries": [
@@ -7316,7 +7368,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-15",
+  "date": "2027-01-16",
   "title": "Italy's highest market values (still active)",
   "sort_hint": "Sorted by market value, highest to lowest",
   "entries": [
@@ -7366,7 +7418,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-16",
+  "date": "2027-01-17",
   "title": "Which Ligue 1 clubs have the most points (all-time table)?",
   "sort_hint": "Ranked by points, most first",
   "entries": [
@@ -7459,7 +7511,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-17",
+  "date": "2027-01-18",
   "title": "Which players have won the most Serie A league titles (all-time)?",
   "sort_hint": "Ranked by titles won, most first",
   "entries": [
@@ -7552,7 +7604,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-18",
+  "date": "2027-01-19",
   "title": "Liverpool's record sales",
   "sort_hint": "Sorted by transfer fee, highest to lowest",
   "entries": [
@@ -7602,7 +7654,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-19",
+  "date": "2027-01-20",
   "title": "Barcelona's starting XI, 2020 Champions League Quarter-Final vs Bayern (2-8)",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -7652,7 +7704,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-20",
+  "date": "2027-01-21",
   "title": "Liverpool's starting XI, 2022 Champions League Final vs Real Madrid",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -7702,7 +7754,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-21",
+  "date": "2027-01-22",
   "title": "Which players left LaLiga for the highest transfer fees (all-time)?",
   "sort_hint": "Ranked by transfer fee, highest first",
   "entries": [
@@ -7795,7 +7847,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-22",
+  "date": "2027-01-23",
   "title": "Who were the most recent LaLiga top scorers (season by season, 2025/26 back to 2001/02)?",
   "sort_hint": "Newest season first, going back in time",
   "entries": [
@@ -7878,7 +7930,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-23",
+  "date": "2027-01-24",
   "title": "Which managers won the most recent Champions League titles (season by season, 2025/26 back to 1995/96)?",
   "sort_hint": "Ranked by titles won, most first",
   "entries": [
@@ -7971,7 +8023,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-24",
+  "date": "2027-01-25",
   "title": "Who had the most assists in LaLiga in the 2025/26 season?",
   "sort_hint": "Ranked by assists, most first",
   "entries": [
@@ -8064,7 +8116,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-25",
+  "date": "2027-01-26",
   "title": "Liverpool's top scorers, 2013/14 runners-up season",
   "sort_hint": "Sorted by goals scored that season, highest to lowest",
   "entries": [
@@ -8114,7 +8166,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-26",
+  "date": "2027-01-27",
   "title": "Who has played the most games alongside Ángel Di María (career, all competitions)?",
   "sort_hint": "Ranked by games played together, most first",
   "entries": [
@@ -8207,7 +8259,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-27",
+  "date": "2027-01-28",
   "title": "Who were the most recent Champions League top scorers (season by season, 2025/26 back to 1955/56)?",
   "sort_hint": "Newest season first, going back in time",
   "entries": [
@@ -8300,7 +8352,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-28",
+  "date": "2027-01-29",
   "title": "Bayern's starting XI, 2013 Champions League Final vs Dortmund (2-1)",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -8350,7 +8402,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-01-29",
+  "date": "2027-01-30",
   "title": "Which players left the Premier League for the highest transfer fees (all-time)?",
   "sort_hint": "Ranked by transfer fee, highest first",
   "entries": [
@@ -8443,7 +8495,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-30",
+  "date": "2027-01-31",
   "title": "Who are LaLiga's top scorers (all-time)?",
   "sort_hint": "Ranked by goals, most first",
   "entries": [
@@ -8536,7 +8588,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-01-31",
+  "date": "2027-02-01",
   "title": "Barcelona's starting XI, 2014 Copa del Rey Final Clásico",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -8586,7 +8638,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-02-01",
+  "date": "2027-02-02",
   "title": "Real Madrid's top scorers, 2011/12 title-winning season (100 points)",
   "sort_hint": "Sorted by goals scored that season, highest to lowest",
   "entries": [
@@ -8636,7 +8688,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-02-02",
+  "date": "2027-02-03",
   "title": "Which clubs have the most points in the Champions League (all-time table)?",
   "sort_hint": "Ranked by points, most first",
   "entries": [
@@ -8729,7 +8781,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-02-03",
+  "date": "2027-02-04",
   "title": "Germany's starting XI, 2014 World Cup Final vs Argentina (1-0 AET)",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
@@ -8779,7 +8831,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-02-04",
+  "date": "2027-02-05",
   "title": "Who are the Champions League's top scorers (all-time)?",
   "sort_hint": "Ranked by goals, most first",
   "entries": [
@@ -8872,7 +8924,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-02-05",
+  "date": "2027-02-06",
   "title": "Man City's top scorers, 2011/12 title-winning season",
   "sort_hint": "Sorted by goals scored that season, highest to lowest",
   "entries": [
@@ -8922,7 +8974,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-02-06",
+  "date": "2027-02-07",
   "title": "Netherlands' highest market values (still active)",
   "sort_hint": "Sorted by market value, highest to lowest",
   "entries": [
@@ -8972,7 +9024,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-02-07",
+  "date": "2027-02-08",
   "title": "Tottenham's record signings",
   "sort_hint": "Sorted by transfer fee, highest to lowest",
   "entries": [
@@ -9022,7 +9074,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-02-08",
+  "date": "2027-02-09",
   "title": "Barcelona's top scorers, 2014/15 treble season (MSN)",
   "sort_hint": "Sorted by goals scored that season, highest to lowest",
   "entries": [
@@ -9072,7 +9124,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-02-09",
+  "date": "2027-02-10",
   "title": "Chelsea's record sales",
   "sort_hint": "Sorted by transfer fee, highest to lowest",
   "entries": [
@@ -9122,7 +9174,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-02-10",
+  "date": "2027-02-11",
   "title": "Which goalkeepers have the most clean sheets in the Premier League (all-time)?",
   "sort_hint": "Ranked by clean sheets, most first",
   "entries": [
@@ -9215,7 +9267,7 @@
   "verified_date": "2026-10-05"
  },
  {
-  "date": "2027-02-11",
+  "date": "2027-02-12",
   "title": "Most Premier League assists all time",
   "sort_hint": "Sorted by assists, highest to lowest",
   "entries": [
@@ -9265,7 +9317,7 @@
   "verified_date": "2026-09-25"
  },
  {
-  "date": "2027-02-12",
+  "date": "2027-02-13",
   "title": "France's starting XI, 2022 World Cup Final vs Argentina",
   "sort_hint": "Listed in starting XI order (goalkeeper excluded)",
   "entries": [
