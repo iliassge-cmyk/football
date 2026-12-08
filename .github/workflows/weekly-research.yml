@@ -1,12 +1,12 @@
-name: Monthly Minefield research (Claude)
+name: Weekly Minefield research (Claude)
 
-# Once a month Claude (with web search) comes up with new Minefield question types that cannot be computed from the player table,
+# Once a week Claude (with web search) comes up with new Minefield question types that cannot be computed from the player table,
 # a second Claude run checks every tile against sources, and only fully confirmed questions are added (scripts/research-challenges.mjs).
 # New days are committed, inserted into Supabase and summarised in a GitHub issue. Needs the secret CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`,
 # uses the Claude Pro/Max subscription) or ANTHROPIC_API_KEY (paid API). Without both the job skips.
 on:
   schedule:
-    - cron: "15 5 1 * *" # 1st of the month, 05:15 UTC
+    - cron: "15 5 * * 3" # every Wednesday, 05:15 UTC
   workflow_dispatch: {}
 
 concurrency:
@@ -32,7 +32,7 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code
 
       - name: Research new categories and fact-check them
-        run: node scripts/research-challenges.mjs --count 10
+        run: node scripts/research-challenges.mjs --count 5
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -45,7 +45,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "nothing new"
           else
-            git commit -m "Data: Minefield days from the monthly Claude research (automatic)"
+            git commit -m "Data: Minefield days from the weekly Claude research (automatic)"
             git pull --rebase -q
             git push
           fi
@@ -61,6 +61,6 @@ jobs:
 
       - name: Summary issue
         if: ${{ hashFiles('research-summary.md') != '' }}
-        run: gh issue create --title "Monthly Minefield research $(date +%Y-%m)" --body-file research-summary.md
+        run: gh issue create --title "Weekly Minefield research $(date +%F)" --body-file research-summary.md
         env:
           GH_TOKEN: ${{ github.token }}

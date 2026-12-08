@@ -1,4 +1,4 @@
-// Monthly research (GitHub Action .github/workflows/monthly-research.yml): Claude (with web search) thinks of NEW Minefield question types that cannot be
+// Weekly research (GitHub Action .github/workflows/weekly-research.yml): Claude (with web search) thinks of NEW Minefield question types that cannot be
 // computed from our player table, writes them with sources, and a second, independent Claude run with web search checks every single tile.
 // Only a question where all 16 tiles are confirmed is added; names must exist in the app's search list (players.json / extra_search_names.json).
 // The days are appended after the last existing Minefield day, so they go live automatically; a summary goes to the log (and to a GitHub issue in CI).
@@ -20,7 +20,7 @@ const OAUTH = process.env.CLAUDE_CODE_OAUTH_TOKEN
 const MODEL = process.env.CLAUDE_MODEL || (OAUTH ? 'sonnet' : 'claude-opus-5-5')
 const SEARCH = process.env.CLAUDE_SEARCH_TOOL || 'web_search_20250305'
 if (!KEY && !OAUTH && !DRY) {
-  console.log('::notice::Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY is set: the monthly research is skipped.')
+  console.log('::notice::Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY is set: the weekly research is skipped.')
   process.exit(0)
 }
 
