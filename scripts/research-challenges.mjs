@@ -130,6 +130,6 @@ if (newDays.length) {
   writeFileSync(path.join(dataDir, 'minefield_categories.json'), JSON.stringify([...categories, ...newCats], null, 1) + '\n')
   writeFileSync(path.join(dataDir, 'minefield_daily.json'), JSON.stringify([...daily, ...newDays], null, 1) + '\n')
 }
-const summary = [`Monthly Minefield research (${today}, ${MODEL})`, '', `Added ${accepted.length} of ${ideas.length} categories:`, ...newDays.map((d) => `- ${d.date}: ${d.title}`), '', `Rejected ${rejected.length}:`, ...rejected.map((r) => `- ${r}`)].join('\n')
+const summary = [`Weekly Minefield research (${today}, ${MODEL})`, '', `Added ${accepted.length} of ${ideas.length} categories:`, ...newDays.map((d) => `- ${d.date}: ${d.title}`), '', `Rejected ${rejected.length}:`, ...rejected.map((r) => `- ${r}`)].join('\n')
 console.log(summary)
 writeFileSync(path.join(here, '../research-summary.md'), summary + '\n')
