@@ -141,5 +141,29 @@ if (!DRY) {
     }
   }
 }
+// ---- keep R2 inside the free tier (10 GB) ----------------------------------------------------------------------------------
+// Once a day: the copies uploaded for posting are deleted after 30 days (Buffer has published them long before) and a warning goes
+// out above 8 GB. Only files uploaded after the rule was introduced are touched; everything older stays.
+const KEEP_DAYS = 30
+const RULE_SINCE = Date.parse('2026-12-09T00:00:00Z')
+const TEMPORARY = new RegExp('^(gp|mine|quiz|six|value|queue/done|queue/expired|queue/alerts)/')
+const cleanupFlag = `queue/alerts/cleanup-${berlinDay()}.json`
+if (!DRY && !(await list(cleanupFlag)).length) {
+  const objects = []
+  let token
+  do {
+    const r = await s3.send(new ListObjectsV2Command({ Bucket, ContinuationToken: token }))
+    objects.push(...(r.Contents ?? []))
+    token = r.NextContinuationToken
+  } while (token)
+  const waiting = JSON.stringify(await Promise.all((await list('queue/pending/')).map(getJson))) // never delete what still has to be posted
+  const old = objects.filter((o) => TEMPORARY.test(o.Key) && o.LastModified.getTime() >= RULE_SINCE && now - o.LastModified.getTime() > KEEP_DAYS * 864e5 && !waiting.includes(o.Key))
+  for (const o of old) await del(o.Key)
+  const gb = (objects.reduce((a, o) => a + o.Size, 0) - old.reduce((a, o) => a + o.Size, 0)) / 1e9
+  console.log(`storage: ${gb.toFixed(2)} GB of 10 GB free, ${old.length} old file(s) removed`)
+  if (gb > 8) problems.push(`⚠ R2 storage is at ${gb.toFixed(1)} GB; the free tier ends at 10 GB.`)
+  await putJson(cleanupFlag, { gb, removed: old.length })
+}
+
 if (problems.length) await telegram(`☁ Cloud poster:\n${problems.join('\n')}`)
 console.log(`done: ${scheduled} scheduled, ${problems.length} problem(s)`)
