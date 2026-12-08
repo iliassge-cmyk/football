@@ -3,8 +3,10 @@
 // Only a question where all 16 tiles are confirmed is added; names must exist in the app's search list (players.json / extra_search_names.json).
 // The days are appended after the last existing Minefield day, so they go live automatically; a summary goes to the log (and to a GitHub issue in CI).
 //
-// Environment: ANTHROPIC_API_KEY (without it nothing happens), CLAUDE_MODEL (default claude-opus-5-5), CLAUDE_SEARCH_TOOL (default web_search_20250305)
+// Environment: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`, runs on the Claude Pro/Max subscription through the Claude Code CLI) or else ANTHROPIC_API_KEY
+//              (paid API); without both nothing happens. CLAUDE_MODEL overrides the model, CLAUDE_SEARCH_TOOL the search tool of the API path.
 // Usage: node scripts/research-challenges.mjs [--count 10] [--dry]
+import { spawnSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -14,10 +16,11 @@ const args = process.argv.slice(2)
 const COUNT = Number(args.includes('--count') ? args[args.indexOf('--count') + 1] : 10)
 const DRY = args.includes('--dry')
 const KEY = process.env.ANTHROPIC_API_KEY
-const MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5'
+const OAUTH = process.env.CLAUDE_CODE_OAUTH_TOKEN
+const MODEL = process.env.CLAUDE_MODEL || (OAUTH ? 'sonnet' : 'claude-opus-5-5')
 const SEARCH = process.env.CLAUDE_SEARCH_TOOL || 'web_search_20250305'
-if (!KEY && !DRY) {
-  console.log('::notice::ANTHROPIC_API_KEY is not set: the monthly research is skipped.')
+if (!KEY && !OAUTH && !DRY) {
+  console.log('::notice::Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY is set: the monthly research is skipped.')
   process.exit(0)
 }
 
@@ -33,7 +36,14 @@ const pool = new Map([...players.map((p) => p.name), ...extra].map((n) => [fold(
 const usedTitles = new Set(categories.map((c) => c.title.toLowerCase()))
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date())
 
+/** Subscription path: the Claude Code CLI in print mode. It may only search and read the web (nothing in the repository, no shell). */
+function claudeCli(prompt) {
+  const r = spawnSync('claude', ['-p', '--model', MODEL, '--allowedTools', 'WebSearch,WebFetch', '--disallowedTools', 'Bash,Edit,Write,Read,NotebookEdit,Glob,Grep,Task'], { input: prompt, encoding: 'utf8', timeout: 900_000, maxBuffer: 20e6 })
+  if (r.status !== 0) throw new Error(`claude CLI failed: ${String(r.error?.message || r.stderr || r.stdout).slice(0, 300)}`)
+  return r.stdout
+}
 async function claude(prompt, { search = true, maxTokens = 12000 } = {}) {
+  if (OAUTH) return claudeCli(prompt)
   const body = { model: MODEL, max_tokens: maxTokens, messages: [{ role: 'user', content: prompt }], ...(search ? { tools: [{ type: SEARCH, name: 'web_search', max_uses: 12 }] } : {}) }
   for (let attempt = 1; attempt <= 3; attempt++) {
     const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'x-api-key': KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(600_000) })

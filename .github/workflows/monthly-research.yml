@@ -2,7 +2,8 @@ name: Monthly Minefield research (Claude)
 
 # Once a month Claude (with web search) comes up with new Minefield question types that cannot be computed from the player table,
 # a second Claude run checks every tile against sources, and only fully confirmed questions are added (scripts/research-challenges.mjs).
-# New days are committed, inserted into Supabase and summarised in a GitHub issue. Needs the secret ANTHROPIC_API_KEY (without it the job skips).
+# New days are committed, inserted into Supabase and summarised in a GitHub issue. Needs the secret CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`,
+# uses the Claude Pro/Max subscription) or ANTHROPIC_API_KEY (paid API). Without both the job skips.
 on:
   schedule:
     - cron: "15 5 1 * *" # 1st of the month, 05:15 UTC
@@ -27,9 +28,13 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
       - name: Research new categories and fact-check them
         run: node scripts/research-challenges.mjs --count 10
         env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Commit and push the new days
