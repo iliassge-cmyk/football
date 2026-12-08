@@ -9432,5 +9432,361 @@
   ],
   "source": "TopBin player database (players.json)",
   "verified_date": "2026-12-06"
+ },
+ {
+  "date": "2027-01-23",
+  "title": "Players who won the World Cup with Spain in 2010",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Iker Casillas",
+    "meets_criteria": true,
+    "actual_value": "2010 WC winner (captain)"
+   },
+   {
+    "name": "Xavi Hernández",
+    "meets_criteria": true,
+    "actual_value": "2010 WC winner"
+   },
+   {
+    "name": "Andrés Iniesta",
+    "meets_criteria": true,
+    "actual_value": "2010 WC winner, scored in final"
+   },
+   {
+    "name": "Carles Puyol",
+    "meets_criteria": true,
+    "actual_value": "2010 WC winner"
+   },
+   {
+    "name": "Gerard Piqué",
+    "meets_criteria": true,
+    "actual_value": "2010 WC winner"
+   },
+   {
+    "name": "Sergio Ramos",
+    "meets_criteria": true,
+    "actual_value": "2010 WC winner"
+   },
+   {
+    "name": "David Villa",
+    "meets_criteria": true,
+    "actual_value": "2010 WC winner, 5 goals"
+   },
+   {
+    "name": "Cesc Fàbregas",
+    "meets_criteria": true,
+    "actual_value": "2010 WC winner"
+   },
+   {
+    "name": "Xabi Alonso",
+    "meets_criteria": true,
+    "actual_value": "2010 WC winner"
+   },
+   {
+    "name": "Sergio Busquets",
+    "meets_criteria": true,
+    "actual_value": "2010 WC winner"
+   },
+   {
+    "name": "Raúl González",
+    "meets_criteria": false,
+    "actual_value": "Never won a World Cup"
+   },
+   {
+    "name": "Thiago Alcântara",
+    "meets_criteria": false,
+    "actual_value": "Not in the 2010 squad"
+   },
+   {
+    "name": "Jordi Alba",
+    "meets_criteria": false,
+    "actual_value": "Not in the 2010 squad"
+   },
+   {
+    "name": "Isco",
+    "meets_criteria": false,
+    "actual_value": "Not in the 2010 squad"
+   },
+   {
+    "name": "Koke",
+    "meets_criteria": false,
+    "actual_value": "Not in the 2010 squad"
+   },
+   {
+    "name": "Álvaro Morata",
+    "meets_criteria": false,
+    "actual_value": "Not in the 2010 squad"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_final",
+  "verified_date": "2026-12-08"
+ },
+ {
+  "date": "2027-01-24",
+  "title": "Players who scored in a European Championship final",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Nico Williams",
+    "meets_criteria": true,
+    "actual_value": "Scored in Euro 2024 final"
+   },
+   {
+    "name": "Mikel Oyarzabal",
+    "meets_criteria": true,
+    "actual_value": "Winner in Euro 2024 final"
+   },
+   {
+    "name": "Cole Palmer",
+    "meets_criteria": true,
+    "actual_value": "Scored in Euro 2024 final"
+   },
+   {
+    "name": "Luke Shaw",
+    "meets_criteria": true,
+    "actual_value": "Scored in Euro 2020 final"
+   },
+   {
+    "name": "Leonardo Bonucci",
+    "meets_criteria": true,
+    "actual_value": "Scored in Euro 2020 final"
+   },
+   {
+    "name": "David Silva",
+    "meets_criteria": true,
+    "actual_value": "Scored in Euro 2012 final"
+   },
+   {
+    "name": "Jordi Alba",
+    "meets_criteria": true,
+    "actual_value": "Scored in Euro 2012 final"
+   },
+   {
+    "name": "Fernando Torres",
+    "meets_criteria": true,
+    "actual_value": "Scored in 2008 and 2012 finals"
+   },
+   {
+    "name": "Sylvain Wiltord",
+    "meets_criteria": true,
+    "actual_value": "Equaliser in Euro 2000 final"
+   },
+   {
+    "name": "Marco van Basten",
+    "meets_criteria": true,
+    "actual_value": "Scored in Euro 1988 final"
+   },
+   {
+    "name": "Harry Kane",
+    "meets_criteria": false,
+    "actual_value": "No goal in 2020/2024 finals"
+   },
+   {
+    "name": "Cristiano Ronaldo",
+    "meets_criteria": false,
+    "actual_value": "Injured in 2016 final, no goal"
+   },
+   {
+    "name": "Zlatan Ibrahimović",
+    "meets_criteria": false,
+    "actual_value": "Never reached a Euro final"
+   },
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": false,
+    "actual_value": "No goal in Euro 2000 final"
+   },
+   {
+    "name": "Bukayo Saka",
+    "meets_criteria": false,
+    "actual_value": "Missed pen in Euro 2020 final"
+   },
+   {
+    "name": "Lamine Yamal",
+    "meets_criteria": false,
+    "actual_value": "No goal in Euro 2024 final"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals https://en.wikipedia.org/wiki/UEFA_Euro_2024_final",
+  "verified_date": "2026-12-08"
+ },
+ {
+  "date": "2027-01-25",
+  "title": "Players who won the 2013 Treble with Bayern Munich",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Philipp Lahm",
+    "meets_criteria": true,
+    "actual_value": "Bayern 2012–13 treble"
+   },
+   {
+    "name": "Bastian Schweinsteiger",
+    "meets_criteria": true,
+    "actual_value": "Bayern 2012–13 treble"
+   },
+   {
+    "name": "Thomas Müller",
+    "meets_criteria": true,
+    "actual_value": "Bayern 2012–13 treble"
+   },
+   {
+    "name": "Manuel Neuer",
+    "meets_criteria": true,
+    "actual_value": "Bayern 2012–13 treble"
+   },
+   {
+    "name": "Arjen Robben",
+    "meets_criteria": true,
+    "actual_value": "Scored 2013 UCL final winner"
+   },
+   {
+    "name": "Franck Ribéry",
+    "meets_criteria": true,
+    "actual_value": "Bayern 2012–13 treble"
+   },
+   {
+    "name": "David Alaba",
+    "meets_criteria": true,
+    "actual_value": "Bayern 2012–13 treble"
+   },
+   {
+    "name": "Jérôme Boateng",
+    "meets_criteria": true,
+    "actual_value": "Bayern 2012–13 treble"
+   },
+   {
+    "name": "Javi Martínez",
+    "meets_criteria": true,
+    "actual_value": "Bayern 2012–13 treble"
+   },
+   {
+    "name": "Toni Kroos",
+    "meets_criteria": true,
+    "actual_value": "Bayern 2012–13 treble"
+   },
+   {
+    "name": "Mario Götze",
+    "meets_criteria": false,
+    "actual_value": "At Dortmund, lost 2013 final"
+   },
+   {
+    "name": "Marco Reus",
+    "meets_criteria": false,
+    "actual_value": "At Dortmund in 2013"
+   },
+   {
+    "name": "Mats Hummels",
+    "meets_criteria": false,
+    "actual_value": "At Dortmund in 2013"
+   },
+   {
+    "name": "Robert Lewandowski",
+    "meets_criteria": false,
+    "actual_value": "At Dortmund in 2013"
+   },
+   {
+    "name": "Thiago Alcântara",
+    "meets_criteria": false,
+    "actual_value": "Joined Bayern after the treble"
+   },
+   {
+    "name": "Serge Gnabry",
+    "meets_criteria": false,
+    "actual_value": "Not at Bayern in 2013"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/2012%E2%80%9313_FC_Bayern_Munich_season https://en.wikipedia.org/wiki/2013_UEFA_Champions_League_final",
+  "verified_date": "2026-12-08"
+ },
+ {
+  "date": "2027-01-26",
+  "title": "Players who won the 2006 World Cup with Italy",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Gianluigi Buffon",
+    "meets_criteria": true,
+    "actual_value": "2006 WC winner"
+   },
+   {
+    "name": "Fabio Cannavaro",
+    "meets_criteria": true,
+    "actual_value": "2006 WC winner (captain)"
+   },
+   {
+    "name": "Andrea Pirlo",
+    "meets_criteria": true,
+    "actual_value": "2006 WC winner"
+   },
+   {
+    "name": "Gennaro Gattuso",
+    "meets_criteria": true,
+    "actual_value": "2006 WC winner"
+   },
+   {
+    "name": "Francesco Totti",
+    "meets_criteria": true,
+    "actual_value": "2006 WC winner"
+   },
+   {
+    "name": "Alessandro Del Piero",
+    "meets_criteria": true,
+    "actual_value": "2006 WC winner"
+   },
+   {
+    "name": "Marco Materazzi",
+    "meets_criteria": true,
+    "actual_value": "2006 WC winner"
+   },
+   {
+    "name": "Gianluca Zambrotta",
+    "meets_criteria": true,
+    "actual_value": "2006 WC winner"
+   },
+   {
+    "name": "Fabio Grosso",
+    "meets_criteria": true,
+    "actual_value": "2006 WC winner"
+   },
+   {
+    "name": "Filippo Inzaghi",
+    "meets_criteria": true,
+    "actual_value": "2006 WC winner"
+   },
+   {
+    "name": "Paolo Maldini",
+    "meets_criteria": false,
+    "actual_value": "Retired from Italy in 2002"
+   },
+   {
+    "name": "Roberto Baggio",
+    "meets_criteria": false,
+    "actual_value": "Lost 1994 final; retired from Italy"
+   },
+   {
+    "name": "Christian Vieri",
+    "meets_criteria": false,
+    "actual_value": "Not in 2006 squad"
+   },
+   {
+    "name": "Antonio Cassano",
+    "meets_criteria": false,
+    "actual_value": "Not in 2006 squad"
+   },
+   {
+    "name": "Mario Balotelli",
+    "meets_criteria": false,
+    "actual_value": "Never won a World Cup"
+   },
+   {
+    "name": "Gianluigi Donnarumma",
+    "meets_criteria": false,
+    "actual_value": "Born 1999; never won a World Cup"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final",
+  "verified_date": "2026-12-08"
  }
 ]
