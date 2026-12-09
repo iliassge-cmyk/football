@@ -9788,5 +9788,450 @@
   ],
   "source": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_squads https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final",
   "verified_date": "2026-12-08"
+ },
+ {
+  "date": "2027-01-27",
+  "title": "Players who won the 2014 World Cup with Germany",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Manuel Neuer",
+    "meets_criteria": true,
+    "actual_value": "Germany goalkeeper, 2014 winner"
+   },
+   {
+    "name": "Philipp Lahm",
+    "meets_criteria": true,
+    "actual_value": "Captain of 2014 winners"
+   },
+   {
+    "name": "Bastian Schweinsteiger",
+    "meets_criteria": true,
+    "actual_value": "2014 World Cup winner"
+   },
+   {
+    "name": "Thomas Müller",
+    "meets_criteria": true,
+    "actual_value": "2014 World Cup winner"
+   },
+   {
+    "name": "Miroslav Klose",
+    "meets_criteria": true,
+    "actual_value": "2014 World Cup winner"
+   },
+   {
+    "name": "Mesut Özil",
+    "meets_criteria": true,
+    "actual_value": "2014 World Cup winner"
+   },
+   {
+    "name": "Toni Kroos",
+    "meets_criteria": true,
+    "actual_value": "2014 World Cup winner"
+   },
+   {
+    "name": "Mario Götze",
+    "meets_criteria": true,
+    "actual_value": "Scored the 2014 final winner"
+   },
+   {
+    "name": "Mats Hummels",
+    "meets_criteria": true,
+    "actual_value": "2014 World Cup winner"
+   },
+   {
+    "name": "Jérôme Boateng",
+    "meets_criteria": true,
+    "actual_value": "2014 World Cup winner"
+   },
+   {
+    "name": "Marco Reus",
+    "meets_criteria": false,
+    "actual_value": "Injured, missed the 2014 World Cup"
+   },
+   {
+    "name": "İlkay Gündoğan",
+    "meets_criteria": false,
+    "actual_value": "Injured, missed the 2014 World Cup"
+   },
+   {
+    "name": "Mario Gómez",
+    "meets_criteria": false,
+    "actual_value": "Not in the 2014 squad"
+   },
+   {
+    "name": "Leroy Sané",
+    "meets_criteria": false,
+    "actual_value": "Too young, not in 2014 squad"
+   },
+   {
+    "name": "Serge Gnabry",
+    "meets_criteria": false,
+    "actual_value": "Too young, not in 2014 squad"
+   },
+   {
+    "name": "Julian Brandt",
+    "meets_criteria": false,
+    "actual_value": "Too young, not in 2014 squad"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_Final",
+  "verified_date": "2026-12-09"
+ },
+ {
+  "date": "2027-01-28",
+  "title": "Players who won the 2018 World Cup with France",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Antoine Griezmann",
+    "meets_criteria": true,
+    "actual_value": "2018 World Cup winner"
+   },
+   {
+    "name": "Kylian Mbappé",
+    "meets_criteria": true,
+    "actual_value": "2018 World Cup winner"
+   },
+   {
+    "name": "N'Golo Kanté",
+    "meets_criteria": true,
+    "actual_value": "2018 World Cup winner"
+   },
+   {
+    "name": "Paul Pogba",
+    "meets_criteria": true,
+    "actual_value": "2018 World Cup winner"
+   },
+   {
+    "name": "Olivier Giroud",
+    "meets_criteria": true,
+    "actual_value": "2018 World Cup winner"
+   },
+   {
+    "name": "Raphaël Varane",
+    "meets_criteria": true,
+    "actual_value": "2018 World Cup winner"
+   },
+   {
+    "name": "Hugo Lloris",
+    "meets_criteria": true,
+    "actual_value": "Captain of 2018 winners"
+   },
+   {
+    "name": "Lucas Hernández",
+    "meets_criteria": true,
+    "actual_value": "2018 World Cup winner"
+   },
+   {
+    "name": "Benjamin Pavard",
+    "meets_criteria": true,
+    "actual_value": "2018 World Cup winner"
+   },
+   {
+    "name": "Ousmane Dembélé",
+    "meets_criteria": true,
+    "actual_value": "2018 World Cup winner"
+   },
+   {
+    "name": "Karim Benzema",
+    "meets_criteria": false,
+    "actual_value": "Not selected in 2018"
+   },
+   {
+    "name": "Anthony Martial",
+    "meets_criteria": false,
+    "actual_value": "Not in 2018 squad"
+   },
+   {
+    "name": "Adrien Rabiot",
+    "meets_criteria": false,
+    "actual_value": "Not in 2018 squad"
+   },
+   {
+    "name": "Kingsley Coman",
+    "meets_criteria": false,
+    "actual_value": "Not in 2018 squad"
+   },
+   {
+    "name": "Alexandre Lacazette",
+    "meets_criteria": false,
+    "actual_value": "Cut from 2018 squad"
+   },
+   {
+    "name": "Samir Nasri",
+    "meets_criteria": false,
+    "actual_value": "Not in 2018 squad"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_Final",
+  "verified_date": "2026-12-09"
+ },
+ {
+  "date": "2027-01-29",
+  "title": "Players who won the 2022 World Cup with Argentina",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Lionel Messi",
+    "meets_criteria": true,
+    "actual_value": "Captain, 2022 winner"
+   },
+   {
+    "name": "Ángel Di María",
+    "meets_criteria": true,
+    "actual_value": "Scored in 2022 final"
+   },
+   {
+    "name": "Lautaro Martínez",
+    "meets_criteria": true,
+    "actual_value": "2022 World Cup winner"
+   },
+   {
+    "name": "Julián Álvarez",
+    "meets_criteria": true,
+    "actual_value": "2022 World Cup winner"
+   },
+   {
+    "name": "Alexis Mac Allister",
+    "meets_criteria": true,
+    "actual_value": "2022 World Cup winner"
+   },
+   {
+    "name": "Enzo Fernández",
+    "meets_criteria": true,
+    "actual_value": "2022 World Cup winner"
+   },
+   {
+    "name": "Emiliano Martínez",
+    "meets_criteria": true,
+    "actual_value": "2022 World Cup winner"
+   },
+   {
+    "name": "Rodrigo De Paul",
+    "meets_criteria": true,
+    "actual_value": "2022 World Cup winner"
+   },
+   {
+    "name": "Nicolás Otamendi",
+    "meets_criteria": true,
+    "actual_value": "2022 World Cup winner"
+   },
+   {
+    "name": "Cristian Romero",
+    "meets_criteria": true,
+    "actual_value": "2022 World Cup winner"
+   },
+   {
+    "name": "Mauro Icardi",
+    "meets_criteria": false,
+    "actual_value": "Not in 2022 squad"
+   },
+   {
+    "name": "Giovani Lo Celso",
+    "meets_criteria": false,
+    "actual_value": "Injured, missed the 2022 World Cup"
+   },
+   {
+    "name": "Sergio Agüero",
+    "meets_criteria": false,
+    "actual_value": "Retired 2021, not in squad"
+   },
+   {
+    "name": "Carlos Tévez",
+    "meets_criteria": false,
+    "actual_value": "Retired, not in squad"
+   },
+   {
+    "name": "Gonzalo Higuaín",
+    "meets_criteria": false,
+    "actual_value": "Retired 2022, not in squad"
+   },
+   {
+    "name": "Javier Pastore",
+    "meets_criteria": false,
+    "actual_value": "Not in 2022 squad"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_squads https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+  "verified_date": "2026-12-09"
+ },
+ {
+  "date": "2027-01-30",
+  "title": "Players who played for both Arsenal and Chelsea",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Ashley Cole",
+    "meets_criteria": true,
+    "actual_value": "Arsenal 1999-2006, Chelsea 2006-14"
+   },
+   {
+    "name": "Petr Čech",
+    "meets_criteria": true,
+    "actual_value": "Chelsea 2004-15, Arsenal 2015-19"
+   },
+   {
+    "name": "Cesc Fàbregas",
+    "meets_criteria": true,
+    "actual_value": "Arsenal 2003-11, Chelsea 2014-19"
+   },
+   {
+    "name": "Olivier Giroud",
+    "meets_criteria": true,
+    "actual_value": "Arsenal 2012-21, Chelsea 2018-21"
+   },
+   {
+    "name": "Willian",
+    "meets_criteria": true,
+    "actual_value": "Chelsea 2013-20, Arsenal 2020-21"
+   },
+   {
+    "name": "Kai Havertz",
+    "meets_criteria": true,
+    "actual_value": "Chelsea 2020-23, Arsenal 2023-"
+   },
+   {
+    "name": "Kepa Arrizabalaga",
+    "meets_criteria": true,
+    "actual_value": "Chelsea 2018-, Arsenal 2025-"
+   },
+   {
+    "name": "David Luiz",
+    "meets_criteria": true,
+    "actual_value": "Chelsea and Arsenal"
+   },
+   {
+    "name": "William Gallas",
+    "meets_criteria": true,
+    "actual_value": "Chelsea 2001-06, Arsenal 2006-10"
+   },
+   {
+    "name": "Nicolas Anelka",
+    "meets_criteria": true,
+    "actual_value": "Arsenal 1997-99, Chelsea 2008-12"
+   },
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": false,
+    "actual_value": "Arsenal, never Chelsea"
+   },
+   {
+    "name": "Dennis Bergkamp",
+    "meets_criteria": false,
+    "actual_value": "Arsenal, never Chelsea"
+   },
+   {
+    "name": "Frank Lampard",
+    "meets_criteria": false,
+    "actual_value": "Chelsea, never Arsenal"
+   },
+   {
+    "name": "Didier Drogba",
+    "meets_criteria": false,
+    "actual_value": "Chelsea, never Arsenal"
+   },
+   {
+    "name": "Eden Hazard",
+    "meets_criteria": false,
+    "actual_value": "Chelsea, never Arsenal"
+   },
+   {
+    "name": "Mesut Özil",
+    "meets_criteria": false,
+    "actual_value": "Arsenal, never Chelsea"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_Arsenal_F.C._players https://en.wikipedia.org/wiki/List_of_Chelsea_F.C._players",
+  "verified_date": "2026-12-09"
+ },
+ {
+  "date": "2027-01-31",
+  "title": "Players who scored in a World Cup final",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Kylian Mbappé",
+    "meets_criteria": true,
+    "actual_value": "Hat-trick in 2022 final"
+   },
+   {
+    "name": "Lionel Messi",
+    "meets_criteria": true,
+    "actual_value": "Scored in 2022 final"
+   },
+   {
+    "name": "Ángel Di María",
+    "meets_criteria": true,
+    "actual_value": "Scored in 2022 final"
+   },
+   {
+    "name": "Zinédine Zidane",
+    "meets_criteria": true,
+    "actual_value": "Scored in 1998 and 2006 finals"
+   },
+   {
+    "name": "Ronaldo Nazário",
+    "meets_criteria": true,
+    "actual_value": "Two goals in 2002 final"
+   },
+   {
+    "name": "Mario Götze",
+    "meets_criteria": true,
+    "actual_value": "Scored in 2014 final"
+   },
+   {
+    "name": "Paul Pogba",
+    "meets_criteria": true,
+    "actual_value": "Scored in 2018 final"
+   },
+   {
+    "name": "Andrés Iniesta",
+    "meets_criteria": true,
+    "actual_value": "Scored in 2010 final"
+   },
+   {
+    "name": "Antoine Griezmann",
+    "meets_criteria": true,
+    "actual_value": "Scored in 2018 final"
+   },
+   {
+    "name": "Pelé",
+    "meets_criteria": true,
+    "actual_value": "Scored in 1958 and 1970 finals"
+   },
+   {
+    "name": "Cristiano Ronaldo",
+    "meets_criteria": false,
+    "actual_value": "Never reached a final"
+   },
+   {
+    "name": "Neymar",
+    "meets_criteria": false,
+    "actual_value": "Never reached a final"
+   },
+   {
+    "name": "Miroslav Klose",
+    "meets_criteria": false,
+    "actual_value": "Played finals, no goal"
+   },
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": false,
+    "actual_value": "2006 final, no goal"
+   },
+   {
+    "name": "Diego Maradona",
+    "meets_criteria": false,
+    "actual_value": "1986/1990 finals, no goal"
+   },
+   {
+    "name": "Lothar Matthäus",
+    "meets_criteria": false,
+    "actual_value": "Played finals, no goal"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals",
+  "verified_date": "2026-12-09"
  }
 ]
