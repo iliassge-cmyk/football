@@ -1,0 +1,49 @@
+name: Flags and crests for new Top 10 players
+
+# Looks for Daily Top 10 answers (including future days in Supabase) that have no flag/club yet, looks them up on Wikipedia
+# and commits them to src/data/answer_extra.json; Netlify then publishes the change.
+on:
+  schedule:
+    - cron: "25 */6 * * *"
+  push:
+    branches: [claude/new-session-jgonqm]
+    paths:
+      - "src/data/daily_top10.json"
+  workflow_dispatch: {}
+
+concurrency:
+  group: auto-challenges
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  badges:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Look up the missing players
+        run: node scripts/fill-answer-badges.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+      - name: Commit and push new entries
+        run: |
+          git config user.name "topbin-bot"
+          git config user.email "topbin-bot@users.noreply.github.com"
+          git add src/data/answer_extra.json
+          if git diff --cached --quiet; then
+            echo "nothing new"
+          else
+            git commit -m "Data: flag and club for new Top 10 players (automatic)"
+            git pull --rebase -q
+            git push
+          fi
