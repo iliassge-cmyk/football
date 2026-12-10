@@ -10,7 +10,6 @@ const DailyTop10 = lazy(() => import('./components/DailyTop10'))
 const Minefield = lazy(() => import('./components/Minefield'))
 const Imposter = lazy(() => import('./components/Imposter'))
 const BiddingWar = lazy(() => import('./components/BiddingWar'))
-const BlindRanking = lazy(() => import('./components/BlindRanking'))
 const HitTheNumber = lazy(() => import('./components/HitTheNumber'))
 const FootballBingo = lazy(() => import('./components/FootballBingo'))
 const GuessPlayer = lazy(() => import('./components/GuessPlayer'))
@@ -43,7 +42,7 @@ export default function App() {
               <Route path="/game/minefield/:date" element={<Minefield mode="date" />} />
               <Route path="/game/imposter" element={<Imposter />} />
               <Route path="/game/bidding-war" element={<BiddingWar />} />
-              <Route path="/game/blind-ranking" element={<BlindRanking />} />
+              <Route path="/game/blind-ranking" element={<Navigate to="/" replace />} />
               <Route path="/game/hit-the-number" element={<HitTheNumber />} />
               <Route path="/game/football-bingo" element={<FootballBingo />} />
               <Route path="/game/guess-the-player" element={<GuessPlayer />} />

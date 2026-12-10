@@ -14,7 +14,7 @@ export const SEO_PAGES = {
     title: 'TopBin | Free Football Trivia Games',
     description: 'Free football trivia games: Guess the Player, Triple Challenge, Daily Top 10, Minefield, Higher or Lower and party games. No signup. Play alone or with friends.',
     h1: 'Free football trivia games',
-    intro: 'Play the daily football challenges, rank footballers blind, bid against your friends and climb the leaderboard. Everything is free and works on your phone.',
+    intro: 'Play the daily football challenges, bid against your friends and climb the leaderboard. Everything is free and works on your phone.',
   },
   '/game/guess-the-player': {
     title: 'Guess the Player from His Market Value | TopBin',
@@ -42,21 +42,15 @@ export const SEO_PAGES = {
   },
   '/game/imposter': {
     title: 'Imposter - Football Party Game for Friends | TopBin',
-    description: 'Pass-the-phone football party game: everybody knows the player except one imposter. Give one-word clues and find out who is bluffing.',
+    description: 'Pass-the-phone football party game: everybody gets the same player, one gets a similar one without knowing. Give one-word clues and find the imposter.',
     h1: 'Imposter - the football party game',
-    intro: 'Everybody gets the same footballer, except one imposter. Give one-word clues and work out who is bluffing.',
+    intro: 'Everybody gets the same footballer, except one imposter who unknowingly gets a similar one. Give one-word clues and work out who it is.',
   },
   '/game/bidding-war': {
     title: 'Bidding War - Football Auction Draft Game | TopBin',
     description: 'A €20 budget for 5 players: bid against friends or a bot in a football auction draft. One phone or online with chat.',
     h1: 'Bidding War - football auction draft',
     intro: 'Each team has €20 to bid for five players. Play on one phone, online with up to four friends, or against a bot, then compare the teams.',
-  },
-  '/game/blind-ranking': {
-    title: 'Blind Ranking - Rank Footballers Blind | TopBin',
-    description: 'Rank footballers one by one without knowing who comes next, on any topic you choose. Play online with friends and argue about the result.',
-    h1: 'Blind Ranking with footballers',
-    intro: 'A footballer appears and you must rank him right away. Pick any topic, play with friends online, then compare the rankings side by side.',
   },
   '/game/football-bingo': {
     title: 'Football Bingo - Random Footballer Grid for Friends | TopBin',

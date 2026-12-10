@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Check, Copy, Crown, ShareNetwork } from '@phosphor-icons/react'
-import { Dots, Notice } from './BlindOnlineGame'
+import { Dots, Notice } from './GameShared'
 import { DraftView, ResultView, catOf } from './HitParts'
 import { ChatDock, RoomChat } from './RoomChat'
 import { supabase } from '../lib/supabaseClient'
 import { cleanName, tabId } from '../lib/bwIdentity'
 import { containsProfanity } from '../lib/profanity'
-import { MAX_PLAYERS, drawRound, draftOrder } from '../lib/hitTheNumber'
-import { PLAYER_COLORS } from '../lib/blindRanking'
+import { MAX_PLAYERS, TEAM_SIZE, drawRound, draftOrder } from '../lib/hitTheNumber'
+import { fitsReq, parseReq } from '../lib/hitRequirements'
+import { PLAYER_COLORS } from '../lib/playerColors'
 
 const GRACE_MS = 9000 // how long a player may be away before his picks are skipped
 const WAIT_FOR_OPPONENT_MS = 14000
@@ -18,8 +19,9 @@ function parseConfig(p) {
   const cat = catOf(String(p.categoryId))
   const target = Number(p.target)
   const seats = p.seats.filter((k) => typeof k === 'string').slice(0, MAX_PLAYERS)
-  if (!cat || !Number.isInteger(target) || target < 1 || target > 5000 || !seats.length) return null
-  return { categoryId: cat.id, target, seats, names: seats.map((_, i) => cleanName(p.names[i], `Player ${i + 1}`)) }
+  const reqs = Array.isArray(p.reqs) ? p.reqs.map(parseReq).filter(Boolean) : []
+  if (!cat || !Number.isInteger(target) || target < 1 || target > 5000 || !seats.length || reqs.length !== TEAM_SIZE) return null
+  return { categoryId: cat.id, target, reqs, seats, names: seats.map((_, i) => cleanName(p.names[i], `Player ${i + 1}`)) }
 }
 
 /**
@@ -70,7 +72,9 @@ export default function HitOnlineGame({ code, role, playerName, mode = 'room', o
     if (n >= order.length || order[n] !== seat) return false
     if (id !== null) {
       const cat = catOf(cfg.categoryId)
-      if (!cat.pool.some((p) => p.id === id) || picksRef.current.some((pk) => pk.id === id)) return false
+      const player = cat.pool.find((p) => p.id === id)
+      const req = cfg.reqs[picksRef.current.filter((pk) => pk.seat === seat).length]
+      if (!player || !fitsReq(player, req) || picksRef.current.some((pk) => pk.id === id)) return false
     }
     setLog([...picksRef.current, { seat, id }])
     return true
@@ -215,7 +219,7 @@ export default function HitOnlineGame({ code, role, playerName, mode = 'room', o
   }, [gone, picks.length])
 
   const byId = useMemo(() => (cat ? new Map(cat.pool.map((p) => [p.id, p])) : new Map()), [cat])
-  const teams = config ? config.seats.map((_, s) => picks.filter((pk) => pk.seat === s && pk.id).map((pk) => byId.get(pk.id)).filter(Boolean)) : []
+  const teams = config ? config.seats.map((_, s) => picks.filter((pk) => pk.seat === s).map((pk) => byId.get(pk.id) ?? null)) : []
   const names = config ? config.seats.map((k, i) => (k === myKey ? 'You' : config.names[i])) : []
 
   function lockIn(p) {
@@ -312,6 +316,7 @@ export default function HitOnlineGame({ code, role, playerName, mode = 'room', o
         <DraftView
           cat={cat}
           target={config.target}
+          reqs={config.reqs}
           teams={teams}
           names={names}
           activeSeat={turnSeat}

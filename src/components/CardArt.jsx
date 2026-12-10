@@ -51,34 +51,6 @@ export function BiddingArt() {
   )
 }
 
-/** A ranking with one name placed and the rest still open. */
-export function BlindArt() {
-  return (
-    <Frame from="from-sky-900/70">
-      <div className="w-48 space-y-1.5">
-        {[
-          ['1', null],
-          ['2', 'Argentina'],
-          ['3', null],
-          ['4', 'Portugal'],
-        ].map(([rank, nation]) => (
-          <div key={rank} className={`flex h-6 items-center gap-2 rounded-lg border px-2 ${nation ? 'border-sky-400 bg-sky-400/20' : 'border-dashed border-white/25'}`}>
-            <span className="font-display text-sm font-extrabold text-white">{rank}</span>
-            {nation ? (
-              <>
-                <Flag nation={nation} />
-                <span className="h-2 flex-1 rounded-full bg-white/50" />
-              </>
-            ) : (
-              <span className="flex-1 text-center text-xs font-bold text-white/40">?</span>
-            )}
-          </div>
-        ))}
-      </div>
-    </Frame>
-  )
-}
-
 /** A target number and the players that add up to it. */
 export function NumberArt() {
   return (

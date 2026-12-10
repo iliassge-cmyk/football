@@ -12,8 +12,8 @@ export const SEO_CONTENT = {
     ],
     faq: [
       { q: 'Is TopBin free?', a: 'Yes. Every game on TopBin is free to play. You can play without an account; a free account adds leaderboards, streaks and friends.' },
-      { q: 'Which football games can I play on TopBin?', a: 'Guess the Player, Triple Challenge, Daily Top 10, Minefield, Imposter, Bidding War, Blind Ranking, Hit the Number, Football Bingo, Higher or Lower (market value, transfer fees, goals, assists) and Guess the Year.' },
-      { q: 'Can I play football quizzes with friends?', a: 'Yes. Imposter, Bidding War, Blind Ranking, Hit the Number and Football Bingo can be played on one phone, and most of them also online in a room with chat.' },
+      { q: 'Which football games can I play on TopBin?', a: 'Guess the Player, Triple Challenge, Daily Top 10, Minefield, Imposter, Bidding War, Hit the Number, Football Bingo, Higher or Lower (market value, transfer fees, goals, assists) and Guess the Year.' },
+      { q: 'Can I play football quizzes with friends?', a: 'Yes. Imposter, Bidding War, Hit the Number and Football Bingo can be played on one phone, and most of them also online in a room with chat.' },
       { q: 'Do I need to download an app?', a: 'No. TopBin runs in your browser on phone, tablet and desktop.' },
     ],
   },
@@ -68,13 +68,13 @@ export const SEO_CONTENT = {
   '/game/imposter': {
     heading: 'How the Imposter football party game works',
     howTo: [
-      'Set up your players and pass the phone around. Everyone sees the same footballer card, except one secret Imposter.',
-      'Go around twice and say one word connected to the player. The Imposter has to bluff.',
+      'Set up your players and pass the phone around. Everyone sees the same footballer card, except one secret Imposter, who gets a different but similar footballer without being told.',
+      'Go around twice and say one word about your player. Listen closely: somebody is talking about someone else, maybe you.',
       'Vote out who you think the Imposter is, out loud, no phone needed.',
     ],
     faq: [
       { q: 'How many players do I need for Imposter?', a: 'It is a group game on one phone: the more friends, the more fun the bluffing gets.' },
-      { q: 'What does the Imposter see?', a: 'The Imposter does not know which footballer the others are describing and has to bluff from the clues.' },
+      { q: 'What does the Imposter see?', a: 'A different but similar footballer. The card looks like everybody else’s, so the Imposter only finds out from the clues of the others.' },
     ],
   },
   '/game/bidding-war': {
@@ -89,23 +89,12 @@ export const SEO_CONTENT = {
       { q: 'How much money does each team have?', a: 'Every team starts with a budget of €20 for five players.' },
     ],
   },
-  '/game/blind-ranking': {
-    heading: 'How Blind Ranking with footballers works',
-    howTo: [
-      'A footballer appears and you must put him on a rank right away. You do not know who comes next and there is no going back.',
-      'Pick any topic you like.',
-      'With friends everybody ranks each footballer in turn. At the end the rankings are shown side by side.',
-    ],
-    faq: [
-      { q: 'Is there a winner in Blind Ranking?', a: 'No points and no winner. The fun is arguing about whose ranking is better.' },
-      { q: 'Can I play Blind Ranking online?', a: 'Yes, on one phone with 1 to 4 players or online with friends in a room.' },
-    ],
-  },
   '/game/hit-the-number': {
     heading: 'How Hit the Number works',
     howTo: [
       'A target number appears, for example 240 career goals.',
       'Take turns drafting five footballers whose numbers should add up to it. Every footballer can be taken only once.',
+      'Every pick has its own rule, for example: played for Borussia Dortmund, 190 cm or taller, or World Cup winner.',
       'You do not see the numbers until the end. Going over is fine, only the distance to the target counts. Closest sum wins.',
     ],
     faq: [

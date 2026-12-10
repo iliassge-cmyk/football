@@ -3,13 +3,13 @@ import { useSearchParams } from 'react-router-dom'
 import { Calculator, CaretLeft, CaretRight, DeviceMobile, DoorOpen, Lightning, PlusCircle, UsersThree, X } from '@phosphor-icons/react'
 import BiddingJoinRoom from './BiddingJoinRoom'
 import BiddingQuickMatch from './BiddingQuickMatch'
-import { ModeButton } from './BlindParts'
+import { ModeButton } from './GameShared'
 import { DraftView, ResultView, catOf } from './HitParts'
 import HitOnlineGame from './HitOnlineGame'
 import { useAuth } from '../lib/AuthContext'
 import { cleanName, guestName, isRoomCode, newRoomCode } from '../lib/bwIdentity'
 import { ACTIVE_CATEGORIES, MAX_PLAYERS, drawRound, draftOrder } from '../lib/hitTheNumber'
-import { PLAYER_COLORS } from '../lib/blindRanking'
+import { PLAYER_COLORS } from '../lib/playerColors'
 import { isBackendConfigured } from '../lib/supabaseClient'
 
 /** Everybody on one phone (1-4 players): a target, a snake draft of five footballers each, the closest sum wins. */
@@ -17,7 +17,7 @@ function LocalGame({ onBack }) {
   const [phase, setPhase] = useState('setup') // setup | draft | result
   const [count, setCount] = useState(2)
   const [names, setNames] = useState(['', '', '', ''])
-  const [round, setRound] = useState(null) // { categoryId, target }
+  const [round, setRound] = useState(null) // { categoryId, target, reqs }
   const [teams, setTeams] = useState([])
   const [step, setStep] = useState(0) // how many picks have been made
   const [query, setQuery] = useState('')
@@ -45,7 +45,7 @@ function LocalGame({ onBack }) {
       <div className="mx-auto max-w-md">
         <button onClick={onBack} className="mb-4 text-sm text-white/50 transition hover:text-white">‹ Modes</button>
         <h2 className="mb-1 font-display text-2xl font-bold text-white">Same phone</h2>
-        <p className="mb-6 text-sm text-white/50">Draft five footballers each, pass the phone around.</p>
+        <p className="mb-6 text-sm text-white/50">Draft five footballers each, every pick has its own rule. Pass the phone around.</p>
         <label className="mb-1 block text-sm text-white/70">Players on this phone</label>
         <div className="mb-6 flex items-center gap-3">
           <button onClick={() => setCount(Math.max(1, count - 1))} disabled={count <= 1} aria-label="Fewer players" className="rounded-lg bg-white/10 p-2 text-white transition hover:bg-white/20 disabled:opacity-30">
@@ -83,6 +83,7 @@ function LocalGame({ onBack }) {
       <DraftView
         cat={cat}
         target={round.target}
+        reqs={round.reqs}
         teams={teams}
         names={labels}
         activeSeat={order[step]}
@@ -160,7 +161,7 @@ export default function HitTheNumber() {
           <Calculator weight="fill" size={26} />
         </span>
         <h1 className="font-display text-4xl font-extrabold text-white">Hit the Number</h1>
-        <p className="mt-1 text-sm text-white/50">Five footballers, one target. Closest sum wins.</p>
+        <p className="mt-1 text-sm text-white/50">Five footballers, five rules, one target. Closest sum wins.</p>
       </div>
       <div className="space-y-3">
         <ModeButton primary icon={<DeviceMobile weight="fill" size={24} />} title="Same phone" subtitle="1-4 players, pass the phone around" onClick={() => setMode({ name: 'local' })} />

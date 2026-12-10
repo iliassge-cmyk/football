@@ -44,8 +44,8 @@
 
 [[redirects]]
   from = "/game/blind-ranking"
-  to = "/game/blind-ranking/index.html"
-  status = 200
+  to = "/"
+  status = 301
   force = true
 
 [[redirects]]

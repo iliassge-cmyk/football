@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Check, Copy, Crown, ShareNetwork } from '@phosphor-icons/react'
-import { Dots, Notice } from './BlindOnlineGame'
+import { Dots, Notice } from './GameShared'
 import { BingoBoard, GuessSheet, TurnBar, Verdict } from './BingoParts'
 import { ChatDock, RoomChat } from './RoomChat'
 import { supabase } from '../lib/supabaseClient'
@@ -8,7 +8,7 @@ import { cleanName, tabId } from '../lib/bwIdentity'
 import { containsProfanity } from '../lib/profanity'
 import { categoryOf, randomGrid } from '../lib/bingo'
 import { applyMove, isOver, newGame } from '../lib/bingoGame'
-import { PLAYER_COLORS } from '../lib/blindRanking'
+import { PLAYER_COLORS } from '../lib/playerColors'
 
 const MAX_PLAYERS = 2 // a duel
 const GRACE_MS = 9000 // how long a player may be away before his turns are skipped

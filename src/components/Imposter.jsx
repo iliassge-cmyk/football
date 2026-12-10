@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { CaretLeft, CaretRight, Eye, EyeSlash, Skull, SoccerBall } from '@phosphor-icons/react'
+import { CaretLeft, CaretRight, Eye, EyeSlash, SoccerBall } from '@phosphor-icons/react'
+import PlayerIdentity from './PlayerIdentity'
+import { similarPlayer } from '../lib/similarPlayer'
 import players from '../data/players.json'
 import { CLUB_LEAGUE, LEAGUE_OPTIONS } from '../lib/leagues'
 
@@ -62,6 +64,11 @@ function pickSecretPlayer(leagueId) {
   }
   return player
 }
+/** The footballer everybody gets, and the similar one only the Imposter gets. */
+function dealPlayers(leagueId) {
+  const secret = pickSecretPlayer(leagueId)
+  return { secret, decoy: similarPlayer(secret, POOLS[leagueId] ?? PLAYER_POOL) }
+}
 function pickImposter(counts, last) {
   const min = Math.min(...counts)
   const weights = counts.map((c, i) => 2 ** -(c - min) * (i === last ? 0.15 : 1))
@@ -79,7 +86,7 @@ export default function Imposter() {
   const [leagueId, setLeagueId] = useState(readLeague)
   const [names, setNames] = useState(['', '', '', ''])
   const [participants, setParticipants] = useState([])
-  const [secretPlayer, setSecretPlayer] = useState(null)
+  const [deal, setDeal] = useState(null) // { secret, decoy }
   const [imposterIndex, setImposterIndex] = useState(null)
   const [imposterCounts, setImposterCounts] = useState([])
   const [turnIndex, setTurnIndex] = useState(0)
@@ -103,7 +110,7 @@ export default function Imposter() {
     const counts = sameGroup && imposterCounts.length === finalNames.length ? imposterCounts : finalNames.map(() => 0)
     const pick = pickImposter(counts, sameGroup ? imposterIndex : null)
     setParticipants(finalNames)
-    setSecretPlayer(pickSecretPlayer(leagueId))
+    setDeal(dealPlayers(leagueId))
     setImposterIndex(pick)
     setImposterCounts(counts.map((c, i) => (i === pick ? c + 1 : c)))
     setTurnIndex(0)
@@ -127,7 +134,7 @@ export default function Imposter() {
 
   function playAgainSamePlayers() {
     const pick = pickImposter(imposterCounts, imposterIndex)
-    setSecretPlayer(pickSecretPlayer(leagueId))
+    setDeal(dealPlayers(leagueId))
     setImposterIndex(pick)
     setImposterCounts(imposterCounts.map((c, i) => (i === pick ? c + 1 : c)))
     setTurnIndex(0)
@@ -218,7 +225,7 @@ export default function Imposter() {
 
   if (phase === 'reveal') {
     const currentName = participants[turnIndex]
-    const isImposter = turnIndex === imposterIndex
+    const card = turnIndex === imposterIndex ? deal.decoy : deal.secret
 
     if (cardStage === 'pass') {
       return (
@@ -254,25 +261,12 @@ export default function Imposter() {
               <p className="text-sm text-white/50">Tap to reveal</p>
             </div>
 
+            {/* both cards look exactly the same: the Imposter must not notice */}
             <div
-              className={`absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 [backface-visibility:hidden] ${
-                isImposter ? 'border-red-500 bg-red-500/10' : 'border-orange-glow bg-orange-glow/10'
-              }`}
+              className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-orange-glow bg-orange-glow/10 p-4 [backface-visibility:hidden]"
               style={{ transform: 'rotateY(180deg)' }}
             >
-              {isImposter ? (
-                <>
-                  <Skull weight="fill" size={40} className="text-red-400" />
-                  <p className="font-display text-2xl font-bold text-red-400">IMPOSTER</p>
-                  <p className="text-xs text-white/50">You don't know the player - bluff your way through!</p>
-                </>
-              ) : (
-                <>
-                  <SoccerBall weight="fill" size={32} className="text-orange-glow" />
-                  <p className="font-display text-2xl font-bold text-white text-center leading-tight">{secretPlayer.name}</p>
-                  <p className="text-xs text-white/50">{secretPlayer.club}</p>
-                </>
-              )}
+              <PlayerIdentity name={card.name} club={card.club} nationality={card.nationality} />
             </div>
           </motion.div>
         </div>
@@ -296,8 +290,8 @@ export default function Imposter() {
     <div className="mx-auto max-w-md text-center">
       <h2 className="font-display text-3xl font-bold text-white mb-3">Everyone's seen their card!</h2>
       <div className="glass-card rounded-2xl p-6 text-left text-sm text-white/70 leading-relaxed space-y-2 mb-6">
-        <p>1. Go around the group - each person says <strong className="text-white">one word</strong> connected to the player. Two rounds.</p>
-        <p>2. Then vote out loud: who do you think is the Imposter?</p>
+        <p>1. Go around the group - each person says <strong className="text-white">one word</strong> about their player. Two rounds.</p>
+        <p>2. One of you has a different, similar player - and maybe doesn't know it yet. Vote out loud: who is the Imposter?</p>
         <p>3. Once you've voted, reveal the answer below.</p>
       </div>
 
@@ -310,10 +304,18 @@ export default function Imposter() {
         </button>
       ) : (
         <div className="glass-card rounded-2xl p-6 mb-4">
-          <p className="text-sm text-white/50 mb-1">The secret player was</p>
-          <p className="font-display text-2xl font-bold text-orange-glow mb-4">{secretPlayer.name}</p>
           <p className="text-sm text-white/50 mb-1">The Imposter was</p>
-          <p className="font-display text-2xl font-bold text-red-400">{participants[imposterIndex]}</p>
+          <p className="font-display text-3xl font-bold text-red-400 mb-5">{participants[imposterIndex]}</p>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-orange-glow/50 bg-orange-glow/10 p-3">
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-orange-glow">Everyone else</p>
+              <PlayerIdentity name={deal.secret.name} club={deal.secret.club} nationality={deal.secret.nationality} />
+            </div>
+            <div className="rounded-xl border border-red-500/60 bg-red-500/10 p-3">
+              <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-red-400">Imposter</p>
+              <PlayerIdentity name={deal.decoy.name} club={deal.decoy.club} nationality={deal.decoy.nationality} />
+            </div>
+          </div>
         </div>
       )}
 

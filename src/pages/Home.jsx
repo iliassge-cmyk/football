@@ -1,8 +1,8 @@
-import { Bomb, CalendarBlank, Calculator, ChartLineUp, Gavel, ListNumbers, SquaresFour, ArrowsDownUp, Skull, Target, Trophy } from '@phosphor-icons/react'
+import { Bomb, CalendarBlank, Calculator, ChartLineUp, Gavel, SquaresFour, ArrowsDownUp, Skull, Target, Trophy } from '@phosphor-icons/react'
 import GameCard from '../components/GameCard'
 import ComingSoonTile from '../components/ComingSoonTile'
 import { GuessArt, MinefieldArt, TopTenArt, TripleArt } from '../components/HomeArt'
-import { BiddingArt, BingoArt, BlindArt, HigherLowerArt, ImposterArt, NumberArt, YearArt } from '../components/CardArt'
+import { BiddingArt, BingoArt, HigherLowerArt, ImposterArt, NumberArt, YearArt } from '../components/CardArt'
 import EloBanner from '../components/EloBanner'
 import { useRankedStatus } from '../lib/useRankedStatus'
 
@@ -50,9 +50,8 @@ const TODAY_GAMES = [
 ]
 
 const MULTIPLAYER_GAMES = [
-  { to: '/game/imposter', art: <ImposterArt />, name: 'Imposter', tagline: 'Pass-the-phone party game. One of you doesn’t know the player.', icon: <Skull weight="fill" size={32} /> },
+  { to: '/game/imposter', art: <ImposterArt />, name: 'Imposter', tagline: 'Pass-the-phone party game. One of you has a different player – maybe you.', icon: <Skull weight="fill" size={32} /> },
   { to: '/game/bidding-war', art: <BiddingArt />, name: 'Bidding War', tagline: 'Pass-the-phone auction draft. Budget, bids, bragging rights.', icon: <Gavel weight="fill" size={32} /> },
-  { to: '/game/blind-ranking', art: <BlindArt />, name: 'Blind Ranking', tagline: 'Rank footballers one by one, blind. Pick your own topic.', icon: <ListNumbers weight="fill" size={32} /> },
   { to: '/game/hit-the-number', art: <NumberArt />, name: 'Hit the Number', tagline: 'Draft 5 footballers whose stats add up to the target.', icon: <Calculator weight="fill" size={32} /> },
   { to: '/game/football-bingo', art: <BingoArt />, name: 'Football Bingo', tagline: 'Fill the 3x3 grid: a footballer for every pair of clubs, nations and titles.', icon: <SquaresFour weight="fill" size={32} /> },
 ]

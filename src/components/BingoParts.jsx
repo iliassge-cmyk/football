@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import { Heart, X } from '@phosphor-icons/react'
-import { Crest } from './BlindParts'
+import { Crest, Flag } from './Visuals'
+import { CategoryIcon, Silhouette } from './BingoIcons'
 import { BINGO_PLAYERS, TYPE_NAME, bingoPlayer, solutionsOf } from '../lib/bingo'
 import { isOver, scores } from '../lib/bingoGame'
-import { PLAYER_COLORS } from '../lib/blindRanking'
+import { PLAYER_COLORS } from '../lib/playerColors'
 import { normalizeSearch } from '../lib/textNormalize'
 
 const Head = ({ cat }) => (
-  <span className="flex min-h-[3.25rem] flex-col items-center justify-center rounded-xl bg-white/[0.07] px-1 text-center">
-    <span className="text-xs font-semibold leading-tight text-white">{cat.label}</span>
-    <span className="mt-0.5 text-[9px] uppercase tracking-wider text-white/35">{TYPE_NAME[cat.type]}</span>
+  <span className="flex min-h-[4.75rem] min-w-0 flex-col items-center justify-center gap-1 rounded-xl bg-white/[0.07] px-1 py-1.5 text-center">
+    <CategoryIcon cat={cat} />
+    <span className="w-full hyphens-auto break-words text-[10px] font-semibold leading-tight text-white sm:text-xs" lang="en">{cat.label}</span>
+    {cat.type === 'coach' && <span className="text-[9px] uppercase leading-none tracking-wider text-white/40">{TYPE_NAME[cat.type]}</span>}
   </span>
 )
 
@@ -17,7 +19,7 @@ const Head = ({ cat }) => (
 export function BingoBoard({ grid, state, names, onCell, lastCell = -1 }) {
   const over = isOver(state)
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_repeat(3,minmax(0,1.5fr))] gap-1.5">
+    <div className="grid grid-cols-[minmax(0,1.25fr)_repeat(3,minmax(0,1.3fr))] gap-1.5">
       <span />
       {grid.cols.map((c) => <Head key={`${c.type}:${c.key}`} cat={c} />)}
       {grid.rows.map((r, ri) => (
@@ -38,7 +40,23 @@ export function BingoBoard({ grid, state, names, onCell, lastCell = -1 }) {
                 } ${i === lastCell ? 'ring-2 ring-white/70' : ''}`}
                 style={c ? { background: PLAYER_COLORS[c.seat] } : undefined}
               >
-                {c ? p?.name : over ? `${solutionsOf(r, grid.cols[ci]).length} fit` : onCell ? '+' : ''}
+                {c ? (
+                  <>
+                    <Silhouette className="h-7 w-7 opacity-70 sm:h-10 sm:w-10" />
+                    <span className="my-0.5 flex items-center gap-1">
+                      <Flag nation={p?.nationality} className="h-3 w-[18px]" />
+                      <Crest club={p?.club} className="h-4 w-4" />
+                    </span>
+                    <span className="line-clamp-2 w-full break-words text-[11px] leading-tight">{p?.name}</span>
+                  </>
+                ) : over ? (
+                  `${solutionsOf(r, grid.cols[ci]).length} fit`
+                ) : (
+                  <span className="relative flex items-center justify-center">
+                    <Silhouette className="h-10 w-10 text-white/10" />
+                    {onCell && <span className="absolute text-xl text-white/60">+</span>}
+                  </span>
+                )}
               </button>
             )
           })}
@@ -82,6 +100,11 @@ export function GuessSheet({ grid, cell, used, onGuess, onClose }) {
       <div className="glass-card relative w-full max-w-sm rounded-2xl p-4" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} aria-label="Close" className="absolute right-3 top-3 text-white/50 transition-colors hover:text-white"><X size={20} weight="bold" /></button>
         <p className="pr-6 text-xs font-semibold uppercase tracking-wider text-white/45">Who fits both?</p>
+        <div className="mb-3 flex items-center gap-3">
+          <CategoryIcon cat={row} />
+          <span className="text-white/40">+</span>
+          <CategoryIcon cat={col} />
+        </div>
         <p className="mb-3 font-display text-lg font-bold text-white">{row.label} <span className="text-white/40">+</span> {col.label}</p>
         <input
           autoFocus
@@ -95,7 +118,10 @@ export function GuessSheet({ grid, cell, used, onGuess, onClose }) {
           {matches.map((p) => (
             <li key={p.id}>
               <button onClick={() => onGuess(p)} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2.5 text-left transition hover:bg-white/10">
-                <Crest p={p} size="h-5 w-5 shrink-0" />
+                <span className="flex shrink-0 flex-col items-center gap-1">
+                  <Flag nation={p.nationality} className="h-3.5 w-[21px]" />
+                  <Crest club={p.club} className="h-5 w-5" />
+                </span>
                 <span className="min-w-0">
                   <span className="block truncate font-semibold text-white">{p.name}</span>
                   <span className="block truncate text-xs text-white/45">{p.club} · {p.nationality}</span>
