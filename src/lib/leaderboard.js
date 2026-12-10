@@ -10,6 +10,10 @@ export async function resolveUserId(userId) {
   return user?.id ?? null
 }
 
+export async function getFriendIds() {
+  return myFriendIds()
+}
+
 async function myFriendIds() {
   const {
     data: { user },

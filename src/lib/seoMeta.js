@@ -18,9 +18,9 @@ export const SEO_PAGES = {
   },
   '/game/guess-the-player': {
     title: 'Guess the Player from His Market Value | TopBin',
-    description: 'One footballer a day: guess the player from his market value curve. Four tries, new hints after every miss. Free, no signup.',
+    description: 'Guess the player from his market value curve. Three players a day, the fewer hints you need the more points. Free.',
     h1: 'Guess the player from his market value',
-    intro: 'A line shows a footballer\'s market value over his whole career. Can you name him? A new player every day.',
+    intro: 'A line shows a footballer\'s market value over his whole career. Can you name him? Three new players every day.',
   },
   '/game/triple-challenge': {
     title: 'Triple Challenge - Name a Player for All 3 | TopBin',

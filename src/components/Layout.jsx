@@ -21,7 +21,7 @@ const NAV_ITEMS = [
   { to: '/', end: true, label: 'Home' },
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/friends', label: 'Friends' },
-  { to: '/leaderboard/daily_top10', label: 'Leaderboard' },
+  { to: '/leaderboard/elo', label: 'Leaderboard' },
 ]
 
 export default function Layout() {

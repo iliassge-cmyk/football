@@ -4,8 +4,9 @@ import { motion } from 'framer-motion'
 import { Heart, HeartBreak } from '@phosphor-icons/react'
 import Confetti from './Confetti'
 import ShareResult from './ShareResult'
+import EloResult from './EloResult'
+import { eloTop10 } from '../lib/elo'
 import DayPicker from './DayPicker'
-import GameIntroModal from './GameIntroModal'
 import StreakFreezePopup from './StreakFreezePopup'
 import { useAuth } from '../lib/AuthContext'
 import {
@@ -31,7 +32,6 @@ const SEARCH_POOLS = {
   clubs: [...new Set([...CLUB_NAMES, ...extraNames.clubs])],
   managers: extraNames.managers,
 }
-const KIND_LABEL = { player: 'entries', club: 'clubs', manager: 'managers' }
 const KIND_PLACEHOLDER = { player: 'Type a name…', club: 'Type a club…', manager: 'Type a manager…' }
 const normalize = normalizeSearch
 const PLAYER_INFO = new Map(players.map((p) => [normalize(p.name), p]))
@@ -302,13 +302,6 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
 
   return (
     <div className="mx-auto max-w-xl">
-      <GameIntroModal gameKey="daily-top10" title="Daily Top 10">
-        <p>
-          Name all 10 {KIND_LABEL[questionKind]} on today's list, in any order. You've got 3 lives - a
-          wrong or repeated guess costs one.
-        </p>
-        <p>Only today's challenge is ranked. Pick a past day above anytime to practice - it never touches your ranking.</p>
-      </GameIntroModal>
 
       <DayPicker basePath="/game/daily-top10" activeDate={date} availableDates={availableDates} />
 
@@ -417,6 +410,7 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
                   : 'Under 5 - your streak breaks unless you use a freeze'}
             </p>
           )}
+          {isRankedRun && <EloResult delta={eloTop10(foundCount, lives, status === 'won')} />}
           <div className="mt-4 flex justify-center gap-3">
             {!isRankedRun && (
               <button

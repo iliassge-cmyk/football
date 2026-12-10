@@ -4,7 +4,6 @@ import { CaretDown, CaretUp, Check, Flame, Trophy, X } from '@phosphor-icons/rea
 import CountUp from './CountUp'
 import Confetti from './Confetti'
 import ShareResult from './ShareResult'
-import GameIntroModal from './GameIntroModal'
 import { pickPairWithoutRepeat, pickWithoutRepeat } from '../lib/sampling'
 import { submitScore, getMyHighscore } from '../lib/scores'
 
@@ -17,7 +16,7 @@ const SHAKE_MS = 600
  * `renderIdentity` draws the card's player/transfer label,
  * `formatValue` formats the compared attribute for display.
  */
-export default function HigherLowerGame({ gameType, dataset, attribute, formatValue, renderIdentity, title, hint, intro }) {
+export default function HigherLowerGame({ gameType, dataset, attribute, formatValue, renderIdentity, title, hint }) {
   const [pair, setPair] = useState(() => pickPairWithoutRepeat(dataset, gameType))
   const [revealed, setRevealed] = useState(false)
   const [streak, setStreak] = useState(0)
@@ -131,11 +130,6 @@ export default function HigherLowerGame({ gameType, dataset, attribute, formatVa
 
   return (
     <div className="mx-auto max-w-3xl">
-      {intro && (
-        <GameIntroModal gameKey={gameType} title={intro.title}>
-          {intro.body}
-        </GameIntroModal>
-      )}
 
       <div className="flex items-center justify-between mb-4">
         <div>

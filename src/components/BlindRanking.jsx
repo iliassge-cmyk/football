@@ -5,7 +5,6 @@ import BiddingJoinRoom from './BiddingJoinRoom'
 import BiddingQuickMatch from './BiddingQuickMatch'
 import BlindOnlineGame from './BlindOnlineGame'
 import { ModeButton, PassPhone, Play, Rankings, Setup } from './BlindParts'
-import GameIntroModal from './GameIntroModal'
 import { useAuth } from '../lib/AuthContext'
 import { cleanName, guestName, isRoomCode, newRoomCode } from '../lib/bwIdentity'
 import { PLAYER_COLORS, drawSequence } from '../lib/blindRanking'
@@ -121,10 +120,6 @@ export default function BlindRanking() {
   }
   return (
     <div className="mx-auto max-w-md">
-      <GameIntroModal gameKey="blind-ranking" title="Blind Ranking">
-        <p>A footballer appears. Put him on a rank right away - you don't know who comes next, and there is no going back.</p>
-        <p>Pick any topic you like. With friends on one phone, a footballer is placed by everybody in turn before the next one appears. When everyone is done, the rankings are shown side by side. No points, no winner - argue about who ranked better.</p>
-      </GameIntroModal>
       <div className="mb-8 mt-2 text-center">
         <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-glow text-ink-950">
           <ListNumbers weight="fill" size={26} />

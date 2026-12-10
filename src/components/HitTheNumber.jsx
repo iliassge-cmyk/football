@@ -4,7 +4,6 @@ import { Calculator, CaretLeft, CaretRight, DeviceMobile, DoorOpen, Lightning, P
 import BiddingJoinRoom from './BiddingJoinRoom'
 import BiddingQuickMatch from './BiddingQuickMatch'
 import { ModeButton } from './BlindParts'
-import GameIntroModal from './GameIntroModal'
 import { DraftView, ResultView, catOf } from './HitParts'
 import HitOnlineGame from './HitOnlineGame'
 import { useAuth } from '../lib/AuthContext'
@@ -156,10 +155,6 @@ export default function HitTheNumber() {
   }
   return (
     <div className="mx-auto max-w-md">
-      <GameIntroModal gameKey="hit-the-number" title="Hit the Number">
-        <p>A target number appears, like 240 career goals. Draft five footballers whose numbers add up to it - as close as you can.</p>
-        <p>Take turns picking, every footballer can only be taken once. You never see the numbers until the end. Going over is fine, only the distance counts.</p>
-      </GameIntroModal>
       <div className="mb-8 mt-2 text-center">
         <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-glow text-ink-950">
           <Calculator weight="fill" size={26} />

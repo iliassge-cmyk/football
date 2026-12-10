@@ -2,25 +2,29 @@ import { Bomb, CalendarBlank, Calculator, ChartLineUp, Gavel, ListNumbers, Squar
 import GameCard from '../components/GameCard'
 import ComingSoonTile from '../components/ComingSoonTile'
 import { GuessArt, MinefieldArt, TopTenArt, TripleArt } from '../components/HomeArt'
+import { BiddingArt, BingoArt, BlindArt, HigherLowerArt, ImposterArt, NumberArt, YearArt } from '../components/CardArt'
+import EloBanner from '../components/EloBanner'
 import { useRankedStatus } from '../lib/useRankedStatus'
 
 const TODAY_GAMES = [
   {
     to: '/game/guess-the-player',
     name: 'Guess the Player',
-    tagline: 'One market value curve. Who is it?',
+    tagline: 'Three players, four hints each. The fewer you need, the more points.',
     icon: <ChartLineUp weight="fill" size={32} />,
     badge: 'New',
     fresh: true,
+    ranked: true,
     art: <GuessArt />,
   },
   {
     to: '/game/triple-challenge',
     name: 'Triple Challenge',
-    tagline: 'Name a player who meets all three. Can you score 9?',
+    tagline: 'One try per round, one point per match. Can you score 9?',
     icon: <Target weight="fill" size={32} />,
     badge: 'New',
     fresh: true,
+    ranked: true,
     art: <TripleArt />,
   },
   {
@@ -46,16 +50,16 @@ const TODAY_GAMES = [
 ]
 
 const MULTIPLAYER_GAMES = [
-  { to: '/game/imposter', name: 'Imposter', tagline: 'Pass-the-phone party game. One of you doesn’t know the player.', icon: <Skull weight="fill" size={32} /> },
-  { to: '/game/bidding-war', name: 'Bidding War', tagline: 'Pass-the-phone auction draft. Budget, bids, bragging rights.', icon: <Gavel weight="fill" size={32} /> },
-  { to: '/game/blind-ranking', name: 'Blind Ranking', tagline: 'Rank footballers one by one, blind. Pick your own topic.', icon: <ListNumbers weight="fill" size={32} /> },
-  { to: '/game/hit-the-number', name: 'Hit the Number', tagline: 'Draft 5 footballers whose stats add up to the target.', icon: <Calculator weight="fill" size={32} /> },
-  { to: '/game/football-bingo', name: 'Football Bingo', tagline: 'Fill the 3x3 grid: a footballer for every pair of clubs, nations and titles.', icon: <SquaresFour weight="fill" size={32} /> },
+  { to: '/game/imposter', art: <ImposterArt />, name: 'Imposter', tagline: 'Pass-the-phone party game. One of you doesn’t know the player.', icon: <Skull weight="fill" size={32} /> },
+  { to: '/game/bidding-war', art: <BiddingArt />, name: 'Bidding War', tagline: 'Pass-the-phone auction draft. Budget, bids, bragging rights.', icon: <Gavel weight="fill" size={32} /> },
+  { to: '/game/blind-ranking', art: <BlindArt />, name: 'Blind Ranking', tagline: 'Rank footballers one by one, blind. Pick your own topic.', icon: <ListNumbers weight="fill" size={32} /> },
+  { to: '/game/hit-the-number', art: <NumberArt />, name: 'Hit the Number', tagline: 'Draft 5 footballers whose stats add up to the target.', icon: <Calculator weight="fill" size={32} /> },
+  { to: '/game/football-bingo', art: <BingoArt />, name: 'Football Bingo', tagline: 'Fill the 3x3 grid: a footballer for every pair of clubs, nations and titles.', icon: <SquaresFour weight="fill" size={32} /> },
 ]
 
 const CLASSIC_GAMES = [
-  { to: '/game/market-value', name: 'Higher or Lower', tagline: 'Market value, transfer fees, goals or assists. How long is your streak?', icon: <ArrowsDownUp weight="bold" size={32} /> },
-  { to: '/game/guess-the-year', name: 'Guess the Year', tagline: 'When did this match happen?', icon: <CalendarBlank weight="fill" size={32} /> },
+  { to: '/game/market-value', art: <HigherLowerArt />, name: 'Higher or Lower', tagline: 'Market value, transfer fees, goals or assists. How long is your streak?', icon: <ArrowsDownUp weight="bold" size={32} /> },
+  { to: '/game/guess-the-year', art: <YearArt />, name: 'Guess the Year', tagline: 'When did this match happen?', icon: <CalendarBlank weight="fill" size={32} /> },
 ]
 
 function GameSection({ title, description, games, trailing, statusByGame, columns = 'lg:grid-cols-3' }) {
@@ -86,6 +90,8 @@ export default function Home() {
         </h1>
         <p className="mt-2 text-sm text-white/60">Free football games. New puzzles every day.</p>
       </div>
+
+      <EloBanner className="mx-auto mb-8 max-w-xl" />
 
       <GameSection title="Today" description={today} games={TODAY_GAMES} statusByGame={rankedStatus} columns="lg:grid-cols-4" />
 

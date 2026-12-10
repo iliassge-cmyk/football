@@ -32,7 +32,7 @@ export function titleFor(pathname) {
     const day = parts[2] && /^\d{4}-\d{2}-\d{2}$/.test(parts[2]) ? ` - ${parts[2]}` : ''
     return `${SLUG_TITLES[parts[1]]}${day} | ${SUFFIX}`
   }
-  if (parts[0] === 'leaderboard' && parts[1]) return `${gameLabel(parts[1])} Leaderboard | ${SUFFIX}`
+  if (parts[0] === 'leaderboard' && parts[1]) return `${parts[1] === 'elo' ? 'ELO' : gameLabel(parts[1])} Leaderboard | ${SUFFIX}`
   if (parts[0] === 'dashboard') return `Dashboard | ${SUFFIX}`
   const page = PAGE_TITLES[`/${parts[0]}`]
   return `${page ?? 'Page not found'} | ${SUFFIX}`

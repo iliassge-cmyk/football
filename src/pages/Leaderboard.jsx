@@ -75,6 +75,9 @@ export default function Leaderboard() {
           onChange={(e) => navigate(`/leaderboard/${e.target.value}`)}
           className="rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2 text-sm text-white"
         >
+          <option value="elo" className="bg-ink-900">
+            ELO Ranking
+          </option>
           {Object.entries(GAME_LABELS).map(([key, name]) => (
             <option key={key} value={key} className="bg-ink-900">
               {name}

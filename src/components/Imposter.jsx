@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { CaretLeft, CaretRight, Eye, EyeSlash, Skull, SoccerBall } from '@phosphor-icons/react'
-import GameIntroModal from './GameIntroModal'
 import players from '../data/players.json'
 import { CLUB_LEAGUE, LEAGUE_OPTIONS } from '../lib/leagues'
 
@@ -153,10 +152,6 @@ export default function Imposter() {
   if (phase === 'setup') {
     return (
       <div className="mx-auto max-w-md">
-        <GameIntroModal gameKey="imposter" title="Imposter">
-          <p>A pass-the-phone party game. Everyone but one secret Imposter sees the same football player's card.</p>
-          <p>Go around, each say one word connected to the player. After two rounds, vote out who you think the Imposter is - all out loud, no phone needed for that part.</p>
-        </GameIntroModal>
 
         <h2 className="font-display text-2xl font-bold text-white mb-1">Imposter</h2>
         <p className="text-sm text-white/50 mb-6">Set up your players, then pass the phone around.</p>

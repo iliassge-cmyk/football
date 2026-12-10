@@ -1,7 +1,7 @@
 // The pictures on the big "Today" cards of the home page. The game data is loaded after the page is shown, so the home page stays fast.
 import { useEffect, useState } from 'react'
 import { Bomb, Check, User } from '@phosphor-icons/react'
-import { dayNumber, todayKey } from '../lib/dailySeries'
+import { guessPlayersFor, todayKey } from '../lib/dailySeries'
 import { getTodayChallenge } from '../lib/dailyChallenge'
 import { getTodayMinefield } from '../lib/minefieldChallenge'
 import { Flag } from './Visuals'
@@ -11,7 +11,7 @@ export function GuessArt() {
   const [path, setPath] = useState(null)
   useEffect(() => {
     import('../data/guess_player.json').then(({ default: data }) => {
-      const name = data.order[dayNumber(data.start) % data.order.length]
+      const name = guessPlayersFor(data)[0]
       const curve = data.players.find((p) => p.name === name).curve
       const t0 = curve[0][0], t1 = curve.at(-1)[0], max = Math.max(...curve.map((c) => c[1]))
       setPath(curve.map(([d, v], i) => `${i ? 'L' : 'M'}${(((d - t0) / (t1 - t0)) * 320).toFixed(1)},${(128 - Math.sqrt(v / max) * 100).toFixed(1)}`).join(' '))

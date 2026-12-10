@@ -3,17 +3,21 @@ import { motion } from 'framer-motion'
 import { Check, X } from '@phosphor-icons/react'
 import data from '../data/guess_player.json'
 import pool from '../data/triple.json'
-import { dayNumber, loadSaved, save, todayKey } from '../lib/dailySeries'
+import { GUESS_ROUNDS, dayNumber, guessPlayersFor, loadSaved, save, todayKey } from '../lib/dailySeries'
+import { eloGuess } from '../lib/elo'
+import { useDailyResult } from '../lib/useDailyResult'
 import { Crest, Flag, Pitch } from './Visuals'
 import NameInput from './NameInput'
-import GameIntroModal from './GameIntroModal'
 import ShareResult from './ShareResult'
 import Confetti from './Confetti'
+import EloResult from './EloResult'
 
 const byName = new Map(data.players.map((p) => [p.name, p]))
 const NAMES = [...new Set([...pool.players.map((p) => p[0]), ...data.players.map((p) => p.name)])]
 const HINTS = ['Curve', 'Values', 'Nation', 'Clubs']
-const TRIES = HINTS.length
+const TRIES = HINTS.length // the fewer hints you need, the more points: 4, 3, 2, 1
+const MAX_SCORE = GUESS_ROUNDS * TRIES
+const SKIPPED = 'Skipped'
 
 const money = (v) => (v >= 1e6 ? `€${(v / 1e6).toFixed(v >= 1e8 ? 0 : 1).replace(/\.0$/, '')}m` : `€${Math.round(v / 1e3)}k`)
 const yearOf = (day) => new Date(day * 864e5).getUTCFullYear()
@@ -21,58 +25,113 @@ const yearOf = (day) => new Date(day * 864e5).getUTCFullYear()
 export default function GuessPlayer() {
   const date = todayKey()
   const number = dayNumber(data.start, date) + 1
-  const [practice, setPractice] = useState(null) // name of a random practice player, null = today's
-  const dailyName = data.order[(number - 1) % data.order.length]
-  const player = byName.get(practice ?? dailyName)
-  const storeKey = `topbin:guess-player:${date}`
-  const [guesses, setGuesses] = useState(() => loadSaved(storeKey)?.guesses ?? [])
-  const [practiceGuesses, setPracticeGuesses] = useState([])
-  const list = practice ? practiceGuesses : guesses
+  const names = guessPlayersFor(data, date)
+  const storeKey = `topbin:guess-player:v2:${date}`
+  const [guesses, setGuesses] = useState(() => loadSaved(storeKey)?.guesses ?? [[], [], []])
+  const [shown, setShown] = useState(() => loadSaved(storeKey)?.shown ?? 0)
 
   useEffect(() => {
-    save(storeKey, { guesses })
-  }, [storeKey, guesses])
+    save(storeKey, { guesses, shown })
+  }, [storeKey, guesses, shown])
 
-  const won = list.includes(player.name)
-  const over = won || list.length >= TRIES
-  const stage = over ? TRIES - 1 : list.length // how many extra hints are open
+  const solved = (r) => guesses[r].includes(names[r])
+  const isOver = (r) => solved(r) || guesses[r].length >= TRIES
+  const points = (r) => (solved(r) ? TRIES - guesses[r].indexOf(names[r]) : 0)
+  const score = names.reduce((s, _, r) => s + points(r), 0)
+  const allOver = names.every((_, r) => isOver(r))
+  const finished = shown >= GUESS_ROUNDS
+
+  const { earlier } = useDailyResult('guess_the_player', date, allOver, score)
+  const playedElsewhere = earlier !== null && guesses.every((g) => g.length === 0)
 
   function guess(name) {
-    if (over) return
-    const add = (g) => [...g, name]
-    if (practice) setPracticeGuesses(add)
-    else setGuesses(add)
+    if (finished || isOver(shown)) return
+    setGuesses((all) => all.map((g, i) => (i === shown ? [...g, name] : g)))
   }
 
-  function nextPractice() {
-    const others = data.players.filter((p) => p.name !== player.name && p.name !== dailyName)
-    setPractice(others[Math.floor(Math.random() * others.length)].name)
-    setPracticeGuesses([])
-  }
-
-  const squares = Array.from({ length: TRIES }, (_, i) => (i >= list.length ? '⬛' : list[i] === player.name ? '🟩' : '🟥')).join('')
+  const squares = names.map((_, r) => (points(r) ? ['🟧', '🟨', '🟩', '⭐'][points(r) - 1] : '🟥')).join('')
 
   return (
     <div className="mx-auto max-w-xl">
-      <GameIntroModal title="Guess the Player">
-        <p>The line is a footballer's market value over his career. Name him. Every wrong guess opens the next hint: the values, then nationality and position, then his clubs. You have {TRIES} tries.</p>
-      </GameIntroModal>
-
       <div className="mb-3 text-center">
-        <p className="text-xs font-semibold uppercase tracking-wide text-orange-glow">{practice ? 'Practice' : `Today · #${number}`}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-orange-glow">Today · #{number} · ranked</p>
         <h2 className="font-display text-3xl font-bold text-white">Who is this player?</h2>
+        <div className="mt-2 flex justify-center gap-2">
+          {names.map((n, r) => (
+            <span key={n} className={`h-2 w-10 rounded-full ${isOver(r) ? (solved(r) ? 'bg-emerald-400' : 'bg-red-500') : r === shown ? 'bg-orange-glow' : 'bg-white/15'}`} />
+          ))}
+        </div>
       </div>
 
-      <div className="mb-3 flex justify-center gap-1.5">
+      {playedElsewhere ? (
+        <div className="text-center">
+          <Score score={earlier} />
+          <p className="mt-1 text-white/70">You already played today's challenge.</p>
+          <EloResult delta={eloGuess(earlier)} />
+          <p className="mt-3 text-sm text-white/40">Three new players tomorrow.</p>
+        </div>
+      ) : finished ? (
+        <div className="text-center">
+          {score >= 9 && <Confetti />}
+          <Score score={score} />
+          <p className="mt-1 text-white/70">{score === MAX_SCORE ? 'Perfect. Are you a scout?' : score >= 8 ? 'Serious ball knowledge.' : score >= 4 ? 'Not bad at all.' : 'Tough one today.'}</p>
+          <EloResult delta={eloGuess(score)} />
+          <ul className="mt-5 space-y-2 text-left">
+            {names.map((n, r) => (
+              <li key={n} className="glass-card flex items-center gap-3 rounded-2xl px-4 py-3">
+                <Flag nation={byName.get(n).nat} className="h-6 w-9" />
+                <Crest club={byName.get(n).clubs.at(-1)} className="h-8 w-8" />
+                <span className="font-semibold text-white">{n}</span>
+                <span className={`ml-auto font-display text-2xl font-bold ${points(r) ? 'text-emerald-400' : 'text-red-400'}`}>+{points(r)}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5 flex justify-center">
+            <ShareResult gameName={`Guess the Player #${number}`} lines={[`${squares} ${score}/${MAX_SCORE}`]} url={`${window.location.origin}/game/guess-the-player`} />
+          </div>
+          <p className="mt-3 text-sm text-white/40">Three new players tomorrow.</p>
+        </div>
+      ) : (
+        <Round
+          key={shown}
+          player={byName.get(names[shown])}
+          round={shown}
+          guesses={guesses[shown]}
+          over={isOver(shown)}
+          points={points(shown)}
+          score={score}
+          onGuess={guess}
+          onNext={() => setShown(shown + 1)}
+        />
+      )}
+    </div>
+  )
+}
+
+function Round({ player, round, guesses, over, points, score, onGuess, onNext }) {
+  const stage = over ? TRIES - 1 : guesses.length // how many extra hints are open
+  const worth = TRIES - guesses.length
+  return (
+    <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }}>
+      <div className="mb-2 flex items-center justify-between text-xs font-semibold text-white/60">
+        <span>
+          Player {round + 1} of {GUESS_ROUNDS}
+        </span>
+        <span>{score} points</span>
+      </div>
+      <div className="mb-3 grid grid-cols-4 gap-1.5">
         {HINTS.map((h, i) => (
-          <span key={h} className={`rounded-full px-3 py-1 text-[11px] font-semibold ${i <= stage ? 'bg-orange-glow text-ink-950' : 'bg-white/10 text-white/40'}`}>
+          <span key={h} className={`rounded-xl py-1.5 text-center text-[11px] font-semibold ${i === stage && !over ? 'bg-orange-glow text-ink-950' : i < stage || over ? 'bg-white/15 text-white/70' : 'bg-white/5 text-white/30'}`}>
             {h}
+            <span className="block text-[10px] opacity-70">
+              {TRIES - i} {TRIES - i === 1 ? 'pt' : 'pts'}
+            </span>
           </span>
         ))}
       </div>
 
-      {won && <Confetti />}
-      <ValueChart key={player.name} curve={player.curve} showValues={stage >= 1} />
+      {over && points > 0 && <Confetti />}
+      <ValueChart curve={player.curve} showValues={stage >= 1} />
 
       {stage >= 2 && (
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="glass-card mt-3 flex items-center justify-center gap-4 rounded-2xl p-3">
@@ -95,9 +154,9 @@ export default function GuessPlayer() {
         </motion.div>
       )}
 
-      {list.length > 0 && (
+      {guesses.length > 0 && (
         <ul className="mt-3 space-y-1.5">
-          {list.map((g, i) => (
+          {guesses.map((g, i) => (
             <li key={`${g}-${i}`} className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm ${g === player.name ? 'border-emerald-500/60 bg-emerald-500/15 text-white' : 'border-red-500/40 bg-red-500/10 text-white/70'}`}>
               {g === player.name ? <Check weight="bold" className="text-emerald-400" /> : <X weight="bold" className="text-red-400" />}
               {g}
@@ -108,27 +167,37 @@ export default function GuessPlayer() {
 
       {!over ? (
         <div className="mt-4">
-          <NameInput key={player.name} names={NAMES} onPick={guess} />
-          <button onClick={() => guess('Skipped')} className="mt-2 w-full text-center text-sm text-white/50 hover:text-white">
-            {list.length === TRIES - 1 ? 'Give up' : 'Skip, show the next hint'}
+          <p className="mb-2 text-center text-xs text-white/50">
+            Right now it is worth {worth} {worth === 1 ? 'point' : 'points'}
+          </p>
+          <NameInput names={NAMES} onPick={onGuess} />
+          <button onClick={() => onGuess(SKIPPED)} className="mt-2 w-full text-center text-sm text-white/50 hover:text-white">
+            {worth === 1 ? 'Give up' : 'Show the next hint (−1 point)'}
           </button>
         </div>
       ) : (
         <div className="mt-5 text-center">
-          <p className="text-sm text-white/50">{won ? `Solved on try ${list.length} of ${TRIES}` : 'The answer was'}</p>
-          <p className="mt-1 inline-flex items-center gap-2 font-display text-3xl font-bold text-white">
+          <p className="font-display text-2xl font-bold text-white">{points ? `+${points} ${points === 1 ? 'point' : 'points'}` : 'No points'}</p>
+          <p className="mt-1 inline-flex items-center gap-2 font-display text-3xl font-bold text-orange-glow">
             <Flag nation={player.nat} className="h-6 w-9" /> {player.name}
           </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-3">
-            <button onClick={nextPractice} className="rounded-xl bg-orange-glow px-5 py-2.5 text-sm font-bold text-ink-950 transition hover:brightness-110">
-              Play another
+          <div>
+            <button onClick={onNext} className="mt-4 rounded-xl bg-orange-glow px-6 py-2.5 text-sm font-bold text-ink-950 transition hover:brightness-110">
+              {round === GUESS_ROUNDS - 1 ? 'See your score' : 'Next player →'}
             </button>
-            {!practice && <ShareResult gameName={`Guess the Player #${number}`} lines={[squares]} url={`${window.location.origin}/game/guess-the-player`} />}
           </div>
-          <p className="mt-3 text-sm text-white/40">A new player every day.</p>
         </div>
       )}
-    </div>
+    </motion.div>
+  )
+}
+
+function Score({ score }) {
+  return (
+    <p className="font-display text-7xl font-extrabold text-orange-glow">
+      {score}
+      <span className="text-3xl text-white/40">/{MAX_SCORE}</span>
+    </p>
   )
 }
 

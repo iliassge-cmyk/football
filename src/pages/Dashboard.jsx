@@ -9,6 +9,7 @@ import { isFriend } from '../lib/friends'
 import { computeBadges } from '../lib/badges'
 import { gameLabel } from '../lib/gameLabels'
 import Badges from '../components/Badges'
+import EloBanner from '../components/EloBanner'
 import StreakFreezePopup from '../components/StreakFreezePopup'
 import { useNoIndex } from '../lib/useNoIndex'
 
@@ -96,6 +97,8 @@ export default function Dashboard() {
           <h1 className="font-display text-3xl font-bold text-white mt-1">{viewedProfile?.username}'s Dashboard</h1>
         </div>
       )}
+
+      <EloBanner userId={isOwnDashboard ? user.id : viewedUserId} className="mb-4" />
 
       {/* Hero KPIs - the two ranked daily modes (6.2 + later request to give Minefield equal billing) */}
       <div className="grid sm:grid-cols-2 gap-4 mb-6">

@@ -22,22 +22,22 @@ export const SEO_CONTENT = {
     howTo: [
       'You see the market value of a footballer over his career as a line.',
       'Type a name. Every wrong guess opens the next hint: the values, then nationality and position, then his clubs.',
-      'You have four tries. There is a new player every day, and you can practice with as many others as you like.',
+      'The fewer hints you need, the more points: 4, 3, 2 or 1. Three players a day, so the best score is 12. It counts for your monthly ELO rating.',
     ],
     faq: [
-      { q: 'Is there a new player every day?', a: 'Yes, one new player of the day, plus unlimited practice rounds.' },
-      { q: 'Do I need an account?', a: 'No. Guess the Player works without signing up.' },
+      { q: 'Is there a new player every day?', a: 'Yes, three new players every day.' },
+      { q: 'Do I need an account?', a: 'No. You only need a free account if you want your result to count for the ELO ranking.' },
     ],
   },
   '/game/triple-challenge': {
     heading: 'How the Triple Challenge works',
     howTo: [
       'Each round shows three requirements, for example a nationality, a position and the first letter of the surname.',
-      'Name one footballer who meets all three. You have three tries: 3 points on the first, then 2, then 1.',
-      'There are three rounds a day, so the best score is 9.',
+      'Name one footballer. You have one try, and you get one point for every requirement he meets: 3, 2, 1 or 0.',
+      'There are three rounds a day, so the best score is 9. It counts for your monthly ELO rating.',
     ],
     faq: [
-      { q: 'Is there only one right answer?', a: 'No. Every player in our data who meets all three requirements counts.' },
+      { q: 'Is there only one right answer?', a: 'No. Every player in our data who meets all three requirements scores the full three points.' },
       { q: 'How often are there new rounds?', a: 'Three new rounds every day.' },
     ],
   },

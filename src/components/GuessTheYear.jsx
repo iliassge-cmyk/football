@@ -3,7 +3,6 @@ import { Flame, SoccerBall } from '@phosphor-icons/react'
 import { pickWithoutRepeat } from '../lib/sampling'
 import { submitScore, getMyHighscore } from '../lib/scores'
 import matches from '../data/matches.json'
-import GameIntroModal from './GameIntroModal'
 
 const MIN_YEAR = 1955
 const MAX_YEAR = 2026
@@ -56,10 +55,6 @@ export default function GuessTheYear() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <GameIntroModal gameKey="guess_the_year" title="Guess the Year">
-        <p>You'll see a famous match and its scorers. Drag the slider to guess the year it happened.</p>
-        <p>Land within {MAX_MISS_YEARS} years and your streak grows by one. Miss by more and the run ends - the next run starts at zero. Your best streak goes on the leaderboard.</p>
-      </GameIntroModal>
 
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-display text-2xl font-bold text-white">Guess the Year</h2>

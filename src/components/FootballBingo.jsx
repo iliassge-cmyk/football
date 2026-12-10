@@ -6,7 +6,6 @@ import BiddingQuickMatch from './BiddingQuickMatch'
 import BingoOnline from './BingoOnline'
 import { BingoBoard, GuessSheet, TurnBar, Verdict } from './BingoParts'
 import { ModeButton } from './BlindParts'
-import GameIntroModal from './GameIntroModal'
 import ShareResult from './ShareResult'
 import { useAuth } from '../lib/AuthContext'
 import { cleanName, guestName, isRoomCode, newRoomCode } from '../lib/bwIdentity'
@@ -135,10 +134,6 @@ export default function FootballBingo() {
   }
   return (
     <div className="mx-auto max-w-md">
-      <GameIntroModal gameKey="football-bingo" title="Football Bingo">
-        <p>A random 3x3 grid: every field sits between two categories - a club, a nation, a title or a coach. Name a footballer who fits both (he played for the club, has the nationality, won the title, played under the coach).</p>
-        <p>A duel for two: you take turns and the fields you win are yours. Every footballer can only be used once, a wrong one costs a life. Most fields win. Every game has a new grid.</p>
-      </GameIntroModal>
       <div className="mb-8 mt-2 text-center">
         <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-glow text-ink-950"><SquaresFour weight="fill" size={26} /></span>
         <h1 className="font-display text-4xl font-extrabold text-white">Football Bingo</h1>

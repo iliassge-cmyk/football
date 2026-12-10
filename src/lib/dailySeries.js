@@ -1,6 +1,15 @@
-// Games with one new puzzle a day, played without an account: the day number and the saved round.
-export const todayKey = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in the player's own time zone
+// Games with one new puzzle a day: the day number and the saved round.
+import { todayCET } from './challengeApi'
+
+export const todayKey = () => todayCET() // the new day starts at midnight German time, like the other daily games
 export const dayNumber = (start, date = todayKey()) => Math.max(0, Math.round((Date.parse(date) - Date.parse(start)) / 864e5))
+
+export const GUESS_ROUNDS = 3
+/** The three players of the day for Guess the Player (data = guess_player.json). */
+export function guessPlayersFor(data, date = todayKey()) {
+  const first = dayNumber(data.start, date) * GUESS_ROUNDS
+  return Array.from({ length: GUESS_ROUNDS }, (_, i) => data.order[(first + i) % data.order.length])
+}
 
 export function loadSaved(key) {
   try {

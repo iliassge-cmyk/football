@@ -6,7 +6,6 @@ import BiddingJoinRoom from './BiddingJoinRoom'
 import BiddingOnlineGame from './BiddingOnlineGame'
 import BiddingQuickMatch from './BiddingQuickMatch'
 import { BiddingResults, TeamsBar, TeamsPanel } from './biddingParts'
-import GameIntroModal from './GameIntroModal'
 import PlayerIdentity from './PlayerIdentity'
 import { useAuth } from '../lib/AuthContext'
 import { cleanName, guestName, isRoomCode, newRoomCode } from '../lib/bwIdentity'
@@ -364,11 +363,6 @@ export default function BiddingWar() {
   }
   return (
     <div className="mx-auto max-w-md">
-      <GameIntroModal gameKey="bidding-war" title="Bidding War">
-        <p>An auction draft. Each team gets a €20 budget to bid for 5 players.</p>
-        <p>Who opens each auction rotates like a poker dealer button, then bidding goes around the table - raise by any amount you like, or pass. Once everyone else has passed, the highest bid wins.</p>
-        <p>No single winner at the end - just a side-by-side team comparison to argue about with your friends.</p>
-      </GameIntroModal>
       <h2 className="font-display text-2xl font-bold text-white mb-1">Bidding War</h2>
       <p className="text-sm text-white/50 mb-6">Bid for 5 players with a €20 budget. How do you want to play?</p>
       <div className="space-y-3">

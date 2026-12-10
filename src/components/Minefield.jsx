@@ -4,8 +4,9 @@ import { motion } from 'framer-motion'
 import { Bomb, CheckCircle } from '@phosphor-icons/react'
 import Confetti from './Confetti'
 import ShareResult from './ShareResult'
+import EloResult from './EloResult'
+import { eloMinefield } from '../lib/elo'
 import DayPicker from './DayPicker'
-import GameIntroModal from './GameIntroModal'
 import StreakFreezePopup from './StreakFreezePopup'
 import { useAuth } from '../lib/AuthContext'
 import {
@@ -71,6 +72,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
   const [shake, setShake] = useState(false)
   const [status, setStatus] = useState('playing') // playing | won | lost
   const [submitted, setSubmitted] = useState(false)
+  const [safeAtEnd, setSafeAtEnd] = useState(null) // safe tiles found by the player (at the end all tiles are turned over)
 
   const isRankedRun = mode === 'today'
 
@@ -99,11 +101,13 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
           setBombsHit(saved.bombsHit)
           setStatus(saved.status)
           setSubmitted(saved.submitted)
+          setSafeAtEnd(saved.safeAtEnd ?? null)
         } else {
           setRevealed({})
           setBombsHit(0)
           setStatus('playing')
           setSubmitted(false)
+          setSafeAtEnd(null)
         }
       }
 
@@ -119,6 +123,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
           setBombsHit(attempt.bombs_hit)
           setStatus(attempt.completed ? 'won' : 'lost')
           setSubmitted(true)
+          setSafeAtEnd(attempt.safe_found)
         }
       }
     }
@@ -130,9 +135,9 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
 
   useEffect(() => {
     if (challenge) {
-      saveRound(challenge.date, { revealed, bombsHit, status, submitted })
+      saveRound(challenge.date, { revealed, bombsHit, status, submitted, safeAtEnd })
     }
-  }, [challenge, revealed, bombsHit, status, submitted])
+  }, [challenge, revealed, bombsHit, status, submitted, safeAtEnd])
 
   function resetRound(data) {
     setTiles(shuffledTiles(data))
@@ -142,12 +147,14 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
     setShake(false)
     setStatus('playing')
     setSubmitted(false)
+    setSafeAtEnd(null)
   }
 
   const safeRevealedCount = tiles.filter((t) => t.meets_criteria && revealed[t.tileId]).length
 
   async function finish(nextStatus, finalBombs) {
     setStatus(nextStatus)
+    setSafeAtEnd(nextStatus === 'won' ? 10 : safeRevealedCount)
     if (!submitted) {
       setSubmitted(true)
       try {
@@ -212,10 +219,6 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <GameIntroModal gameKey="minefield" title="Minefield">
-        <p>Every tile is a player. Tap tiles you think meet the criteria in the title - 10 of the 16 do, 6 are mines.</p>
-        <p>Find all 10 safe tiles before you hit {MAX_BOMBS} mines. Only today's category counts for the leaderboard - past days are practice.</p>
-      </GameIntroModal>
 
       <DayPicker basePath="/game/minefield" activeDate={date} availableDates={availableDates} />
 
@@ -266,6 +269,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
                 {status === 'won' ? 'Streak +1' : 'Your streak breaks unless you use a freeze'}
               </p>
             )}
+            {isRankedRun && <EloResult delta={eloMinefield(bombsHit, safeAtEnd ?? 0, status === 'won')} />}
             <div className="mt-4 flex justify-center gap-3">
               {!isRankedRun && (
                 <button
@@ -279,7 +283,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
                 gameName="Minefield"
                 lines={[
                   challenge.title,
-                  status === 'won' ? `Cleared with ${bombsHit}/${MAX_BOMBS} bombs hit` : `Hit ${MAX_BOMBS} bombs (${safeRevealedCount}/10 safe found)`,
+                  status === 'won' ? `Cleared with ${bombsHit}/${MAX_BOMBS} bombs hit` : `Hit ${MAX_BOMBS} bombs (${safeAtEnd ?? 0}/10 safe found)`,
                 ]}
               />
             </div>

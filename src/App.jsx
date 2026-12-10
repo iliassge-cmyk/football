@@ -16,6 +16,7 @@ const FootballBingo = lazy(() => import('./components/FootballBingo'))
 const GuessPlayer = lazy(() => import('./components/GuessPlayer'))
 const TripleChallenge = lazy(() => import('./components/TripleChallenge'))
 const Leaderboard = lazy(() => import('./pages/Leaderboard'))
+const EloLeaderboard = lazy(() => import('./pages/EloLeaderboard'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Friends = lazy(() => import('./pages/Friends'))
 const Login = lazy(() => import('./pages/Login'))
@@ -49,6 +50,7 @@ export default function App() {
               <Route path="/game/triple-challenge" element={<TripleChallenge />} />
               <Route path="/game/higher-lower" element={<Navigate to="/game/market-value" replace />} />
               <Route path="/game/:slug" element={<GamePage />} />
+              <Route path="/leaderboard/elo" element={<EloLeaderboard />} />
               <Route path="/leaderboard/:game" element={<Leaderboard />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/dashboard/:userId" element={<Dashboard />} />
@@ -57,7 +59,7 @@ export default function App() {
               <Route path="/signup" element={<Signup />} />
               <Route path="/legal" element={<Legal />} />
               <Route path="/admin" element={<Admin />} />
-              <Route path="/leaderboard" element={<Navigate to="/leaderboard/daily_top10" replace />} />
+              <Route path="/leaderboard" element={<Navigate to="/leaderboard/elo" replace />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
