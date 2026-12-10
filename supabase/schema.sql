@@ -760,3 +760,6 @@ $$ language sql stable security definer;
 
 revoke all on function search_profiles(text) from public;
 grant execute on function search_profiles(text) to authenticated, anon;
+
+-- Only the streak triggers may call bump_streak, never a visitor of the site directly
+revoke execute on function public.bump_streak(uuid, text, date, text, boolean) from public, anon, authenticated;
