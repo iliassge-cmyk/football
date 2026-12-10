@@ -23,6 +23,7 @@ import { buildSuggestionPool } from '../lib/suggestionPool'
 import { normalizeSearch } from '../lib/textNormalize'
 import { canonicalClub } from '../lib/clubAlias'
 import { Crest, Flag } from './Visuals'
+import answerExtra from '../data/answer_extra.json'
 
 const START_LIVES = 3
 const SCAN_STEP_MS = 130
@@ -34,7 +35,11 @@ const SEARCH_POOLS = {
 }
 const KIND_PLACEHOLDER = { player: 'Type a name…', club: 'Type a club…', manager: 'Type a manager…' }
 const normalize = normalizeSearch
-const PLAYER_INFO = new Map(players.map((p) => [normalize(p.name), p]))
+// answer_extra.json adds answers that are not in the player list (legends, other spellings) and wins over it
+const PLAYER_INFO = new Map([
+  ...players.map((p) => [normalize(p.name), p]),
+  ...Object.entries(answerExtra).map(([name, [nationality, club]]) => [normalize(name), { nationality, club }]),
+])
 
 /** Flag and club crest behind a revealed answer (only the crest for a club answer). */
 function AnswerBadges({ name, kind }) {

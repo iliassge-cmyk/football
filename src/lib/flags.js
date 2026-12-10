@@ -71,6 +71,16 @@ const FLAGS = {
   Russia: h('#fff', '#0039a6', '#d52b1e'),
   Romania: v('#002b7f', '#fcd116', '#ce1126'),
   Egypt: h('#ce1126', '#fff', '#000') + dot(30, 20, 4, '#c09300'),
+  Peru: v('#d91023', '#fff', '#d91023'),
+  Bulgaria: h('#fff', '#00966e', '#d62612'),
+  Paraguay: h('#d52b1e', '#fff', '#0038a8') + dot(30, 20, 4, '#009b3a'),
+  Armenia: h('#d90012', '#0033a0', '#f2a800'),
+  Gabon: h('#009e60', '#fcd116', '#3a75c4'),
+  Kenya: h('#000', '#bb0000', '#006600') + rect(0, 12.3, 60, 2, '#fff') + rect(0, 25.7, 60, 2, '#fff') + '<ellipse cx="30" cy="20" rx="5" ry="11" fill="#bb0000" stroke="#fff"/>',
+  Kosovo: rect(0, 0, 60, 40, '#244aa5') + poly('24,17 32,15 39,22 33,31 27,28 21,23', '#d0a650') + [17, 23, 30, 37, 43].map((x, i) => star(x, i === 2 ? 7 : i % 2 ? 8 : 10, 2.4, '#fff')).join(''),
+  'North Macedonia': rect(0, 0, 60, 40, '#d20000') + '<path d="M0 0L60 40M60 0L0 40M30 0V40M0 20H60" stroke="#ffe600" stroke-width="5"/>' + dot(30, 20, 8, '#ffe600'),
+  'Central African Republic': h('#003082', '#fff', '#289728', '#ffce00') + rect(26, 0, 8, 40, '#d21034') + star(8, 5, 4, '#ffce00'),
+  Australia: rect(0, 0, 60, 40, '#012169') + '<path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/>' + rect(12, 0, 6, 20, '#fff') + rect(0, 7, 30, 6, '#fff') + rect(13.5, 0, 3, 20, '#c8102e') + rect(0, 8.5, 30, 3, '#c8102e') + star(15, 31, 6, '#fff') + [[45, 7], [38, 18], [52, 16], [45, 33]].map(([x, y]) => star(x, y, 3, '#fff')).join(''),
 }
 
 export const flagMarkup = (nation) => FLAGS[nation] ?? null
