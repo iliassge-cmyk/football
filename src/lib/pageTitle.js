@@ -6,6 +6,8 @@ import { OG_IMAGE, canonicalFor, isNoindex, seoFor } from './seoMeta'
 const SUFFIX = 'TopBin'
 const SLUG_TITLES = {
   'daily-top10': 'Daily Top 10',
+  'guess-the-player': 'Guess the Player',
+  'triple-challenge': 'Triple Challenge',
   minefield: 'Minefield',
   imposter: 'Imposter',
   'bidding-war': 'Bidding War',

@@ -21,6 +21,7 @@ import { CLUB_NAMES } from '../lib/clubNames'
 import { buildSuggestionPool } from '../lib/suggestionPool'
 import { normalizeSearch } from '../lib/textNormalize'
 import { canonicalClub } from '../lib/clubAlias'
+import { Crest, Flag } from './Visuals'
 
 const START_LIVES = 3
 const SCAN_STEP_MS = 130
@@ -33,6 +34,19 @@ const SEARCH_POOLS = {
 const KIND_LABEL = { player: 'entries', club: 'clubs', manager: 'managers' }
 const KIND_PLACEHOLDER = { player: 'Type a name…', club: 'Type a club…', manager: 'Type a manager…' }
 const normalize = normalizeSearch
+const PLAYER_INFO = new Map(players.map((p) => [normalize(p.name), p]))
+
+/** Flag and club crest behind a revealed answer (only the crest for a club answer). */
+function AnswerBadges({ name, kind }) {
+  if (!name) return null
+  const p = kind === 'player' ? PLAYER_INFO.get(normalize(name)) : null
+  return (
+    <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.15 }} className="ml-auto flex shrink-0 flex-col items-center gap-1">
+      {p && <Flag nation={p.nationality} className="h-3 w-[18px]" />}
+      {(p || kind === 'club') && <Crest club={kind === 'club' ? canonicalClub(name) : p.club} className="h-5 w-5" />}
+    </motion.span>
+  )
+}
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -349,7 +363,8 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
               }`}
             >
               <span className="font-display font-bold w-5 text-right">{rank}</span>
-              <span className="truncate">{found[rank] ?? (status !== 'playing' ? challenge.entries[rank - 1]?.name : '???')}</span>
+              <span className="min-w-0 break-words leading-tight">{found[rank] ?? (status !== 'playing' ? challenge.entries[rank - 1]?.name : '???')}</span>
+              <AnswerBadges name={found[rank] ?? (status !== 'playing' ? challenge.entries[rank - 1]?.name : null)} kind={questionKind} />
             </motion.div>
           )
         })}

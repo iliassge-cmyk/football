@@ -55,7 +55,7 @@ export default function BiddingMatch({ state, me, onAction, waitingText, timeLef
           <p className="text-xs uppercase tracking-wide text-orange-glow font-semibold mb-2">
             Player {state.poolIndex + 1} of {state.pool.length}
           </p>
-          <PlayerIdentity name={player.name} club={player.club} crestUrl={player.club_crest_url} />
+          <PlayerIdentity name={player.name} club={player.club} nationality={player.nationality} />
 
           {!opening && (
             <div className="glass-card rounded-2xl p-4 my-5">

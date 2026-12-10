@@ -1,6 +1,7 @@
-import { useParams, Navigate } from 'react-router-dom'
+import { useParams, Navigate, Link } from 'react-router-dom'
 import HigherLowerGame from '../components/HigherLowerGame'
 import PlayerIdentity from '../components/PlayerIdentity'
+import { Crest } from '../components/Visuals'
 import GuessTheYear from '../components/GuessTheYear'
 import players from '../data/players.json'
 import transfers from '../data/transfers.json'
@@ -32,7 +33,7 @@ const DUEL_CONFIGS = {
     dataset: players.filter((p) => Number.isFinite(p.career_goals) && p.career_goals >= MIN_STAT && !isGoalkeeper(p) && wellKnown(p)),
     attribute: 'career_goals',
     formatValue: wholeNumber('goals'),
-    renderIdentity: (p) => <PlayerIdentity name={p.name} club={p.club} crestUrl={p.club_crest_url} />,
+    renderIdentity: (p) => <PlayerIdentity name={p.name} club={p.club} nationality={p.nationality} />,
     intro: {
       title: 'Goal Duel',
       body: (
@@ -50,7 +51,7 @@ const DUEL_CONFIGS = {
     dataset: players.filter((p) => Number.isFinite(p.market_value_eur) && p.market_value_eur >= MIN_VALUE_EUR),
     attribute: 'market_value_eur',
     formatValue: eur,
-    renderIdentity: (p) => <PlayerIdentity name={p.name} club={p.club} crestUrl={p.club_crest_url} />,
+    renderIdentity: (p) => <PlayerIdentity name={p.name} club={p.club} nationality={p.nationality} />,
     intro: {
       title: 'Market Value Duel',
       body: (
@@ -69,7 +70,7 @@ const DUEL_CONFIGS = {
     dataset: players.filter((p) => Number.isFinite(p.career_assists) && p.career_assists >= MIN_STAT && !isGoalkeeper(p) && wellKnown(p)),
     attribute: 'career_assists',
     formatValue: wholeNumber('assists'),
-    renderIdentity: (p) => <PlayerIdentity name={p.name} club={p.club} crestUrl={p.club_crest_url} />,
+    renderIdentity: (p) => <PlayerIdentity name={p.name} club={p.club} nationality={p.nationality} />,
     intro: {
       title: 'Assist Duel',
       body: (
@@ -89,6 +90,11 @@ const DUEL_CONFIGS = {
     renderIdentity: (t) => (
       <div className="text-center">
         <p className="font-display text-lg font-semibold text-white leading-tight">{t.player_name}</p>
+        <p className="mt-2 flex items-center justify-center gap-2">
+          <Crest club={t.from_club} className="h-9 w-9" />
+          <span className="text-white/30">→</span>
+          <Crest club={t.to_club} className="h-9 w-9" />
+        </p>
         <p className="mt-1 text-sm text-white/60">
           {t.from_club} → {t.to_club}
         </p>
@@ -107,6 +113,14 @@ const DUEL_CONFIGS = {
   },
 }
 
+// The four duels are one game, "Higher or Lower": the player picks what is compared. Each keeps its own address and leaderboard.
+const DUEL_TABS = [
+  ['market-value', 'Value'],
+  ['transfer-duel', 'Transfers'],
+  ['goal-duel', 'Goals'],
+  ['assist-duel', 'Assists'],
+]
+
 export default function GamePage() {
   const { slug } = useParams()
 
@@ -115,5 +129,24 @@ export default function GamePage() {
   const config = DUEL_CONFIGS[slug]
   if (!config) return <Navigate to="/" replace />
 
-  return <HigherLowerGame {...config} />
+  return (
+    <div>
+      <div className="mx-auto mb-5 max-w-3xl">
+        <h1 className="mb-3 text-center font-display text-3xl font-bold text-white">Higher or Lower</h1>
+        <nav className="grid grid-cols-4 gap-1 rounded-2xl bg-white/5 p-1" aria-label="What to compare">
+          {DUEL_TABS.map(([to, label]) => (
+            <Link
+              key={to}
+              to={`/game/${to}`}
+              replace
+              className={`rounded-xl px-1 py-2 text-center text-xs font-semibold transition sm:text-sm ${to === slug ? 'bg-orange-glow text-ink-950' : 'text-white/70 hover:bg-white/10'}`}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+      <HigherLowerGame key={slug} {...config} />
+    </div>
+  )
 }

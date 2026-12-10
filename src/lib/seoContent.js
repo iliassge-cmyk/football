@@ -6,15 +6,39 @@ export const SEO_CONTENT = {
   '/': {
     heading: 'Free football trivia games in your browser',
     howTo: [
-      'Pick a game on this page: daily challenges with a leaderboard, party games for friends or classic higher-or-lower duels.',
+      'Pick a game on this page: a new puzzle every day, party games for friends or higher-or-lower streaks.',
       'Play straight away on your phone or computer. Nothing to download.',
       'Optional: create a free account for leaderboards, streaks and friends.',
     ],
     faq: [
       { q: 'Is TopBin free?', a: 'Yes. Every game on TopBin is free to play. You can play without an account; a free account adds leaderboards, streaks and friends.' },
-      { q: 'Which football games can I play on TopBin?', a: 'Daily Top 10, Minefield, Imposter, Bidding War, Blind Ranking, Hit the Number, Football Bingo, Transfer Duel, Goal Duel, Assist Duel, Market Value Duel and Guess the Year.' },
+      { q: 'Which football games can I play on TopBin?', a: 'Guess the Player, Triple Challenge, Daily Top 10, Minefield, Imposter, Bidding War, Blind Ranking, Hit the Number, Football Bingo, Higher or Lower (market value, transfer fees, goals, assists) and Guess the Year.' },
       { q: 'Can I play football quizzes with friends?', a: 'Yes. Imposter, Bidding War, Blind Ranking, Hit the Number and Football Bingo can be played on one phone, and most of them also online in a room with chat.' },
       { q: 'Do I need to download an app?', a: 'No. TopBin runs in your browser on phone, tablet and desktop.' },
+    ],
+  },
+  '/game/guess-the-player': {
+    heading: 'How Guess the Player works',
+    howTo: [
+      'You see the market value of a footballer over his career as a line.',
+      'Type a name. Every wrong guess opens the next hint: the values, then nationality and position, then his clubs.',
+      'You have four tries. There is a new player every day, and you can practice with as many others as you like.',
+    ],
+    faq: [
+      { q: 'Is there a new player every day?', a: 'Yes, one new player of the day, plus unlimited practice rounds.' },
+      { q: 'Do I need an account?', a: 'No. Guess the Player works without signing up.' },
+    ],
+  },
+  '/game/triple-challenge': {
+    heading: 'How the Triple Challenge works',
+    howTo: [
+      'Each round shows three requirements, for example a nationality, a position and the first letter of the surname.',
+      'Name one footballer who meets all three. You have three tries: 3 points on the first, then 2, then 1.',
+      'There are three rounds a day, so the best score is 9.',
+    ],
+    faq: [
+      { q: 'Is there only one right answer?', a: 'No. Every player in our data who meets all three requirements counts.' },
+      { q: 'How often are there new rounds?', a: 'Three new rounds every day.' },
     ],
   },
   '/game/daily-top10': {

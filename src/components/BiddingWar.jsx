@@ -203,7 +203,7 @@ function LocalGame({ onBack }) {
             <p className="text-xs uppercase tracking-wide text-orange-glow font-semibold mb-2">
               Player {poolIndex + 1} of {pool.length}
             </p>
-            <PlayerIdentity name={currentPlayer.name} club={currentPlayer.club} crestUrl={currentPlayer.club_crest_url} />
+            <PlayerIdentity name={currentPlayer.name} club={currentPlayer.club} nationality={currentPlayer.nationality} />
             <p className="mt-6 text-lg text-white">
               <span className="text-orange-glow font-bold">{opener.name}</span> opens the bidding
             </p>
@@ -245,7 +245,7 @@ function LocalGame({ onBack }) {
         <TeamsBar teams={teams} activeIndex={activeIndex} leaderIndex={leaderIndex} />
         <div className="lg:grid lg:grid-cols-[minmax(0,24rem)_1fr] lg:items-start lg:gap-10">
           <div className="mx-auto w-full max-w-sm text-center">
-            <PlayerIdentity name={currentPlayer.name} club={currentPlayer.club} crestUrl={currentPlayer.club_crest_url} />
+            <PlayerIdentity name={currentPlayer.name} club={currentPlayer.club} nationality={currentPlayer.nationality} />
 
             <div className="glass-card rounded-2xl p-4 my-5">
               <p className="text-xs text-white/50">Current bid</p>

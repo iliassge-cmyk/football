@@ -13,6 +13,8 @@ const BiddingWar = lazy(() => import('./components/BiddingWar'))
 const BlindRanking = lazy(() => import('./components/BlindRanking'))
 const HitTheNumber = lazy(() => import('./components/HitTheNumber'))
 const FootballBingo = lazy(() => import('./components/FootballBingo'))
+const GuessPlayer = lazy(() => import('./components/GuessPlayer'))
+const TripleChallenge = lazy(() => import('./components/TripleChallenge'))
 const Leaderboard = lazy(() => import('./pages/Leaderboard'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Friends = lazy(() => import('./pages/Friends'))
@@ -43,6 +45,9 @@ export default function App() {
               <Route path="/game/blind-ranking" element={<BlindRanking />} />
               <Route path="/game/hit-the-number" element={<HitTheNumber />} />
               <Route path="/game/football-bingo" element={<FootballBingo />} />
+              <Route path="/game/guess-the-player" element={<GuessPlayer />} />
+              <Route path="/game/triple-challenge" element={<TripleChallenge />} />
+              <Route path="/game/higher-lower" element={<Navigate to="/game/market-value" replace />} />
               <Route path="/game/:slug" element={<GamePage />} />
               <Route path="/leaderboard/:game" element={<Leaderboard />} />
               <Route path="/dashboard" element={<Dashboard />} />

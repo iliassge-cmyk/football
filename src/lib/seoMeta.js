@@ -12,9 +12,21 @@ export const SOCIAL_PROFILES = ['https://www.instagram.com/topbingames_official/
 export const SEO_PAGES = {
   '/': {
     title: 'TopBin | Free Football Trivia Games',
-    description: 'Free football trivia games: Daily Top 10, Minefield, Bidding War, Blind Ranking, Imposter and higher-or-lower duels. No signup. Play alone or with friends.',
+    description: 'Free football trivia games: Guess the Player, Triple Challenge, Daily Top 10, Minefield, Higher or Lower and party games. No signup. Play alone or with friends.',
     h1: 'Free football trivia games',
     intro: 'Play the daily football challenges, rank footballers blind, bid against your friends and climb the leaderboard. Everything is free and works on your phone.',
+  },
+  '/game/guess-the-player': {
+    title: 'Guess the Player from His Market Value | TopBin',
+    description: 'One footballer a day: guess the player from his market value curve. Four tries, new hints after every miss. Free, no signup.',
+    h1: 'Guess the player from his market value',
+    intro: 'A line shows a footballer\'s market value over his whole career. Can you name him? A new player every day.',
+  },
+  '/game/triple-challenge': {
+    title: 'Triple Challenge - Name a Player for All 3 | TopBin',
+    description: 'Nationality, club, position or initials: name a footballer who meets all three requirements. Three rounds a day, can you score 9?',
+    h1: 'Triple Challenge football quiz',
+    intro: 'Three requirements, one player who meets them all. Three new rounds every day.',
   },
   '/game/daily-top10': {
     title: 'Daily Top 10 - Football Quiz Challenge | TopBin',

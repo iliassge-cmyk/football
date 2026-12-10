@@ -7,6 +7,18 @@
 
 # Pages with their own HTML file (scripts/prerender-seo.mjs, list = SEO_PAGES in src/lib/seoMeta.js): served as they are, before the fallback below.
 [[redirects]]
+  from = "/game/guess-the-player"
+  to = "/game/guess-the-player/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/game/triple-challenge"
+  to = "/game/triple-challenge/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/game/daily-top10"
   to = "/game/daily-top10/index.html"
   status = 200
