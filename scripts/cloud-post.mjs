@@ -41,11 +41,15 @@ async function buffer(keyEnv, query) {
   }
   return body.data
 }
-const createPost = async (e, dueAt) => {
+const createPost = async (e, dueAt, withCover = true) => {
   const meta = e.service === 'instagram' ? `metadata: { instagram: { type: ${e.kind === 'video' ? 'reel' : 'post'}, shouldShareToFeed: true } }, ` : ''
-  const assets = e.kind === 'video' ? `{ video: { url: ${gql(e.url)} } }` : e.urls.map((u) => `{ image: { url: ${gql(u)} } }`).join(', ')
+  const cover = withCover && e.thumbnailUrl
+  const assets = e.kind === 'video' ? `{ video: { url: ${gql(e.url)}${cover ? `, thumbnailUrl: ${gql(e.thumbnailUrl)}` : ''} } }` : e.urls.map((u) => `{ image: { url: ${gql(u)} } }`).join(', ')
   const data = await buffer(e.keyEnv, `mutation { createPost(input: { text: ${gql(e.text)}, channelId: ${gql(e.channelId)}, schedulingType: automatic, mode: customScheduled, dueAt: ${gql(dueAt)}, ${meta}assets: [${assets}] }) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }`)
-  if (data.createPost.message) throw new Error(data.createPost.message)
+  if (data.createPost.message) {
+    if (cover && !/limit/i.test(data.createPost.message)) return createPost(e, dueAt, false) // a channel that does not take a cover gets the video without
+    throw new Error(data.createPost.message)
+  }
   return data.createPost.post
 }
 
@@ -146,7 +150,7 @@ if (!DRY) {
 // out above 8 GB. Only files uploaded after the rule was introduced are touched; everything older stays.
 const KEEP_DAYS = 30
 const RULE_SINCE = Date.parse('2026-12-09T00:00:00Z')
-const TEMPORARY = new RegExp('^(gp|mine|quiz|six|value|queue/done|queue/expired|queue/alerts)/')
+const TEMPORARY = new RegExp('^(gp|mine|quiz|six|value|triple|queue/done|queue/expired|queue/alerts)/')
 const cleanupFlag = `queue/alerts/cleanup-${berlinDay()}.json`
 if (!DRY && !(await list(cleanupFlag)).length) {
   const objects = []
