@@ -4974,7 +4974,7 @@
  },
  {
   "date": "2026-12-12",
-  "title": "Global's most career goals (still active)",
+  "title": "Most career goals among active players",
   "sort_hint": "Sorted by career goals, highest to lowest",
   "entries": [
    {
@@ -5015,12 +5015,12 @@
    },
    {
     "rank": 10,
-    "name": "Edin Džeko"
+    "name": "Kylian Mbappé"
    }
   ],
-  "source_primary": "Curated trivia review batch, added 2026-09-25",
+  "source_primary": "Computed from players.json (Transfermarkt data), refreshed before the day",
   "source_secondary": null,
-  "verified_date": "2026-10-05"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2026-12-13",
@@ -5719,16 +5719,16 @@
    },
    {
     "rank": 9,
-    "name": "Gonzalo Higuaín"
+    "name": "Raphaël Varane"
    },
    {
     "rank": 10,
-    "name": "Raphaël Varane"
+    "name": "Gonzalo Higuaín"
    }
   ],
   "source_primary": "Curated trivia review batch, added 2026-09-25",
   "source_secondary": null,
-  "verified_date": "2026-09-25"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2026-12-22",
@@ -6161,58 +6161,48 @@
  },
  {
   "date": "2026-12-28",
-  "title": "Who has scored the most LaLiga goals since 2000/01?",
-  "sort_hint": "Ranked by goals, most first",
+  "title": "Most career assists among active players",
+  "sort_hint": "Sorted by career assists, highest to lowest",
   "entries": [
    {
     "rank": 1,
-    "name": "Lionel Messi",
-    "value": "474"
+    "name": "Lionel Messi"
    },
    {
     "rank": 2,
-    "name": "Cristiano Ronaldo",
-    "value": "311"
+    "name": "Kevin De Bruyne"
    },
    {
     "rank": 3,
-    "name": "Karim Benzema",
-    "value": "238"
+    "name": "Thomas Müller"
    },
    {
     "rank": 4,
-    "name": "Antoine Griezmann",
-    "value": "205"
+    "name": "Ángel Di María"
    },
    {
     "rank": 5,
-    "name": "David Villa",
-    "value": "185"
+    "name": "Cristiano Ronaldo"
    },
    {
     "rank": 6,
-    "name": "Luis Suárez",
-    "value": "176"
+    "name": "Luis Suárez"
    },
    {
     "rank": 7,
-    "name": "Iago Aspas",
-    "value": "171"
+    "name": "Neymar"
    },
    {
     "rank": 8,
-    "name": "Aritz Aduriz",
-    "value": "158"
+    "name": "Mohamed Salah"
    },
    {
     "rank": 9,
-    "name": "Samuel Eto'o",
-    "value": "156"
+    "name": "Christian Eriksen"
    },
    {
     "rank": 10,
-    "name": "Gerard Moreno",
-    "value": "133"
+    "name": "Karim Benzema"
    }
   ],
   "also_ran": [
@@ -6248,9 +6238,9 @@
    }
   ],
   "question_type": "player",
-  "source_primary": "Provided by the project owner (spreadsheet \"top10 fragen.xlsx\")",
+  "source_primary": "Computed from players.json (Transfermarkt data), refreshed before the day",
   "source_secondary": null,
-  "verified_date": "2026-10-05"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2026-12-29",
@@ -6626,15 +6616,15 @@
    },
    {
     "rank": 7,
-    "name": "Iliman Ndiaye"
+    "name": "Rúben Dias"
    },
    {
     "rank": 8,
-    "name": "Rodri"
+    "name": "Iliman Ndiaye"
    },
    {
     "rank": 9,
-    "name": "Rúben Dias"
+    "name": "Rodri"
    },
    {
     "rank": 10,
@@ -6643,7 +6633,7 @@
   ],
   "source_primary": "Curated trivia review batch, added 2026-09-25",
   "source_secondary": null,
-  "verified_date": "2026-09-25"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2027-01-05",
@@ -6680,7 +6670,7 @@
    },
    {
     "rank": 8,
-    "name": "Gonçalo Guedes"
+    "name": "Randal Kolo Muani"
    },
    {
     "rank": 9,
@@ -6688,12 +6678,12 @@
    },
    {
     "rank": 10,
-    "name": "Randal Kolo Muani"
+    "name": "Gonçalo Guedes"
    }
   ],
   "source_primary": "Curated trivia review batch, added 2026-09-25",
   "source_secondary": null,
-  "verified_date": "2026-09-25"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2027-01-06",
@@ -7374,11 +7364,11 @@
   "entries": [
    {
     "rank": 1,
-    "name": "Alessandro Bastoni"
+    "name": "Sandro Tonali"
    },
    {
     "rank": 2,
-    "name": "Nicolò Barella"
+    "name": "Alessandro Bastoni"
    },
    {
     "rank": 3,
@@ -7390,7 +7380,7 @@
    },
    {
     "rank": 5,
-    "name": "Destiny Udogie"
+    "name": "Nicolò Barella"
    },
    {
     "rank": 6,
@@ -7402,20 +7392,20 @@
    },
    {
     "rank": 8,
-    "name": "Davide Frattesi"
+    "name": "Moise Kean"
    },
    {
     "rank": 9,
-    "name": "Andrea Cambiaso"
+    "name": "Niccolò Pisilli"
    },
    {
     "rank": 10,
-    "name": "Moise Kean"
+    "name": "Marco Carnesecchi"
    }
   ],
-  "source_primary": "Curated trivia review batch, added 2026-09-25",
+  "source_primary": "Computed from players.json (Transfermarkt data), refreshed before the day",
   "source_secondary": null,
-  "verified_date": "2026-09-25"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2027-01-17",
@@ -8832,58 +8822,48 @@
  },
  {
   "date": "2027-02-05",
-  "title": "Who are the Champions League's top scorers (all-time)?",
-  "sort_hint": "Ranked by goals, most first",
+  "title": "Morocco's highest market values (still active)",
+  "sort_hint": "Sorted by market value, highest to lowest",
   "entries": [
    {
     "rank": 1,
-    "name": "Cristiano Ronaldo",
-    "value": "140"
+    "name": "Achraf Hakimi"
    },
    {
     "rank": 2,
-    "name": "Lionel Messi",
-    "value": "129"
+    "name": "Ismael Saibari"
    },
    {
     "rank": 3,
-    "name": "Robert Lewandowski",
-    "value": "109"
+    "name": "Abde Ezzalzouli"
    },
    {
     "rank": 4,
-    "name": "Karim Benzema",
-    "value": "90"
+    "name": "Brahim Díaz"
    },
    {
     "rank": 5,
-    "name": "Raúl",
-    "value": "71"
+    "name": "Bilal El Khannouss"
    },
    {
     "rank": 6,
-    "name": "Kylian Mbappé",
-    "value": "71"
+    "name": "Eliesse Ben Seghir"
    },
    {
     "rank": 7,
-    "name": "Erling Haaland",
-    "value": "59"
+    "name": "Noussair Mazraoui"
    },
    {
     "rank": 8,
-    "name": "Thomas Müller",
-    "value": "57"
+    "name": "Hamza Igamane"
    },
    {
     "rank": 9,
-    "name": "Ruud van Nistelrooy",
-    "value": "56"
+    "name": "Nayef Aguerd"
    },
    {
     "rank": 10,
-    "name": "Harry Kane",
-    "value": "55"
+    "name": "Sofyan Amrabat"
    }
   ],
   "also_ran": [
@@ -8919,9 +8899,9 @@
    }
   ],
   "question_type": "player",
-  "source_primary": "Provided by the project owner (spreadsheet \"top10 fragen.xlsx\")",
+  "source_primary": "Computed from players.json (Transfermarkt data), refreshed before the day",
   "source_secondary": null,
-  "verified_date": "2026-10-05"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2027-02-06",
@@ -8984,44 +8964,44 @@
    },
    {
     "rank": 2,
-    "name": "Jurriën Timber"
-   },
-   {
-    "rank": 3,
-    "name": "Micky van de Ven"
-   },
-   {
-    "rank": 4,
     "name": "Cody Gakpo"
    },
    {
+    "rank": 3,
+    "name": "Jurriën Timber"
+   },
+   {
+    "rank": 4,
+    "name": "Jan Paul van Hecke"
+   },
+   {
     "rank": 5,
-    "name": "Frenkie de Jong"
+    "name": "Donyell Malen"
    },
    {
     "rank": 6,
-    "name": "Jorrel Hato"
+    "name": "Micky van de Ven"
    },
    {
     "rank": 7,
-    "name": "Matthijs de Ligt"
+    "name": "Brian Brobbey"
    },
    {
     "rank": 8,
-    "name": "Bart Verbruggen"
+    "name": "Tijjani Reijnders"
    },
    {
     "rank": 9,
-    "name": "Sven Botman"
+    "name": "Jorrel Hato"
    },
    {
     "rank": 10,
-    "name": "Jeremie Frimpong"
+    "name": "Crysencio Summerville"
    }
   ],
-  "source_primary": "Curated trivia review batch, added 2026-09-25",
+  "source_primary": "Computed from players.json (Transfermarkt data), refreshed before the day",
   "source_secondary": null,
-  "verified_date": "2026-09-25"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2027-02-08",
@@ -9142,11 +9122,11 @@
    },
    {
     "rank": 4,
-    "name": "Oscar"
+    "name": "Mason Mount"
    },
    {
     "rank": 5,
-    "name": "Álvaro Morata"
+    "name": "Oscar"
    },
    {
     "rank": 6,
@@ -9154,79 +9134,69 @@
    },
    {
     "rank": 7,
-    "name": "Mason Mount"
+    "name": "Andrey Santos"
    },
    {
     "rank": 8,
-    "name": "David Luiz"
-   },
-   {
-    "rank": 9,
     "name": "Noni Madueke"
    },
    {
+    "rank": 9,
+    "name": "David Luiz"
+   },
+   {
     "rank": 10,
-    "name": "Andrey Santos"
+    "name": "Álvaro Morata"
    }
   ],
   "source_primary": "Curated trivia review batch, added 2026-09-25",
   "source_secondary": null,
-  "verified_date": "2026-09-25"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2027-02-11",
-  "title": "Which goalkeepers have the most clean sheets in the Premier League (all-time)?",
-  "sort_hint": "Ranked by clean sheets, most first",
+  "title": "United States' highest market values (still active)",
+  "sort_hint": "Sorted by market value, highest to lowest",
   "entries": [
    {
     "rank": 1,
-    "name": "Petr Čech",
-    "value": "207"
+    "name": "Folarin Balogun"
    },
    {
     "rank": 2,
-    "name": "David James",
-    "value": "172"
+    "name": "Christian Pulisic"
    },
    {
     "rank": 3,
-    "name": "Mark Schwarzer",
-    "value": "153"
+    "name": "Weston McKennie"
    },
    {
     "rank": 4,
-    "name": "David de Gea",
-    "value": "148"
+    "name": "Malik Tillman"
    },
    {
     "rank": 5,
-    "name": "David Seaman",
-    "value": "145"
+    "name": "Tyler Adams"
    },
    {
     "rank": 6,
-    "name": "Nigel Martyn",
-    "value": "141"
+    "name": "Chris Richards"
    },
    {
     "rank": 7,
-    "name": "Pepe Reina",
-    "value": "136"
+    "name": "Noahkai Banks"
    },
    {
     "rank": 8,
-    "name": "Edwin van der Sar",
-    "value": "136"
+    "name": "Antonee Robinson"
    },
    {
     "rank": 9,
-    "name": "Tim Howard",
-    "value": "133"
+    "name": "Johnny Cardoso"
    },
    {
     "rank": 10,
-    "name": "Brad Friedel",
-    "value": "132"
+    "name": "Timothy Weah"
    }
   ],
   "also_ran": [
@@ -9262,59 +9232,59 @@
    }
   ],
   "question_type": "player",
-  "source_primary": "Provided by the project owner (spreadsheet \"top10 fragen.xlsx\")",
+  "source_primary": "Computed from players.json (Transfermarkt data), refreshed before the day",
   "source_secondary": null,
-  "verified_date": "2026-10-05"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2027-02-12",
-  "title": "Most Premier League assists all time",
-  "sort_hint": "Sorted by assists, highest to lowest",
+  "title": "Belgium's highest market values (still active)",
+  "sort_hint": "Sorted by market value, highest to lowest",
   "entries": [
    {
     "rank": 1,
-    "name": "Ryan Giggs"
+    "name": "Jérémy Doku"
    },
    {
     "rank": 2,
-    "name": "Kevin De Bruyne"
+    "name": "Amadou Onana"
    },
    {
     "rank": 3,
-    "name": "Cesc Fàbregas"
+    "name": "Youri Tielemans"
    },
    {
     "rank": 4,
-    "name": "Frank Lampard"
+    "name": "Mika Godts"
    },
    {
     "rank": 5,
-    "name": "Wayne Rooney"
+    "name": "Charles De Ketelaere"
    },
    {
     "rank": 6,
-    "name": "Mohamed Salah"
+    "name": "Malick Fofana"
    },
    {
     "rank": 7,
-    "name": "Dennis Bergkamp"
+    "name": "Nathan De Cat"
    },
    {
     "rank": 8,
-    "name": "David Silva"
+    "name": "Koni De Winter"
    },
    {
     "rank": 9,
-    "name": "Steven Gerrard"
+    "name": "Johan Bakayoko"
    },
    {
     "rank": 10,
-    "name": "James Milner"
+    "name": "Mandela Keita"
    }
   ],
-  "source_primary": "Curated trivia review batch, added 2026-09-25",
+  "source_primary": "Computed from players.json (Transfermarkt data), refreshed before the day",
   "source_secondary": null,
-  "verified_date": "2026-09-25"
+  "verified_date": "2026-12-11"
  },
  {
   "date": "2027-02-13",

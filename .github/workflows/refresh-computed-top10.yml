@@ -1,0 +1,47 @@
+name: Refresh computed Top 10 days
+
+# The Daily Top 10 days built from the player data (highest market values / most career goals+assists
+# of active players) are rebuilt every night for the next 2 days, so they never drift from the data.
+# Only future days are touched (never today or the past): file + Supabase rows.
+on:
+  schedule:
+    - cron: "20 2 * * *"
+  workflow_dispatch: {}
+  push:
+    paths:
+      - "scripts/refresh-computed-top10.mjs"
+
+concurrency:
+  group: refresh-computed-top10
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - name: Rebuild the computed days
+        run: node scripts/refresh-computed-top10.mjs --ahead 2
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Commit changes
+        run: |
+          git config user.name "topbin-bot"
+          git config user.email "topbin-bot@users.noreply.github.com"
+          git add src/data/daily_top10.json
+          if git diff --cached --quiet; then
+            echo "nothing new"
+          else
+            git commit -m "Data: computed Top 10 days refreshed (automatic)"
+            git pull --rebase -q
+            git push
+          fi
