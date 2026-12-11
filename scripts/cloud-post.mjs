@@ -43,8 +43,8 @@ async function buffer(keyEnv, query) {
 }
 const createPost = async (e, dueAt, withCover = true) => {
   const meta = e.service === 'instagram' ? `metadata: { instagram: { type: ${e.kind === 'video' ? 'reel' : 'post'}, shouldShareToFeed: true } }, ` : ''
-  const cover = withCover && e.thumbnailUrl
-  const assets = e.kind === 'video' ? `{ video: { url: ${gql(e.url)}${cover ? `, thumbnailUrl: ${gql(e.thumbnailUrl)}` : ''} } }` : e.urls.map((u) => `{ image: { url: ${gql(u)} } }`).join(', ')
+  const cover = withCover && Number.isFinite(e.thumbnailOffset)
+  const assets = e.kind === 'video' ? `{ video: { url: ${gql(e.url)}${cover ? `, metadata: { thumbnailOffset: ${Math.round(e.thumbnailOffset)} }` : ''} } }` : e.urls.map((u) => `{ image: { url: ${gql(u)} } }`).join(', ')
   const data = await buffer(e.keyEnv, `mutation { createPost(input: { text: ${gql(e.text)}, channelId: ${gql(e.channelId)}, schedulingType: automatic, mode: customScheduled, dueAt: ${gql(dueAt)}, ${meta}assets: [${assets}] }) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }`)
   if (data.createPost.message) {
     if (cover && !/limit/i.test(data.createPost.message)) return createPost(e, dueAt, false) // a channel that does not take a cover gets the video without
