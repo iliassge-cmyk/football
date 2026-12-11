@@ -48,7 +48,7 @@ function AnswerBadges({ name, kind }) {
   return (
     <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.15 }} className="ml-auto flex shrink-0 flex-col items-center gap-1">
       {p && <Flag nation={p.nationality} className="h-3 w-[18px]" />}
-      {(p || kind === 'club') && <Crest club={kind === 'club' ? canonicalClub(name) : p.club} className="h-5 w-5" />}
+      {(p || kind === 'club') && <Crest club={kind === 'club' ? canonicalClub(name) : p.club} className="h-5 w-5" fallback />}
     </motion.span>
   )
 }

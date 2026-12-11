@@ -7,9 +7,10 @@ export function Flag({ nation, className = 'h-4 w-6' }) {
   return <svg viewBox="0 0 60 40" role="img" aria-label={nation} className={`shrink-0 rounded-[3px] ring-1 ring-white/20 ${className}`} dangerouslySetInnerHTML={{ __html: markup }} />
 }
 
-export function Crest({ club, className = 'h-5 w-5' }) {
+/** The club crest; a club without one is written out when `fallback` is set (so the club never just disappears). */
+export function Crest({ club, className = 'h-5 w-5', fallback = false }) {
   const url = crestUrl(club)
-  if (!url) return null
+  if (!url) return fallback && club ? <span className="max-w-[5.5rem] truncate text-[10px] font-semibold leading-tight text-white/60">{String(club).replace(/\s*\(retired\)$/i, '')}</span> : null
   return <img src={url} alt={club} title={club} loading="lazy" className={`shrink-0 rounded-full bg-white/90 object-contain p-[2px] ${className}`} />
 }
 

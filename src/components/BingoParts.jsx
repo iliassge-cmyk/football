@@ -45,7 +45,7 @@ export function BingoBoard({ grid, state, names, onCell, lastCell = -1 }) {
                     <Silhouette className="h-7 w-7 opacity-70 sm:h-10 sm:w-10" />
                     <span className="my-0.5 flex items-center gap-1">
                       <Flag nation={p?.nationality} className="h-3 w-[18px]" />
-                      <Crest club={p?.club} className="h-4 w-4" />
+                      <Crest club={p?.club} className="h-4 w-4" fallback />
                     </span>
                     <span className="line-clamp-2 w-full break-words text-[11px] leading-tight">{p?.name}</span>
                   </>
@@ -120,7 +120,7 @@ export function GuessSheet({ grid, cell, used, onGuess, onClose }) {
               <button onClick={() => onGuess(p)} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2.5 text-left transition hover:bg-white/10">
                 <span className="flex shrink-0 flex-col items-center gap-1">
                   <Flag nation={p.nationality} className="h-3.5 w-[21px]" />
-                  <Crest club={p.club} className="h-5 w-5" />
+                  <Crest club={p.club} className="h-5 w-5" fallback />
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate font-semibold text-white">{p.name}</span>

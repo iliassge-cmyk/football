@@ -80,7 +80,7 @@ export default function GuessPlayer() {
             {names.map((n, r) => (
               <li key={n} className="glass-card flex items-center gap-3 rounded-2xl px-4 py-3">
                 <Flag nation={byName.get(n).nat} className="h-6 w-9" />
-                <Crest club={byName.get(n).clubs.at(-1)} className="h-8 w-8" />
+                <Crest club={byName.get(n).clubs.at(-1)} className="h-8 w-8" fallback />
                 <span className="font-semibold text-white">{n}</span>
                 <span className={`ml-auto font-display text-2xl font-bold ${points(r) ? 'text-emerald-400' : 'text-red-400'}`}>+{points(r)}</span>
               </li>

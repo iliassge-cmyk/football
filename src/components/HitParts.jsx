@@ -108,7 +108,7 @@ export function DraftView({ cat, target, reqs, teams, names, activeSeat, canPick
                 <li key={k} className="flex h-7 items-center gap-2 text-sm text-white/80">
                   <span className="w-4 text-center text-xs text-white/35">{k + 1}</span>
                   {t[k] ? (
-                    <><Crest club={t[k].club} className="h-4 w-4" /><span className="truncate">{t[k].name}</span></>
+                    <><Crest club={t[k].club} className="h-4 w-4" fallback /><span className="truncate">{t[k].name}</span></>
                   ) : (
                     <span className="truncate text-xs text-white/30">{k < t.length ? 'skipped' : reqLabel(reqs[k])}</span>
                   )}
@@ -150,7 +150,7 @@ export function ResultView({ cat, target, teams, names, children }) {
               <ol className="space-y-1">
                 {teams[r.index].filter(Boolean).map((p) => (
                   <li key={p.id} className="flex items-center gap-2 text-sm text-white/80">
-                    <Crest club={p.club} className="h-4 w-4" />
+                    <Crest club={p.club} className="h-4 w-4" fallback />
                     <span className="min-w-0 flex-1 truncate">{p.name}</span>
                     <span className="font-display font-bold tabular-nums text-white">{fmt(p.stat, cat.unit)}</span>
                   </li>
