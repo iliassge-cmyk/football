@@ -366,17 +366,20 @@ export default function BiddingWar() {
   }
   return (
     <div className="mx-auto max-w-md">
-      <h2 className="font-display text-2xl font-bold text-white mb-1">Bidding War</h2>
-      <p className="text-sm text-white/50 mb-6">Bid for 5 players with a €20 budget. How do you want to play?</p>
+      <div className="mb-8 mt-2 text-center">
+        <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-glow text-ink-950"><Gavel weight="fill" size={26} /></span>
+        <h1 className="font-display text-4xl font-extrabold text-white">Bidding War</h1>
+        <p className="mt-1 text-sm text-white/50">Bid for 5 players with a €20 budget. How do you want to play?</p>
+      </div>
       <div className="space-y-3">
-        <ModeButton icon={<DeviceMobile weight="fill" size={24} />} title="Same phone" subtitle="2-4 players, pass the phone around" onClick={() => setMode({ name: 'local' })} />
+        <ModeButton primary icon={<DeviceMobile weight="fill" size={24} />} title="Same phone" subtitle="2-4 players, pass the phone around" onClick={() => setMode({ name: 'local' })} />
         {isBackendConfigured && (
           <>
             <ModeButton icon={<UsersThree weight="fill" size={24} />} title="Play with friends" subtitle="Online room for up to 4, with chat" onClick={() => setFriendsOpen(true)} />
             <ModeButton icon={<Lightning weight="fill" size={24} />} title="Quick match" subtitle="1 vs 1 against someone online" onClick={() => { setIgnore([]); setMode({ name: 'quick' }) }} />
           </>
         )}
-        <ModeButton primary icon={<Robot weight="fill" size={24} />} title="Play vs Bot" subtitle="Starts right away" onClick={() => setMode({ name: 'bot' })} />
+        <ModeButton icon={<Robot weight="fill" size={24} />} title="Play vs Bot" subtitle="Starts right away" onClick={() => setMode({ name: 'bot' })} />
       </div>
       {friendsOpen && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 backdrop-blur-sm sm:items-center" onClick={() => setFriendsOpen(false)}>

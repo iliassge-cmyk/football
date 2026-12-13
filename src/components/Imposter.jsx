@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { CaretLeft, CaretRight, Eye, EyeSlash, SoccerBall } from '@phosphor-icons/react'
+import { CaretLeft, CaretRight, Detective, Eye, EyeSlash, SoccerBall } from '@phosphor-icons/react'
 import PlayerIdentity from './PlayerIdentity'
 import { similarPlayer } from '../lib/similarPlayer'
 import players from '../data/players.json'
@@ -162,8 +162,11 @@ export default function Imposter() {
     return (
       <div className="mx-auto max-w-md">
 
-        <h2 className="font-display text-2xl font-bold text-white mb-1">Imposter</h2>
-        <p className="text-sm text-white/50 mb-6">Set up your players, then pass the phone around.</p>
+        <div className="mb-8 mt-2 text-center">
+          <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-glow text-ink-950"><Detective weight="fill" size={26} /></span>
+          <h1 className="font-display text-4xl font-extrabold text-white">Imposter</h1>
+          <p className="mt-1 text-sm text-white/50">Set up your players, then pass the phone around.</p>
+        </div>
 
         <label className="block text-sm text-white/70 mb-2">League</label>
         <div className="flex flex-wrap gap-2 mb-6">

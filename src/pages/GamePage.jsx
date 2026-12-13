@@ -19,7 +19,8 @@ const isRetired = (p) => p.status === 'retired' || /\(retired\)\s*$/i.test(p.clu
 // value, so for them only the stat minimum counts), and at least MIN_STAT goals / assists in the goal and assist duels.
 const MIN_VALUE_EUR = 12_000_000
 const MIN_STAT = 5
-const wellKnown = (p) => isRetired(p) || (Number.isFinite(p.market_value_eur) && p.market_value_eur >= MIN_VALUE_EUR)
+// retired players from the deeper pool (tier "deep": solid club players, no legends) stay out of the duels
+const wellKnown = (p) => (isRetired(p) ? p.tier !== 'deep' : Number.isFinite(p.market_value_eur) && p.market_value_eur >= MIN_VALUE_EUR)
 
 const SCORING_NOTE =
   "Every correct guess adds one to your streak. One wrong guess ends the run - your best streak is what counts on the leaderboard."
