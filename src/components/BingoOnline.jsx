@@ -9,6 +9,7 @@ import { containsProfanity } from '../lib/profanity'
 import { categoryOf, randomGrid } from '../lib/bingo'
 import { applyMove, isOver, newGame } from '../lib/bingoGame'
 import { PLAYER_COLORS } from '../lib/playerColors'
+import { useScrollTopOnChange } from '../lib/mobileScroll'
 
 const MAX_PLAYERS = 2 // a duel
 const GRACE_MS = 9000 // how long a player may be away before his turns are skipped
@@ -35,6 +36,7 @@ export default function BingoOnline({ code, role, playerName, mode = 'room', onL
   const host = role === 'host'
   const myKey = useMemo(() => tabId(), [])
   const [phase, setPhase] = useState('connecting') // connecting | lobby | playing | notfound | full | busy | outdated
+  useScrollTopOnChange(phase)
   const [players, setPlayers] = useState([])
   const [config, setConfig] = useState(null)
   const [log, setLog] = useState([])

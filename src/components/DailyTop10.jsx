@@ -21,6 +21,7 @@ import extraNames from '../data/extra_search_names.json'
 import { CLUB_NAMES } from '../lib/clubNames'
 import { buildSuggestionPool } from '../lib/suggestionPool'
 import { normalizeSearch } from '../lib/textNormalize'
+import { useDropUp } from '../lib/mobileScroll'
 import { canonicalClub } from '../lib/clubAlias'
 import { Crest, Flag } from './Visuals'
 import answerExtra from '../data/answer_extra.json'
@@ -182,6 +183,9 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
     const shown = questionKind === 'club' ? [...new Set(hits.map((n) => canonicalClub(n)))] : hits
     return shown.slice(0, 6)
   }, [input, challenge, questionKind])
+  const inputBoxRef = useRef(null)
+  // phones: the keyboard covers the space under the field, so the list opens upwards there
+  const dropUp = useDropUp(inputBoxRef, suggestions.length > 0)
 
   function resetRound() {
     queuedGuessRef.current = null
@@ -369,7 +373,7 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
       </div>
 
       {status === 'playing' ? (
-        <div className={`relative ${shakeInput ? 'animate-[shake_0.4s]' : ''}`}>
+        <div ref={inputBoxRef} className={`relative ${shakeInput ? 'animate-[shake_0.4s]' : ''}`}>
           <style>{`
             @keyframes shake {
               0%, 100% { transform: translateX(0); }
@@ -382,12 +386,14 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSubmit(input)}
+            autoComplete="off"
+            enterKeyHint="send"
             placeholder={scanningRank !== null ? 'Checking…' : KIND_PLACEHOLDER[questionKind]}
             className="w-full rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-orange-glow"
           />
           {suggestions.length > 0 && (
             // opaque (not the see-through glass look): the footer text must not shine through the suggestions
-            <ul className="glass-card absolute z-10 mt-1 w-full rounded-xl overflow-hidden shadow-xl shadow-black/60" style={{ background: '#1c1108' }}>
+            <ul className={`glass-card absolute z-10 flex w-full rounded-xl overflow-hidden shadow-xl shadow-black/60 ${dropUp ? 'bottom-full mb-1 flex-col-reverse' : 'mt-1 flex-col'}`} style={{ background: '#1c1108' }}>
               {suggestions.map((s) => (
                 <li key={s}>
                   <button

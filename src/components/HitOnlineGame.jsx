@@ -9,6 +9,7 @@ import { containsProfanity } from '../lib/profanity'
 import { MAX_PLAYERS, TEAM_SIZE, drawRound, draftOrder } from '../lib/hitTheNumber'
 import { fitsReq, parseReq } from '../lib/hitRequirements'
 import { PLAYER_COLORS } from '../lib/playerColors'
+import { useScrollTopOnChange } from '../lib/mobileScroll'
 
 const GRACE_MS = 9000 // how long a player may be away before his picks are skipped
 const WAIT_FOR_OPPONENT_MS = 14000
@@ -33,6 +34,7 @@ export default function HitOnlineGame({ code, role, playerName, mode = 'room', o
   const host = role === 'host'
   const myKey = useMemo(() => tabId(), [])
   const [phase, setPhase] = useState('connecting') // connecting | lobby | playing | notfound | full | busy
+  useScrollTopOnChange(phase)
   const [players, setPlayers] = useState([])
   const [config, setConfig] = useState(null)
   const [picks, setPicks] = useState([]) // [{ seat, id | null }] in the order they were made (id null = turn skipped)

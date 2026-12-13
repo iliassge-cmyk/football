@@ -7,6 +7,7 @@ import { botDecide, botDelay } from '../lib/biddingBot'
 import { actorOf, applyAction, createGame } from '../lib/biddingEngine'
 import { cleanName, tabId } from '../lib/bwIdentity'
 import { containsProfanity } from '../lib/profanity'
+import { useScrollTopOnChange } from '../lib/mobileScroll'
 
 const TURN_SECONDS = 25 // time for one decision; when it runs out the host passes (or opens at the lowest bid) for the player
 const GRACE_MS = 9000 // how long a player may be away before a bot takes his seat
@@ -25,6 +26,7 @@ export default function BiddingOnlineGame({ code, role, playerName, mode = 'room
   const host = role === 'host'
   const myKey = useMemo(() => tabId(), [])
   const [phase, setPhase] = useState('connecting') // connecting | lobby | playing | hostleft | notfound | full | busy
+  useScrollTopOnChange(phase)
   const [players, setPlayers] = useState([]) // everybody in the room right now
   const [state, setState] = useState(null)
   const [botSeats, setBotSeats] = useState([])

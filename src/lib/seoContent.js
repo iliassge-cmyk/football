@@ -94,7 +94,7 @@ export const SEO_CONTENT = {
     howTo: [
       'A target number appears, for example 240 career goals.',
       'Take turns drafting five footballers whose numbers should add up to it. Every footballer can be taken only once.',
-      'Every pick has its own rule, for example: played for Borussia Dortmund, 190 cm or taller, or World Cup winner.',
+      'Every pick has its own rule, for example: played for Borussia Dortmund, 190 cm or taller, or World Cup winner. You only see the rule for the pick you are on.',
       'You do not see the numbers until the end. Going over is fine, only the distance to the target counts. Closest sum wins.',
     ],
     faq: [

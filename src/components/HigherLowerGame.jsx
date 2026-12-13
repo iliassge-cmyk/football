@@ -136,11 +136,11 @@ export default function HigherLowerGame({ gameType, dataset, attribute, formatVa
           <h2 className="font-display text-2xl font-bold text-white">{title}</h2>
           {hint && <p className="text-sm text-white/50">{hint}</p>}
         </div>
-        <div className="text-right relative">
+        <div className="relative shrink-0 pl-3 text-right">
           <p className="inline-flex items-center gap-1.5 text-2xl font-bold text-orange-glow tabular-nums">
             <Flame weight="fill" /> {streak}
           </p>
-          <p className="text-xs text-white/50">Streak · Best: {highscore}</p>
+          <p className="whitespace-nowrap text-xs text-white/50">Streak · Best: {highscore}</p>
           <AnimatePresence>
             {lastHit && (
               <motion.div

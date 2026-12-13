@@ -5,6 +5,7 @@ import PlayerIdentity from './PlayerIdentity'
 import { similarPlayer } from '../lib/similarPlayer'
 import players from '../data/players.json'
 import { CLUB_LEAGUE, LEAGUE_OPTIONS } from '../lib/leagues'
+import { useScrollTopOnChange } from '../lib/mobileScroll'
 
 const MIN_PLAYERS = 3
 const MAX_PLAYERS = 12
@@ -92,6 +93,7 @@ export default function Imposter() {
   const [turnIndex, setTurnIndex] = useState(0)
   const [cardStage, setCardStage] = useState('pass') // pass | faceDown | revealed
   const [answerRevealed, setAnswerRevealed] = useState(false)
+  useScrollTopOnChange(`${phase}:${turnIndex}`)
 
   function setCountAndResize(n) {
     const clamped = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, n))

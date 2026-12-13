@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Trophy } from '@phosphor-icons/react'
 import ReqIcon from './ReqIcon'
 import { Crest, Flag } from './Visuals'
@@ -6,6 +6,7 @@ import { fitsReq, reqLabel } from '../lib/hitRequirements'
 import { ACTIVE_CATEGORIES, TEAM_SIZE, standings } from '../lib/hitTheNumber'
 import { PLAYER_COLORS } from '../lib/playerColors'
 import { normalizeSearch } from '../lib/textNormalize'
+import { scrollToTopOnFocus } from '../lib/mobileScroll'
 
 export const catOf = (id) => ACTIVE_CATEGORIES.find((c) => c.id === id)
 export const fmt = (n, unit) => (unit === '€m' ? `€${n}m` : `${n}`)
@@ -16,6 +17,7 @@ export const fmt = (n, unit) => (unit === '€m' ? `€${n}m` : `${n}`)
  */
 export function DraftView({ cat, target, reqs, teams, names, activeSeat, canPick, onPick, query, setQuery, banner }) {
   const [wrong, setWrong] = useState('')
+  const reqRef = useRef(null)
   const slot = teams[activeSeat].length // which of the five picks this is
   const req = reqs[slot]
   const taken = new Set(teams.flat().filter(Boolean).map((p) => p.id))
@@ -40,8 +42,9 @@ export function DraftView({ cat, target, reqs, teams, names, activeSeat, canPick
         <p className="mt-2 text-sm text-white/55">Pick {TEAM_SIZE} footballers that add up to it. Going over is fine.</p>
         <div className="mt-3 flex justify-center gap-2">
           {reqs.map((r, i) => (
-            <span key={i} title={reqLabel(r)} className={`flex h-10 w-10 items-center justify-center rounded-xl border ${i === slot ? 'border-orange-glow bg-orange-glow/20' : 'border-white/10 bg-white/[0.04]'} ${i < slot ? 'opacity-40' : ''}`}>
-              <ReqIcon req={r} />
+            <span key={i} title={i <= slot ? reqLabel(r) : 'Revealed later'} className={`flex h-10 w-10 items-center justify-center rounded-xl border ${i === slot ? 'border-orange-glow bg-orange-glow/20' : 'border-white/10 bg-white/[0.04]'} ${i < slot ? 'opacity-40' : ''}`}>
+              {/* later rules stay hidden until it is their turn */}
+              {i <= slot ? <ReqIcon req={r} /> : <span className="font-display text-lg font-bold text-white/30">?</span>}
             </span>
           ))}
         </div>
@@ -52,7 +55,7 @@ export function DraftView({ cat, target, reqs, teams, names, activeSeat, canPick
       </div>
 
       {req && (
-        <div className="mb-3 flex items-center gap-3 rounded-2xl border-2 border-orange-glow/60 bg-orange-glow/10 px-4 py-3">
+        <div ref={reqRef} className="mb-3 flex items-center gap-3 rounded-2xl border-2 border-orange-glow/60 bg-orange-glow/10 px-4 py-3">
           <ReqIcon req={req} big />
           <div className="min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-orange-glow">Pick {slot + 1} must be</p>
@@ -67,6 +70,9 @@ export function DraftView({ cat, target, reqs, teams, names, activeSeat, canPick
           onChange={(e) => { setQuery(e.target.value); setWrong('') }}
           placeholder="Search a footballer ..."
           autoComplete="off"
+          enterKeyHint="done"
+          // phones: lift the rule card + field to the top, so the results below stay above the keyboard
+          onFocus={(e) => scrollToTopOnFocus(reqRef.current ?? e.currentTarget)}
           className="mb-2 w-full rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3 text-white placeholder:text-white/30 focus:border-orange-glow focus:outline-none"
         />
       ) : (
@@ -110,7 +116,7 @@ export function DraftView({ cat, target, reqs, teams, names, activeSeat, canPick
                   {t[k] ? (
                     <><Crest club={t[k].club} className="h-4 w-4" fallback /><span className="truncate">{t[k].name}</span></>
                   ) : (
-                    <span className="truncate text-xs text-white/30">{k < t.length ? 'skipped' : reqLabel(reqs[k])}</span>
+                    <span className="truncate text-xs text-white/30">{k < t.length ? 'skipped' : k <= slot ? reqLabel(reqs[k]) : '???'}</span>
                   )}
                 </li>
               ))}

@@ -13,10 +13,12 @@ import { PLAYER_COLORS } from '../lib/playerColors'
 import { randomGrid } from '../lib/bingo'
 import { applyMove, isOver, livesFor, newGame } from '../lib/bingoGame'
 import { isBackendConfigured } from '../lib/supabaseClient'
+import { useScrollTopOnChange } from '../lib/mobileScroll'
 
 /** One phone, two players: a random grid, the players take turns naming a footballer for a field. */
 function LocalGame({ onBack }) {
   const [phase, setPhase] = useState('setup') // setup | play
+  useScrollTopOnChange(phase)
   const count = 2 // Football Bingo is a duel
   const [names, setNames] = useState(['', '', '', ''])
   const [grid, setGrid] = useState(null)
@@ -95,6 +97,7 @@ export default function FootballBingo() {
   const myName = cleanName(profile?.username ?? guestName(), 'Guest')
   // menu | local | quick | join | online { code, role, kind: 'room' | 'quick', partner }
   const [mode, setMode] = useState(() => (isRoomCode(joinCode) ? { name: 'online', code: joinCode, role: 'guest', kind: 'room' } : { name: 'menu' }))
+  useScrollTopOnChange(mode.name)
   const [ignore, setIgnore] = useState([])
   const [friendsOpen, setFriendsOpen] = useState(false)
   const toMenu = () => {

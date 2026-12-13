@@ -96,7 +96,8 @@ export function GuessSheet({ grid, cell, used, onGuess, onClose }) {
     .sort((a, b) => Number(normalizeSearch(b.name).startsWith(q)) - Number(normalizeSearch(a.name).startsWith(q)) || a.name.localeCompare(b.name))
     .slice(0, 7)
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-3 backdrop-blur-sm sm:items-center" onClick={onClose}>
+    // phones: the sheet sits at the top, so the keyboard never covers the field or the results
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-3 pt-16 backdrop-blur-sm sm:items-center sm:pt-3" onClick={onClose}>
       <div className="glass-card relative w-full max-w-sm rounded-2xl p-4" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} aria-label="Close" className="absolute right-3 top-3 text-white/50 transition-colors hover:text-white"><X size={20} weight="bold" /></button>
         <p className="pr-6 text-xs font-semibold uppercase tracking-wider text-white/45">Who fits both?</p>
@@ -112,9 +113,10 @@ export function GuessSheet({ grid, cell, used, onGuess, onClose }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search a footballer ..."
           autoComplete="off"
+          enterKeyHint="done"
           className="mb-2 w-full rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3 text-white placeholder:text-white/30 focus:border-orange-glow focus:outline-none"
         />
-        <ul className="space-y-1.5">
+        <ul className="max-h-[min(13rem,30vh)] space-y-1.5 overflow-y-auto overscroll-contain sm:max-h-none">
           {matches.map((p) => (
             <li key={p.id}>
               <button onClick={() => onGuess(p)} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2.5 text-left transition hover:bg-white/10">

@@ -11,6 +11,7 @@ import { useAuth } from '../lib/AuthContext'
 import { cleanName, guestName, isRoomCode, newRoomCode } from '../lib/bwIdentity'
 import { isBackendConfigured } from '../lib/supabaseClient'
 import { BUDGET, POOL, ROSTER_SIZE, maxLegalBid, nextOpener, nextTurn } from '../lib/biddingEngine'
+import { useScrollTopOnChange } from '../lib/mobileScroll'
 
 const MIN_PLAYERS = 2
 const MAX_PLAYERS = 4
@@ -43,6 +44,7 @@ function ModeButton({ icon, title, subtitle, onClick, primary = false }) {
 
 function LocalGame({ onBack }) {
   const [phase, setPhase] = useState('setup') // setup | opening | auction | done
+  useScrollTopOnChange(phase)
   const [count, setCount] = useState(3)
   const [names, setNames] = useState(['', '', ''])
   const [teams, setTeams] = useState([])
@@ -322,6 +324,7 @@ export default function BiddingWar() {
   const myName = cleanName(profile?.username ?? guestName(), 'Guest')
   // menu | bot | local | quick | join | online { code, role, kind: 'room' | 'quick', partner } | botFrom { state, me }
   const [mode, setMode] = useState(() => (isRoomCode(joinCode) ? { name: 'online', code: joinCode, role: 'guest', kind: 'room' } : { name: 'menu' }))
+  useScrollTopOnChange(mode.name)
   const [ignore, setIgnore] = useState([])
   const [friendsOpen, setFriendsOpen] = useState(false) // the pop-up "create or join a room"
   const toMenu = () => {

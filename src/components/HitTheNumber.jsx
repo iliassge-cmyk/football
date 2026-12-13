@@ -11,10 +11,12 @@ import { cleanName, guestName, isRoomCode, newRoomCode } from '../lib/bwIdentity
 import { ACTIVE_CATEGORIES, MAX_PLAYERS, drawRound, draftOrder } from '../lib/hitTheNumber'
 import { PLAYER_COLORS } from '../lib/playerColors'
 import { isBackendConfigured } from '../lib/supabaseClient'
+import { useScrollTopOnChange } from '../lib/mobileScroll'
 
 /** Everybody on one phone (1-4 players): a target, a snake draft of five footballers each, the closest sum wins. */
 function LocalGame({ onBack }) {
   const [phase, setPhase] = useState('setup') // setup | draft | result
+  useScrollTopOnChange(phase)
   const [count, setCount] = useState(2)
   const [names, setNames] = useState(['', '', '', ''])
   const [round, setRound] = useState(null) // { categoryId, target, reqs }
@@ -117,6 +119,7 @@ export default function HitTheNumber() {
   const myName = cleanName(profile?.username ?? guestName(), 'Guest')
   // menu | local | quick | join | online { code, role, kind: 'room' | 'quick', partner }
   const [mode, setMode] = useState(() => (isRoomCode(joinCode) ? { name: 'online', code: joinCode, role: 'guest', kind: 'room' } : { name: 'menu' }))
+  useScrollTopOnChange(mode.name)
   const [ignore, setIgnore] = useState([])
   const [friendsOpen, setFriendsOpen] = useState(false)
   const toMenu = () => {
