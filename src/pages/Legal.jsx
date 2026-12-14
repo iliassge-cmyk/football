@@ -60,6 +60,13 @@ export default function Legal() {
         <p className="text-white/70 text-sm leading-relaxed mt-2">
           We never sell your data, run advertising, or use tracking/analytics cookies.
         </p>
+        <p className="text-white/70 text-sm leading-relaxed mt-2">
+          <strong className="text-white/90">Anonymous usage counts.</strong> To see which channels bring visitors, the site records
+          three kinds of anonymous events in our Supabase database: a page visit, a finished game and a use of the share button. Each
+          event holds only the page, the game, the campaign tag of the link you came from (e.g. utm_source=instagram) and the host
+          name of the referring site. No IP address, no user or device ID, nothing is stored on your device, and events cannot be
+          linked to each other or to you. Legal basis: legitimate interest (Art. 6 (1)(f) GDPR) in understanding how people find the site.
+        </p>
 
         <h3 className="text-white font-semibold text-sm mt-4 mb-1">3. Local storage (no cookie banner)</h3>
         <p className="text-white/70 text-sm leading-relaxed">

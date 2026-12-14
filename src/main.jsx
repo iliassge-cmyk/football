@@ -12,6 +12,9 @@ import '@fontsource/barlow-condensed/700.css'
 import '@fontsource/barlow-condensed/800.css'
 import './index.css'
 import App from './App.jsx'
+import { trackVisit } from './lib/track'
+
+trackVisit()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
