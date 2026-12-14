@@ -1,17 +1,46 @@
 import { flagMarkup } from '../lib/flags'
+import { Armchair } from '@phosphor-icons/react'
 import { crestUrl } from '../lib/crests'
 
 export function Flag({ nation, className = 'h-4 w-6' }) {
   const markup = flagMarkup(nation)
-  if (!markup) return null
+  // no drawn flag (Martinique, Haiti ...): a neutral flag of the same size with the first letters, so rows never shift
+  if (!markup) return nation ? <span role="img" aria-label={nation} title={nation} className={`flex shrink-0 items-center justify-center rounded-[3px] bg-white/15 text-[7px] font-bold uppercase leading-none text-white/80 ring-1 ring-white/20 ${className}`}>{String(nation).slice(0, 3)}</span> : null
   return <svg viewBox="0 0 60 40" role="img" aria-label={nation} className={`shrink-0 rounded-[3px] ring-1 ring-white/20 ${className}`} dangerouslySetInnerHTML={{ __html: markup }} />
 }
 
-/** The club crest; a club without one is written out when `fallback` is set (so the club never just disappears). */
-export function Crest({ club, className = 'h-5 w-5', fallback = false }) {
-  const url = crestUrl(club)
-  if (!url) return fallback && club ? <span className="max-w-[5.5rem] truncate text-[10px] font-semibold leading-tight text-white/60">{String(club).replace(/\s*\(retired\)$/i, '')}</span> : null
-  return <img src={url} alt={club} title={club} loading="lazy" className={`shrink-0 rounded-full bg-white/90 object-contain p-[2px] ${className}`} />
+// words that say nothing about the club: left out of the initials ("FC Bayern Munich" -> BM)
+const FILLER = /^(fc|cf|ac|as|sc|ss|ssc|afc|cd|rc|sv|vfb|vfl|tsg|bv|rb|ud|sd|ca|club|de|del|la|le|the|1\.|real|sporting|calcio|football|futbol)$/i
+const initials = (name) => {
+  const words = String(name).replace(/[()]/g, ' ').split(/[\s-]+/).filter((w) => w && /[a-z]/i.test(w))
+  const main = words.filter((w) => !FILLER.test(w))
+  return (main.length ? main : words).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || '?'
+}
+const hue = (name) => [...String(name)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7)
+
+/**
+ * The club crest. With `fallback` a club without a crest gets a round badge with its initials, and a retired footballer (`retired`, or a club
+ * written "... (retired)") a round "retired" badge - always the same size as a crest, so lists and Bingo fields keep their layout.
+ */
+export function Crest({ club, className = 'h-5 w-5', fallback = false, retired = false }) {
+  const clean = String(club ?? '').replace(/\s*\(retired\)$/i, '').replace(/^Free agent \(formerly (.+)\)$/i, '$1')
+  const isRetired = retired || /\(retired\)$/i.test(String(club ?? ''))
+  const url = crestUrl(clean)
+  const badge = 'flex shrink-0 items-center justify-center overflow-hidden rounded-full font-display font-bold leading-none'
+  if (fallback && isRetired) {
+    return (
+      <span role="img" aria-label={`Retired${clean ? `, last club ${clean}` : ''}`} title={`Retired${clean ? ` (last club: ${clean})` : ''}`} className={`${badge} bg-white/15 text-white/80 ring-1 ring-white/25 ${className}`}>
+        <Armchair weight="fill" className="h-[62%] w-[62%]" />
+      </span>
+    )
+  }
+  if (url) return <img src={url} alt={clean} title={clean} loading="lazy" className={`shrink-0 rounded-full bg-white/90 object-contain p-[2px] ${className}`} />
+  if (!fallback || !clean) return null
+  return (
+    <span role="img" aria-label={clean} title={clean} className={`${badge} text-white ${className}`} style={{ background: `hsl(${hue(clean)} 45% 32%)`, containerType: 'inline-size' }}>
+      <span style={{ fontSize: '38cqw' }}>{initials(clean)}</span>
+    </span>
+  )
 }
 
 /** Mini pitch with a dot where the position plays. */
