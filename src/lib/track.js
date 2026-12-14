@@ -4,7 +4,7 @@ import { supabase } from './supabaseClient'
 // The origin is read once from the landing URL (?utm_source=instagram ...) or the referrer and kept in memory for this page load only.
 // Rows go to public.site_events (insert only); the daily summary is the view public.site_funnel in the Supabase dashboard.
 
-const ON = import.meta.env.PROD && typeof window !== 'undefined'
+const ON = import.meta.env.PROD && typeof window !== 'undefined' && !/^(localhost|127\.|\[::1\])/.test(window.location.hostname) // local preview builds do not count
 const OWN_HOSTS = /(^|\.)topbingames\.com$|(^|\.)topbin\.app$|netlify\.app$|localhost/
 
 function landing() {
