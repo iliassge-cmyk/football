@@ -1,12 +1,16 @@
 import players from '../data/players.json'
 import clubs from '../data/clubs.json'
 import coachList from '../data/coaches.json'
+import deep from '../data/players_deep.json'
 
 // Football Bingo: 3 categories on top, 3 on the left; every field needs a footballer who fits both of its categories. A category is a club he played for,
 // his nationality, a title he won or a coach he played under (all from players.json: clubs, nationality, titles, coaches). Every grid is made on the spot
 // and only accepted when each of its 9 fields has at least MIN_SOLUTIONS footballers - so every grid can be completed.
 
-export const BINGO_PLAYERS = players.filter((p) => Array.isArray(p.clubs) && p.clubs.length)
+// The grid (categories, how many answers a field has) comes from the well-known players only, so the categories stay familiar.
+// The deeper pool (players_deep.json: solid club players, no stars) is searchable and counts as a right answer on top.
+const CORE = players.filter((p) => Array.isArray(p.clubs) && p.clubs.length)
+export const BINGO_PLAYERS = [...CORE, ...deep.filter((p) => p.clubs?.length)]
 const BY_ID = new Map(BINGO_PLAYERS.map((p) => [p.id, p]))
 export const bingoPlayer = (id) => BY_ID.get(id) ?? null
 
@@ -46,12 +50,12 @@ export function fits(p, cat) {
 function buildCategories() {
   const out = []
   const add = (type, key, label, test) => {
-    const n = BINGO_PLAYERS.filter(test).length
+    const n = CORE.filter(test).length
     const min = { club: MIN_CLUB, nat: MIN_NAT, title: MIN_TITLE, coach: MIN_COACH }[type]
     if (n >= min) out.push({ type, key, label, n })
   }
   for (const c of clubs) if (!c.reserve && c.type !== 'national_team') add('club', c.id, c.name, (p) => p.clubs.includes(c.id))
-  const nats = new Set(BINGO_PLAYERS.map((p) => p.nationality).filter(Boolean))
+  const nats = new Set(CORE.map((p) => p.nationality).filter(Boolean))
   for (const nat of nats) add('nat', nat, nat, (p) => p.nationality === nat)
   for (const key of Object.keys(TITLE_LABEL)) add('title', key, TITLE_LABEL[key], (p) => hasTitle(p, key))
   for (const c of coachList) add('coach', c.id, c.name, (p) => p.coaches?.includes(c.id))
@@ -67,10 +71,10 @@ const overlapCache = new Map()
 /** How many footballers fit both categories (remembered: the random grids ask for the same pairs again and again). */
 export function overlap(a, b) {
   const key = `${a.type}:${a.key}|${b.type}:${b.key}`
-  if (!overlapCache.has(key)) overlapCache.set(key, BINGO_PLAYERS.filter((p) => fits(p, a) && fits(p, b)).length)
+  if (!overlapCache.has(key)) overlapCache.set(key, CORE.filter((p) => fits(p, a) && fits(p, b)).length)
   return overlapCache.get(key)
 }
-export const solutionsOf = (row, col) => BINGO_PLAYERS.filter((p) => fits(p, row) && fits(p, col))
+export const solutionsOf = (row, col) => CORE.filter((p) => fits(p, row) && fits(p, col)) // the shown solutions: the well-known ones
 export const fitsCell = (p, row, col) => fits(p, row) && fits(p, col)
 
 // bigger categories come up more often (their fields more likely have solutions); coaches a bit less often so they stay a spice

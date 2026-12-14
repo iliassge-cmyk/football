@@ -30,7 +30,7 @@ export function DraftView({ cat, target, reqs, teams, names, activeSeat, canPick
     onPick(p)
   }
   const q = normalizeSearch(query)
-  const matches = !canPick || q.length < 2 ? [] : cat.pool
+  const matches = !canPick || q.length < 2 ? [] : cat.searchPool
     .filter((p) => !taken.has(p.id) && normalizeSearch(p.name).includes(q))
     .sort((a, b) => Number(normalizeSearch(b.name).startsWith(q)) - Number(normalizeSearch(a.name).startsWith(q)) || a.name.localeCompare(b.name))
     .slice(0, 6)

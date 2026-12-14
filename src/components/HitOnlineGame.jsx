@@ -74,7 +74,7 @@ export default function HitOnlineGame({ code, role, playerName, mode = 'room', o
     if (n >= order.length || order[n] !== seat) return false
     if (id !== null) {
       const cat = catOf(cfg.categoryId)
-      const player = cat.pool.find((p) => p.id === id)
+      const player = cat.searchPool.find((p) => p.id === id)
       const req = cfg.reqs[picksRef.current.filter((pk) => pk.seat === seat).length]
       if (!player || !fitsReq(player, req) || picksRef.current.some((pk) => pk.id === id)) return false
     }
@@ -220,7 +220,7 @@ export default function HitOnlineGame({ code, role, playerName, mode = 'room', o
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gone, picks.length])
 
-  const byId = useMemo(() => (cat ? new Map(cat.pool.map((p) => [p.id, p])) : new Map()), [cat])
+  const byId = useMemo(() => (cat ? new Map(cat.searchPool.map((p) => [p.id, p])) : new Map()), [cat])
   const teams = config ? config.seats.map((_, s) => picks.filter((pk) => pk.seat === s).map((pk) => byId.get(pk.id) ?? null)) : []
   const names = config ? config.seats.map((k, i) => (k === myKey ? 'You' : config.names[i])) : []
 

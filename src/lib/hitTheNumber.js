@@ -1,4 +1,5 @@
 import players from '../data/players.json'
+import deep from '../data/players_deep.json'
 import { drawRequirements, fitsReq } from './hitRequirements'
 
 // Hit the Number: a target number is drawn for a stat (career goals, assists, market value ...). Everybody drafts 5 footballers, the stat values of the
@@ -20,8 +21,10 @@ export const CATEGORIES = [
 
 /** The categories that have enough footballers, each with its pool. */
 export const ACTIVE_CATEGORIES = CATEGORIES.map((c) => {
+  // pool: the well-known players - rules and target come from them; searchPool adds the deeper pool (players_deep.json) as valid picks
   const pool = players.filter(c.eligible).map((p) => ({ ...p, stat: c.value(p) }))
-  return { ...c, pool }
+  const searchPool = [...pool, ...deep.filter(c.eligible).map((p) => ({ ...p, stat: c.value(p) }))]
+  return { ...c, pool, searchPool }
 }).filter((c) => c.pool.length >= MIN_POOL)
 
 /**

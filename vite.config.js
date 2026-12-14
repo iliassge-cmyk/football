@@ -9,4 +9,6 @@ export default defineConfig({
   // dependency scan would otherwise crawl every .html in the project and run out of memory at startup.
   optimizeDeps: { entries: ['index.html'] },
   server: { watch: { ignored: ['**/exports/**', '**/data/extended/**'] } },
+  // the deep player pool (~3 MB, only Football Bingo and Hit the Number) gets a chunk of its own, so a small code change does not re-download it
+  build: { rollupOptions: { output: { manualChunks: (id) => (id.includes('players_deep.json') ? 'players-deep' : undefined) } } },
 })
