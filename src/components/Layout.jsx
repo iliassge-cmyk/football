@@ -145,9 +145,15 @@ export default function Layout() {
             site is not affiliated with FIFA, UEFA, any national football association, or any of the
             clubs mentioned. Used for non-commercial, editorial/statistical purposes.
           </p>
-          <Link to="/legal" className="shrink-0 text-white/70 hover:text-white underline underline-offset-2">
-            Legal &amp; Privacy
-          </Link>
+          <div className="shrink-0 flex gap-4">
+            {/* plain link: the answer archive is static HTML (scripts/prerender-archive.mjs), not a route of the app */}
+            <a href="/top-10" className="text-white/70 hover:text-white underline underline-offset-2">
+              Top 10 answers
+            </a>
+            <Link to="/legal" className="text-white/70 hover:text-white underline underline-offset-2">
+              Legal &amp; Privacy
+            </Link>
+          </div>
         </div>
       </footer>
     </div>

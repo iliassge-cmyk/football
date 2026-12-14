@@ -1,0 +1,24 @@
+name: Daily deploy (answer archive)
+
+# Once a day, shortly after midnight Berlin: starts a new Netlify build so yesterday's Daily Top 10 gets its answer page
+# (/top-10/<slug>, scripts/prerender-archive.mjs) and the sitemap lists it. Needs the secret NETLIFY_BUILD_HOOK
+# (Netlify > Site configuration > Build & deploy > Build hooks > Add build hook). Without it the job does nothing.
+on:
+  schedule:
+    - cron: "15 23 * * *" # 00:15 Berlin in winter, 01:15 in summer
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the Netlify build
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::notice::NETLIFY_BUILD_HOOK is not set: nothing to do."; exit 0; fi
+          curl -fsS -X POST -d '{}' "$HOOK" > /dev/null && echo "build started"

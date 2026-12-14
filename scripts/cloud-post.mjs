@@ -12,6 +12,7 @@
 // Environment: BUFFER_API_KEY, BUFFER_API_KEY_SISTER, R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET,
 //              TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID (optional, for messages)
 // Usage: node scripts/cloud-post.mjs [--dry-run]
+import { createHash } from 'node:crypto'
 import { DeleteObjectCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
 
 const DRY = process.argv.includes('--dry-run')
@@ -41,10 +42,15 @@ async function buffer(keyEnv, query) {
   }
   return body.data
 }
+const META = {
+  instagram: (e) => `instagram: { type: ${e.kind === 'video' ? 'reel' : 'post'}, shouldShareToFeed: true }`,
+  youtube: (e) => `youtube: { title: ${gql(e.title ?? 'Football quiz')}, privacy: public, categoryId: "17", madeForKids: false, notifySubscribers: true, type: short }`,
+  facebook: (e) => `facebook: { type: ${e.kind === 'video' ? 'reel' : 'post'} }`,
+}
 const createPost = async (e, dueAt, withCover = true) => {
-  const meta = e.service === 'instagram' ? `metadata: { instagram: { type: ${e.kind === 'video' ? 'reel' : 'post'}, shouldShareToFeed: true } }, ` : ''
+  const meta = META[e.service] ? `metadata: { ${META[e.service](e)} }, ` : ''
   const cover = withCover && Number.isFinite(e.thumbnailOffset)
-  const assets = e.kind === 'video' ? `{ video: { url: ${gql(e.url)}${cover ? `, metadata: { thumbnailOffset: ${Math.round(e.thumbnailOffset)} }` : ''} } }` : e.urls.map((u) => `{ image: { url: ${gql(u)} } }`).join(', ')
+  const assets = e.kind === 'video' ? `{ video: { url: ${gql(e.url)}${cover ? `, metadata: { thumbnailOffset: ${Math.round(e.thumbnailOffset)} }` : ''} } }` : (e.urls ?? []).map((u) => `{ image: { url: ${gql(u)} } }`).join(', ')
   const data = await buffer(e.keyEnv, `mutation { createPost(input: { text: ${gql(e.text)}, channelId: ${gql(e.channelId)}, schedulingType: automatic, mode: customScheduled, dueAt: ${gql(dueAt)}, ${meta}assets: [${assets}] }) { ... on PostActionSuccess { post { id dueAt } } ... on MutationError { message } } }`)
   if (data.createPost.message) {
     if (cover && !/limit/i.test(data.createPost.message)) return createPost(e, dueAt, false) // a channel that does not take a cover gets the video without
@@ -87,6 +93,72 @@ const entries = []
 for (const Key of keys) entries.push({ Key, e: await getJson(Key) })
 entries.sort((a, b) => Date.parse(a.e.dueAt) - Date.parse(b.e.dueAt))
 console.log(`${entries.length} post(s) in the queue`)
+
+// ---- mirror to further networks ---------------------------------------------------------------------------------------------------
+// Every Instagram video and every TikTok quiz carousel is copied once to the YouTube / Facebook / Threads / Bluesky channels that are
+// connected in any Buffer account whose key is set (BUFFER_API_KEY, BUFFER_API_KEY_SISTER, BUFFER_API_KEY_3 ...). Nothing is configured
+// by hand: connect a channel in Buffer and the next run finds it. The channel list is cached in R2 for 6 hours (one request per key).
+const MIRROR_TO = { video: ['youtube', 'facebook', 'threads', 'bluesky'], carousel: ['facebook', 'threads', 'bluesky'], text: ['threads', 'bluesky'] }
+const MIRROR_FROM = { video: 'instagram', carousel: 'tiktok', text: 'twitter' }
+async function mirrorChannels() {
+  const Key = 'queue/channels.json'
+  try {
+    const c = await getJson(Key)
+    if (now - Date.parse(c.at) < 6 * 3600_000) return c.channels
+  } catch {}
+  const channels = {}
+  for (const keyEnv of Object.keys(env).filter((k) => /^BUFFER_API_KEY/.test(k) && env[k]).sort()) {
+    try {
+      const { account } = await buffer(keyEnv, '{ account { organizations { id } } }')
+      for (const o of account.organizations) {
+        const d = await buffer(keyEnv, `{ channels(input: { organizationId: "${o.id}" }) { id service isQueuePaused } }`)
+        for (const ch of d.channels) if (!ch.isQueuePaused && !channels[ch.service]) channels[ch.service] = { keyEnv, channelId: ch.id }
+      }
+    } catch (err) { console.log(`channel list failed for ${keyEnv}: ${String(err.message).slice(0, 120)}`) }
+  }
+  if (!DRY) await putJson(Key, { at: new Date().toISOString(), channels })
+  return channels
+}
+const BRAND = /topbingames\.com(?![/\w?])/g
+function adapt(e, service) {
+  const link = `topbingames.com/?utm_source=${service}`
+  let text = service === 'youtube' ? e.text : e.text.replace(BRAND, link)
+  const first = e.text.split('\n')[0].replace(/#\w+/g, '').trim()
+  if (service === 'bluesky' && e.kind === 'text') text = text.length <= 300 ? text : `${text.slice(0, 296)}...`
+  else if (service === 'bluesky') {
+    // 300 characters: first line, the link and two tags
+    text = `${first.slice(0, 220)}\n\nPlay free: ${link}\n\n#football #footballquiz`
+  }
+  const out = { ...e, service, text, mirrorOf: e.channelId, tries: 0, lastError: undefined }
+  if (service === 'youtube') out.title = `${first.slice(0, 90)} #shorts`
+  if (e.kind === 'carousel') out.urls = e.urls.slice(0, service === 'bluesky' ? 4 : 10)
+  return out
+}
+const mirrorChannelsFor = async () => {
+  const sources = entries.filter(({ e }) => !e.mirrorOf && MIRROR_FROM[e.kind] === e.service && Date.parse(e.dueAt) <= now + HORIZON_MS)
+  if (!sources.length) return
+  const channels = await mirrorChannels()
+  const wanted = new Set(Object.values(MIRROR_TO).flat())
+  if (!Object.keys(channels).some((s) => wanted.has(s))) return
+  const known = new Set([...(await list('queue/pending/')), ...(await list('queue/done/')), ...(await list('queue/failed/')), ...(await list('queue/expired/'))].map((k) => k.split('/').pop()))
+  for (const { e } of sources) {
+    const media = e.url ?? e.urls?.[0] ?? e.text
+    for (const service of MIRROR_TO[e.kind]) {
+      const ch = channels[service]
+      if (!ch) continue
+      const name = `mirror-${service}-${createHash('sha1').update(media).digest('hex').slice(0, 12)}.json`
+      if (known.has(name)) continue // same video already mirrored (Instagram and TikTok share it)
+      known.add(name)
+      const m = { ...adapt(e, service), keyEnv: ch.keyEnv, channelId: ch.channelId, label: `${service} ${e.kind} (mirror)` }
+      if (DRY) { console.log(`[dry] would mirror ${e.kind} to ${service} for ${e.dueAt}`); continue }
+      await putJson(`queue/pending/${name}`, m)
+      entries.push({ Key: `queue/pending/${name}`, e: m })
+      console.log(`mirrored ${e.kind} to ${service} for ${e.dueAt}`)
+    }
+  }
+  entries.sort((a, b) => Date.parse(a.e.dueAt) - Date.parse(b.e.dueAt))
+}
+await mirrorChannelsFor()
 
 const lateSlot = new Map() // channel -> number of late posts moved this run
 const problems = []
