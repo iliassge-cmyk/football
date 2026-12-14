@@ -2,12 +2,17 @@
   {
     "id": "523",
     "name": "Carlo Ancelotti",
-    "players": 139
+    "players": 140
   },
   {
     "id": "781",
     "name": "José Mourinho",
-    "players": 139
+    "players": 140
+  },
+  {
+    "id": "5672",
+    "name": "Pep Guardiola",
+    "players": 90
   },
   {
     "id": "5075",
@@ -17,11 +22,6 @@
   {
     "id": "7671",
     "name": "Massimiliano Allegri",
-    "players": 89
-  },
-  {
-    "id": "5672",
-    "name": "Pep Guardiola",
     "players": 89
   },
   {
@@ -55,19 +55,19 @@
     "players": 74
   },
   {
+    "id": "517",
+    "name": "Luciano Spalletti",
+    "players": 71
+  },
+  {
     "id": "10463",
     "name": "Niko Kovač",
     "players": 71
   },
   {
-    "id": "517",
-    "name": "Luciano Spalletti",
-    "players": 70
-  },
-  {
     "id": "524",
     "name": "Roberto Mancini",
-    "players": 70
+    "players": 71
   },
   {
     "id": "1558",
@@ -87,7 +87,17 @@
   {
     "id": "450",
     "name": "David Moyes",
-    "players": 57
+    "players": 58
+  },
+  {
+    "id": "10073",
+    "name": "Maurizio Sarri",
+    "players": 58
+  },
+  {
+    "id": "32157",
+    "name": "Roberto De Zerbi",
+    "players": 58
   },
   {
     "id": "2029",
@@ -95,18 +105,13 @@
     "players": 57
   },
   {
-    "id": "10073",
-    "name": "Maurizio Sarri",
-    "players": 57
-  },
-  {
-    "id": "32157",
-    "name": "Roberto De Zerbi",
-    "players": 56
-  },
-  {
     "id": "1229",
     "name": "Didier Deschamps",
+    "players": 55
+  },
+  {
+    "id": "6615",
+    "name": "Julen Lopetegui",
     "players": 55
   },
   {
@@ -117,11 +122,6 @@
   {
     "id": "67",
     "name": "Hansi Flick",
-    "players": 54
-  },
-  {
-    "id": "6615",
-    "name": "Julen Lopetegui",
     "players": 54
   },
   {
@@ -140,6 +140,11 @@
     "players": 53
   },
   {
+    "id": "2135",
+    "name": "Stefano Pioli",
+    "players": 52
+  },
+  {
     "id": "1775",
     "name": "Roy Hodgson",
     "players": 51
@@ -147,11 +152,6 @@
   {
     "id": "1537",
     "name": "Rudi Garcia",
-    "players": 51
-  },
-  {
-    "id": "2135",
-    "name": "Stefano Pioli",
     "players": 51
   },
   {
@@ -170,6 +170,11 @@
     "players": 49
   },
   {
+    "id": "63052",
+    "name": "Xabi Alonso",
+    "players": 49
+  },
+  {
     "id": "53749",
     "name": "Enzo Maresca",
     "players": 48
@@ -185,19 +190,14 @@
     "players": 47
   },
   {
-    "id": "63052",
-    "name": "Xabi Alonso",
-    "players": 47
+    "id": "23954",
+    "name": "Graham Potter",
+    "players": 46
   },
   {
     "id": "196",
     "name": "Ralf Rangnick",
     "players": 46
-  },
-  {
-    "id": "23954",
-    "name": "Graham Potter",
-    "players": 45
   },
   {
     "id": "1068",
@@ -220,14 +220,19 @@
     "players": 44
   },
   {
+    "id": "1269",
+    "name": "Peter Bosz",
+    "players": 44
+  },
+  {
     "id": "506",
     "name": "Guus Hiddink",
     "players": 43
   },
   {
-    "id": "1269",
-    "name": "Peter Bosz",
-    "players": 43
+    "id": "5036",
+    "name": "Bruno Genesio",
+    "players": 41
   },
   {
     "id": "47620",
@@ -250,14 +255,14 @@
     "players": 40
   },
   {
-    "id": "5036",
-    "name": "Bruno Genesio",
-    "players": 40
-  },
-  {
     "id": "40",
     "name": "Vicente del Bosque",
     "players": 40
+  },
+  {
+    "id": "27803",
+    "name": "Gennaro Gattuso",
+    "players": 38
   },
   {
     "id": "495",
@@ -270,8 +275,8 @@
     "players": 38
   },
   {
-    "id": "27803",
-    "name": "Gennaro Gattuso",
+    "id": "14226",
+    "name": "Edin Terzic",
     "players": 37
   },
   {
@@ -285,6 +290,11 @@
     "players": 37
   },
   {
+    "id": "20031",
+    "name": "Luis de la Fuente",
+    "players": 37
+  },
+  {
     "id": "21624",
     "name": "Simone Inzaghi",
     "players": 37
@@ -292,6 +302,11 @@
   {
     "id": "5035",
     "name": "Christophe Galtier",
+    "players": 36
+  },
+  {
+    "id": "60805",
+    "name": "Frank Lampard",
     "players": 36
   },
   {
@@ -310,19 +325,9 @@
     "players": 36
   },
   {
-    "id": "14226",
-    "name": "Edin Terzic",
-    "players": 35
-  },
-  {
-    "id": "60805",
-    "name": "Frank Lampard",
-    "players": 35
-  },
-  {
-    "id": "20031",
-    "name": "Luis de la Fuente",
-    "players": 35
+    "id": "69681",
+    "name": "Vincent Kompany",
+    "players": 36
   },
   {
     "id": "12015",
@@ -335,13 +340,18 @@
     "players": 35
   },
   {
-    "id": "69681",
-    "name": "Vincent Kompany",
-    "players": 35
-  },
-  {
     "id": "628",
     "name": "Alberto Zaccheroni",
+    "players": 34
+  },
+  {
+    "id": "10906",
+    "name": "Pellegrino Matarazzo",
+    "players": 34
+  },
+  {
+    "id": "47288",
+    "name": "Vincenzo Italiano",
     "players": 34
   },
   {
@@ -355,18 +365,8 @@
     "players": 33
   },
   {
-    "id": "10906",
-    "name": "Pellegrino Matarazzo",
-    "players": 33
-  },
-  {
     "id": "1100",
     "name": "Sven-Göran Eriksson",
-    "players": 33
-  },
-  {
-    "id": "47288",
-    "name": "Vincenzo Italiano",
     "players": 33
   },
   {
@@ -407,6 +407,11 @@
   {
     "id": "19631",
     "name": "Marco Silva",
+    "players": 32
+  },
+  {
+    "id": "95674",
+    "name": "Raffaele Palladino",
     "players": 32
   },
   {
@@ -535,13 +540,13 @@
     "players": 28
   },
   {
-    "id": "95674",
-    "name": "Raffaele Palladino",
+    "id": "22532",
+    "name": "Sérgio Conceição",
     "players": 28
   },
   {
-    "id": "22532",
-    "name": "Sérgio Conceição",
+    "id": "5965",
+    "name": "Urs Fischer",
     "players": 28
   },
   {
@@ -565,9 +570,9 @@
     "players": 27
   },
   {
-    "id": "5965",
-    "name": "Urs Fischer",
-    "players": 27
+    "id": "87908",
+    "name": "Álvaro Arbeloa",
+    "players": 26
   },
   {
     "id": "306",
@@ -580,9 +585,9 @@
     "players": 26
   },
   {
-    "id": "87908",
-    "name": "Álvaro Arbeloa",
-    "players": 25
+    "id": "31876",
+    "name": "Paolo Vanoli",
+    "players": 26
   },
   {
     "id": "82647",
@@ -600,11 +605,6 @@
     "players": 25
   },
   {
-    "id": "31876",
-    "name": "Paolo Vanoli",
-    "players": 25
-  },
-  {
     "id": "6783",
     "name": "Roberto Di Matteo",
     "players": 25
@@ -612,6 +612,11 @@
   {
     "id": "588",
     "name": "Bruno Labbadia",
+    "players": 24
+  },
+  {
+    "id": "33333",
+    "name": "Imanol Alguacil",
     "players": 24
   },
   {
@@ -640,11 +645,6 @@
     "players": 23
   },
   {
-    "id": "33333",
-    "name": "Imanol Alguacil",
-    "players": 23
-  },
-  {
     "id": "1231",
     "name": "Vahid Halilhodzic",
     "players": 23
@@ -662,6 +662,11 @@
   {
     "id": "23817",
     "name": "Gerardo Seoane",
+    "players": 22
+  },
+  {
+    "id": "1548",
+    "name": "Javier Aguirre",
     "players": 22
   },
   {
@@ -755,11 +760,6 @@
     "players": 20
   },
   {
-    "id": "1548",
-    "name": "Javier Aguirre",
-    "players": 20
-  },
-  {
     "id": "2898",
     "name": "Jess Thorup",
     "players": 20
@@ -780,6 +780,11 @@
     "players": 20
   },
   {
+    "id": "33636",
+    "name": "Míchel Sánchez",
+    "players": 20
+  },
+  {
     "id": "805",
     "name": "Mircea Lucescu",
     "players": 20
@@ -787,6 +792,11 @@
   {
     "id": "1727",
     "name": "Raymond Domenech",
+    "players": 20
+  },
+  {
+    "id": "10104",
+    "name": "Rui Jorge",
     "players": 20
   },
   {
@@ -807,6 +817,11 @@
   {
     "id": "56780",
     "name": "Cristian Chivu",
+    "players": 19
+  },
+  {
+    "id": "91667",
+    "name": "Habib Beye",
     "players": 19
   },
   {
@@ -835,18 +850,8 @@
     "players": 19
   },
   {
-    "id": "33636",
-    "name": "Míchel Sánchez",
-    "players": 19
-  },
-  {
     "id": "52249",
     "name": "Paolo Zanetti",
-    "players": 19
-  },
-  {
-    "id": "10104",
-    "name": "Rui Jorge",
     "players": 19
   },
   {
@@ -880,11 +885,6 @@
     "players": 18
   },
   {
-    "id": "91667",
-    "name": "Habib Beye",
-    "players": 18
-  },
-  {
     "id": "1427",
     "name": "Jürgen Klinsmann",
     "players": 18
@@ -892,6 +892,11 @@
   {
     "id": "4734",
     "name": "Mano Menezes",
+    "players": 18
+  },
+  {
+    "id": "9230",
+    "name": "Santi Denia",
     "players": 18
   },
   {
@@ -922,6 +927,11 @@
   {
     "id": "2450",
     "name": "Franco Foda",
+    "players": 17
+  },
+  {
+    "id": "7573",
+    "name": "Oswaldo de Oliveira",
     "players": 17
   },
   {
@@ -997,11 +1007,6 @@
   {
     "id": "96813",
     "name": "Nuri Şahin",
-    "players": 16
-  },
-  {
-    "id": "7573",
-    "name": "Oswaldo de Oliveira",
     "players": 16
   },
   {
@@ -1095,8 +1100,8 @@
     "players": 15
   },
   {
-    "id": "9230",
-    "name": "Santi Denia",
+    "id": "19552",
+    "name": "Rubén Baraja",
     "players": 15
   },
   {
@@ -1345,6 +1350,11 @@
     "players": 12
   },
   {
+    "id": "16410",
+    "name": "Carlos Corberán",
+    "players": 12
+  },
+  {
     "id": "451",
     "name": "Chris Coleman",
     "players": 12
@@ -1455,11 +1465,6 @@
     "players": 12
   },
   {
-    "id": "19552",
-    "name": "Rubén Baraja",
-    "players": 12
-  },
-  {
     "id": "5638",
     "name": "Rui Vitória",
     "players": 12
@@ -1473,6 +1478,11 @@
     "id": "1584",
     "name": "Tony Mowbray",
     "players": 12
+  },
+  {
+    "id": "64045",
+    "name": "Alberto Gilardino",
+    "players": 11
   },
   {
     "id": "117406",
@@ -1492,6 +1502,11 @@
   {
     "id": "818",
     "name": "Eusebio",
+    "players": 11
+  },
+  {
+    "id": "42706",
+    "name": "Javier Calleja",
     "players": 11
   },
   {
@@ -1557,6 +1572,11 @@
   {
     "id": "6179",
     "name": "Sergio Batista",
+    "players": 11
+  },
+  {
+    "id": "29876",
+    "name": "Sergio Francisco",
     "players": 11
   },
   {
@@ -1630,6 +1650,11 @@
     "players": 10
   },
   {
+    "id": "128436",
+    "name": "Filipe Luís",
+    "players": 10
+  },
+  {
     "id": "6088",
     "name": "Frank Kramer",
     "players": 10
@@ -1647,11 +1672,6 @@
   {
     "id": "18125",
     "name": "Iñaki Sáez",
-    "players": 10
-  },
-  {
-    "id": "42706",
-    "name": "Javier Calleja",
     "players": 10
   },
   {
@@ -1727,11 +1747,6 @@
   {
     "id": "858",
     "name": "Sascha Lewandowski",
-    "players": 10
-  },
-  {
-    "id": "29876",
-    "name": "Sergio Francisco",
     "players": 10
   },
   {
