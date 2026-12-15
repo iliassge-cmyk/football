@@ -13,7 +13,9 @@ import Confetti from './Confetti'
 import EloResult from './EloResult'
 
 const DATES = Object.keys(data.days)
-const PLAYERS = data.players.map(([name, nat, pos, first, last, clubs]) => ({ name, nat, pos, first, last, clubs: clubs.map((i) => data.clubs[i]) }))
+// the first-name letter is also derived from the name itself, so a gap in the data can never cost a point again (2026-12-15: Ballack scored 2 of 3)
+const firstLetter = (name) => (/\s/.test(name.trim()) ? name.trim().normalize('NFD').replace(/[̀-ͯ]/g, '')[0].toUpperCase() : '')
+const PLAYERS = data.players.map(([name, nat, pos, first, last, clubs]) => ({ name, nat, pos, first: first || firstLetter(name), last, clubs: clubs.map((i) => data.clubs[i]) }))
 const byName = new Map(PLAYERS.map((p) => [p.name, p]))
 const NAMES = PLAYERS.map((p) => p.name)
 const SKIPPED = ''
