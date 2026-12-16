@@ -10233,5 +10233,361 @@
   ],
   "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals",
   "verified_date": "2026-12-09"
+ },
+ {
+  "date": "2027-02-01",
+  "title": "Players who won the Champions League with Liverpool",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Steven Gerrard",
+    "meets_criteria": true,
+    "actual_value": "Won 2005 final as captain"
+   },
+   {
+    "name": "Virgil van Dijk",
+    "meets_criteria": true,
+    "actual_value": "Won 2019"
+   },
+   {
+    "name": "Mohamed Salah",
+    "meets_criteria": true,
+    "actual_value": "Won 2019"
+   },
+   {
+    "name": "Sadio Mané",
+    "meets_criteria": true,
+    "actual_value": "Won 2019"
+   },
+   {
+    "name": "Alisson Becker",
+    "meets_criteria": true,
+    "actual_value": "Won 2019"
+   },
+   {
+    "name": "Andrew Robertson",
+    "meets_criteria": true,
+    "actual_value": "Won 2019"
+   },
+   {
+    "name": "Roberto Firmino",
+    "meets_criteria": true,
+    "actual_value": "Won 2019"
+   },
+   {
+    "name": "Jordan Henderson",
+    "meets_criteria": true,
+    "actual_value": "Won 2019"
+   },
+   {
+    "name": "Xabi Alonso",
+    "meets_criteria": true,
+    "actual_value": "Won 2005"
+   },
+   {
+    "name": "Fabinho",
+    "meets_criteria": true,
+    "actual_value": "Won 2019"
+   },
+   {
+    "name": "Luis Suárez",
+    "meets_criteria": false,
+    "actual_value": "Lost 2011 final? No: never won with LFC"
+   },
+   {
+    "name": "Philippe Coutinho",
+    "meets_criteria": false,
+    "actual_value": "Left LFC in 2018, no CL win"
+   },
+   {
+    "name": "Fernando Torres",
+    "meets_criteria": false,
+    "actual_value": "Won CL with Chelsea, not Liverpool"
+   },
+   {
+    "name": "Raheem Sterling",
+    "meets_criteria": false,
+    "actual_value": "Left LFC in 2015"
+   },
+   {
+    "name": "Michael Owen",
+    "meets_criteria": false,
+    "actual_value": "Never won CL"
+   },
+   {
+    "name": "Luis Díaz",
+    "meets_criteria": false,
+    "actual_value": "Joined 2022, no CL win with LFC"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/2005_UEFA_Champions_League_final https://en.wikipedia.org/wiki/2019_UEFA_Champions_League_final",
+  "verified_date": "2026-12-16"
+ },
+ {
+  "date": "2027-02-02",
+  "title": "Players who scored in a Champions League final",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Zinédine Zidane",
+    "meets_criteria": true,
+    "actual_value": "Scored 2002 volley"
+   },
+   {
+    "name": "Raúl González",
+    "meets_criteria": true,
+    "actual_value": "Scored in 2000 final"
+   },
+   {
+    "name": "Cristiano Ronaldo",
+    "meets_criteria": true,
+    "actual_value": "Scored 2014, 2017"
+   },
+   {
+    "name": "Lionel Messi",
+    "meets_criteria": true,
+    "actual_value": "Scored 2009, 2011"
+   },
+   {
+    "name": "Samuel Eto'o",
+    "meets_criteria": true,
+    "actual_value": "Scored 2006, 2009"
+   },
+   {
+    "name": "Didier Drogba",
+    "meets_criteria": true,
+    "actual_value": "Scored 2012"
+   },
+   {
+    "name": "Sergio Ramos",
+    "meets_criteria": true,
+    "actual_value": "Scored 2014 in 93rd min"
+   },
+   {
+    "name": "Gareth Bale",
+    "meets_criteria": true,
+    "actual_value": "Scored twice in 2018"
+   },
+   {
+    "name": "Mario Mandžukić",
+    "meets_criteria": true,
+    "actual_value": "Scored 2013"
+   },
+   {
+    "name": "Steven Gerrard",
+    "meets_criteria": true,
+    "actual_value": "Scored 2005"
+   },
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": false,
+    "actual_value": "Played 2006, 2009; no goal"
+   },
+   {
+    "name": "Frank Lampard",
+    "meets_criteria": false,
+    "actual_value": "No goal in 2008 or 2012"
+   },
+   {
+    "name": "Ronaldinho",
+    "meets_criteria": false,
+    "actual_value": "Won 2006, no goal in final"
+   },
+   {
+    "name": "Xavi Hernández",
+    "meets_criteria": false,
+    "actual_value": "No goals in 3 finals"
+   },
+   {
+    "name": "Andrés Iniesta",
+    "meets_criteria": false,
+    "actual_value": "No goals in 4 finals"
+   },
+   {
+    "name": "Robert Lewandowski",
+    "meets_criteria": false,
+    "actual_value": "No goal in finals"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_UEFA_Champions_League_finals",
+  "verified_date": "2026-12-16"
+ },
+ {
+  "date": "2027-02-03",
+  "title": "Players who won Euro 2012 with Spain",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Iker Casillas",
+    "meets_criteria": true,
+    "actual_value": "Captain, Euro 2012 winner"
+   },
+   {
+    "name": "Xavi Hernández",
+    "meets_criteria": true,
+    "actual_value": "Euro 2012 winner"
+   },
+   {
+    "name": "Andrés Iniesta",
+    "meets_criteria": true,
+    "actual_value": "Euro 2012 player of tournament"
+   },
+   {
+    "name": "Cesc Fàbregas",
+    "meets_criteria": true,
+    "actual_value": "Euro 2012 winner"
+   },
+   {
+    "name": "Sergio Ramos",
+    "meets_criteria": true,
+    "actual_value": "Euro 2012 winner"
+   },
+   {
+    "name": "Gerard Piqué",
+    "meets_criteria": true,
+    "actual_value": "Euro 2012 winner"
+   },
+   {
+    "name": "Sergio Busquets",
+    "meets_criteria": true,
+    "actual_value": "Euro 2012 winner"
+   },
+   {
+    "name": "Xabi Alonso",
+    "meets_criteria": true,
+    "actual_value": "Euro 2012 winner"
+   },
+   {
+    "name": "David Silva",
+    "meets_criteria": true,
+    "actual_value": "Scored in the final"
+   },
+   {
+    "name": "Fernando Torres",
+    "meets_criteria": true,
+    "actual_value": "Scored in the final"
+   },
+   {
+    "name": "David Villa",
+    "meets_criteria": false,
+    "actual_value": "Missed 2012 (broken leg)"
+   },
+   {
+    "name": "Carles Puyol",
+    "meets_criteria": false,
+    "actual_value": "Injured, missed 2012"
+   },
+   {
+    "name": "Raúl González",
+    "meets_criteria": false,
+    "actual_value": "Retired from Spain in 2006"
+   },
+   {
+    "name": "Joan Capdevila",
+    "meets_criteria": false,
+    "actual_value": "Won Euro 2008 only"
+   },
+   {
+    "name": "Mikel Arteta",
+    "meets_criteria": false,
+    "actual_value": "Never capped by Spain"
+   },
+   {
+    "name": "Diego Costa",
+    "meets_criteria": false,
+    "actual_value": "Played for Brazil, then Spain from 2014"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/UEFA_Euro_2012_squads",
+  "verified_date": "2026-12-16"
+ },
+ {
+  "date": "2027-02-04",
+  "title": "Players who won the Champions League with Manchester United",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Cristiano Ronaldo",
+    "meets_criteria": true,
+    "actual_value": "Won 2008"
+   },
+   {
+    "name": "Wayne Rooney",
+    "meets_criteria": true,
+    "actual_value": "Won 2008"
+   },
+   {
+    "name": "Rio Ferdinand",
+    "meets_criteria": true,
+    "actual_value": "Won 2008"
+   },
+   {
+    "name": "Nemanja Vidić",
+    "meets_criteria": true,
+    "actual_value": "Won 2008"
+   },
+   {
+    "name": "Patrice Evra",
+    "meets_criteria": true,
+    "actual_value": "Won 2008"
+   },
+   {
+    "name": "Michael Carrick",
+    "meets_criteria": true,
+    "actual_value": "Won 2008"
+   },
+   {
+    "name": "Paul Scholes",
+    "meets_criteria": true,
+    "actual_value": "Won 1999 (suspended) and 2008"
+   },
+   {
+    "name": "Ryan Giggs",
+    "meets_criteria": true,
+    "actual_value": "Won 1999, 2008"
+   },
+   {
+    "name": "David Beckham",
+    "meets_criteria": true,
+    "actual_value": "Won 1999"
+   },
+   {
+    "name": "Edwin van der Sar",
+    "meets_criteria": true,
+    "actual_value": "Won 2008"
+   },
+   {
+    "name": "Eric Cantona",
+    "meets_criteria": false,
+    "actual_value": "Retired 1997, no CL win"
+   },
+   {
+    "name": "Ruud van Nistelrooy",
+    "meets_criteria": false,
+    "actual_value": "Never won CL"
+   },
+   {
+    "name": "Robin van Persie",
+    "meets_criteria": false,
+    "actual_value": "Never won CL with United"
+   },
+   {
+    "name": "Paul Pogba",
+    "meets_criteria": false,
+    "actual_value": "Won CL with no one at United"
+   },
+   {
+    "name": "Bruno Fernandes",
+    "meets_criteria": false,
+    "actual_value": "No CL win"
+   },
+   {
+    "name": "Marcus Rashford",
+    "meets_criteria": false,
+    "actual_value": "No CL win"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/1999_UEFA_Champions_League_final https://en.wikipedia.org/wiki/2008_UEFA_Champions_League_final",
+  "verified_date": "2026-12-16"
  }
 ]
