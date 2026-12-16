@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Bomb, CheckCircle } from '@phosphor-icons/react'
+import { Bomb, CheckCircle, Heart, HeartBreak } from '@phosphor-icons/react'
+import { Crest, Flag } from './Visuals'
+import players from '../data/players.json'
+import answerExtra from '../data/answer_extra.json'
+import { normalizeSearch } from '../lib/textNormalize'
 import Confetti from './Confetti'
 import ShareResult from './ShareResult'
 import EloResult from './EloResult'
@@ -21,6 +25,12 @@ import {
 // than the mine count on purpose - the board still has all 6 mines in it,
 // you just don't get to survive hitting more than MAX_BOMBS of them.
 const MAX_BOMBS = 4
+
+// flag + crest on each tile, the same badges as in the Daily Top 10
+const PLAYER_INFO = new Map([
+  ...players.map((p) => [normalizeSearch(p.name), p]),
+  ...Object.entries(answerExtra).map(([name, [nationality, club]]) => [normalizeSearch(name), { nationality, club }]),
+])
 
 // Each day's round is persisted so switching days and coming back restores
 // progress instead of resetting it - otherwise navigating away and back (or
@@ -232,21 +242,45 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
             {isRankedRun ? 'Today · ranked' : 'Practice · unranked'}
           </p>
           <h2 className="font-display text-2xl font-bold text-white mt-1">{challenge.title}</h2>
-          <div className="mt-2 flex justify-center gap-1.5" aria-label={`${bombsHit} of ${MAX_BOMBS} bombs triggered`}>
-            {Array.from({ length: MAX_BOMBS }, (_, i) => (
-              <motion.span
-                key={i}
-                animate={i < bombsHit ? { scale: [1, 1.4, 1] } : {}}
-                transition={{ duration: 0.4 }}
-                className={i < bombsHit ? 'text-red-500' : 'text-white/25'}
-              >
-                <Bomb weight="fill" size={18} />
-              </motion.span>
+          <p className="mt-1 text-xs italic text-white/40">10 of these 16 fit. The other 6 are mines.</p>
+          <div className="mt-2 flex justify-center gap-1" aria-label={`${MAX_BOMBS - bombsHit} lives remaining`}>
+            {Array.from({ length: MAX_BOMBS }, (_, i) =>
+              i < MAX_BOMBS - bombsHit ? (
+                <Heart key={i} weight="fill" size={22} className="text-red-500" />
+              ) : (
+                <motion.span key={i} initial={{ scale: 1.5 }} animate={{ scale: 1 }} transition={{ duration: 0.35 }}>
+                  <HeartBreak weight="fill" size={22} className="text-white/25" />
+                </motion.span>
+              ),
+            )}
+          </div>
+        </div>
+
+        {/* progress: safe names found, one segment each */}
+        <div className="mb-4">
+          <div className="mb-1.5 flex items-center justify-between text-xs font-semibold">
+            <span className="flex items-center gap-1 text-orange-glow">
+              <CheckCircle weight="fill" size={14} /> Safe {safeRevealedCount}/10
+            </span>
+            <span className="flex items-center gap-1 text-white/40">
+              <Bomb weight="fill" size={14} /> {bombsHit} hit
+            </span>
+          </div>
+          <div className="flex gap-1">
+            {Array.from({ length: 10 }, (_, i) => (
+              <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  className="h-full rounded-full bg-orange-glow"
+                  initial={false}
+                  animate={{ width: i < safeRevealedCount ? '100%' : '0%' }}
+                  transition={{ duration: 0.35, ease: 'easeOut' }}
+                />
+              </div>
             ))}
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3" style={{ perspective: 1000 }}>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" style={{ perspective: 1000 }}>
           {tiles.map((tile) => (
             <MinefieldTile
               key={tile.tileId}
@@ -259,8 +293,14 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
           ))}
         </div>
 
+        {status === 'playing' && (
+          <p className="mt-4 text-center text-xs text-white/40">
+            Tap the names that fit. Every mine costs a life - lose all {MAX_BOMBS} and the round is over.
+          </p>
+        )}
+
         {status !== 'playing' && (
-          <div className="mt-6 text-center">
+          <div className="glass-card mt-6 rounded-2xl p-5 text-center">
             <h3 className="font-display text-2xl font-bold text-white">
               {status === 'won' ? 'You cleared the minefield!' : `Boom - you hit ${MAX_BOMBS} mines.`}
             </h3>
@@ -303,10 +343,17 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
 
 function MinefieldTile({ tile, isRevealed, justHit, disabled, onClick }) {
   const faceClass =
-    'absolute inset-0 flex h-full w-full flex-col items-center justify-center rounded-xl border p-2 text-center text-xs font-semibold [backface-visibility:hidden]'
+    'absolute inset-0 flex h-full w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm [backface-visibility:hidden]'
+  const info = PLAYER_INFO.get(normalizeSearch(tile.name))
+  const badges = info && (
+    <span className="ml-auto flex shrink-0 flex-col items-center gap-1">
+      {info.nationality && <Flag nation={info.nationality} className="h-3 w-[18px]" />}
+      {info.club && <Crest club={info.club} className="h-5 w-5" fallback />}
+    </span>
+  )
 
   return (
-    <div className="relative h-24">
+    <div className="relative h-16">
       <motion.div
         className="relative h-full w-full [transform-style:preserve-3d]"
         animate={{ rotateY: isRevealed ? 180 : 0 }}
@@ -315,14 +362,15 @@ function MinefieldTile({ tile, isRevealed, justHit, disabled, onClick }) {
         <button
           onClick={onClick}
           disabled={disabled || isRevealed}
-          className={`${faceClass} border-white/15 bg-white/[0.04] text-white hover:bg-white/10 hover:border-orange-glow/40 transition-colors disabled:hover:bg-white/[0.04]`}
+          className={`${faceClass} border-white/10 bg-white/[0.03] font-semibold text-white hover:bg-white/[0.08] hover:border-orange-glow/50 active:scale-[0.98] transition disabled:hover:bg-white/[0.03]`}
         >
-          <span className="leading-tight">{tile.name}</span>
+          <span className="min-w-0 break-words leading-tight">{tile.name}</span>
+          {badges}
         </button>
 
         <div
           className={`${faceClass} ${
-            tile.meets_criteria ? 'border-orange-glow bg-orange-glow/15 text-orange-glow' : 'border-red-500 bg-red-500/15 text-red-400'
+            tile.meets_criteria ? 'border-orange-glow bg-orange-glow/15 text-white' : 'border-red-500 bg-red-500/15 text-white'
           }`}
           style={{ transform: 'rotateY(180deg)' }}
         >
@@ -332,16 +380,15 @@ function MinefieldTile({ tile, isRevealed, justHit, disabled, onClick }) {
                 initial={{ scale: 0, rotate: tile.meets_criteria ? -15 : 0, opacity: 0 }}
                 animate={{ scale: 1, rotate: 0, opacity: 1 }}
                 transition={{ delay: 0.3, duration: 0.35, ease: 'backOut' }}
-                className="text-lg"
+                className={`shrink-0 ${tile.meets_criteria ? 'text-orange-glow' : 'text-red-400'}`}
               >
-                {tile.meets_criteria ? (
-                  <CheckCircle weight="fill" size={20} />
-                ) : (
-                  <Bomb weight="fill" size={20} />
-                )}
+                {tile.meets_criteria ? <CheckCircle weight="fill" size={20} /> : <Bomb weight="fill" size={20} />}
               </motion.span>
-              <span className="mt-1 leading-tight">{tile.name}</span>
-              <span className="mt-0.5 text-[10px] font-normal opacity-80">{tile.actual_value}</span>
+              <span className="min-w-0 leading-tight">
+                <span className="block break-words font-semibold">{tile.name}</span>
+                <span className={`block text-[11px] ${tile.meets_criteria ? 'text-orange-glow/90' : 'text-red-300/90'}`}>{tile.actual_value}</span>
+              </span>
+              {badges}
             </>
           )}
         </div>
