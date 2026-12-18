@@ -62,10 +62,15 @@ export default function Legal() {
         </p>
         <p className="text-white/70 text-sm leading-relaxed mt-2">
           <strong className="text-white/90">Anonymous usage counts.</strong> To see which channels bring visitors, the site records
-          three kinds of anonymous events in our Supabase database: a page visit, a finished game and a use of the share button. Each
-          event holds only the page, the game, the campaign tag of the link you came from (e.g. utm_source=instagram) and the host
-          name of the referring site. No IP address, no user or device ID, nothing is stored on your device, and events cannot be
+          four kinds of anonymous events in our Supabase database: a page visit, a finished game, a use of the share button and the
+          number of seconds a page was open on screen. Each event holds only the page, the game, that number of seconds, the campaign
+          tag of the link you came from (e.g. utm_source=instagram) and the host name of the referring site. No IP address, no user or device ID, nothing is stored on your device, and events cannot be
           linked to each other or to you. Legal basis: legitimate interest (Art. 6 (1)(f) GDPR) in understanding how people find the site.
+        </p>
+        <p className="text-white/70 text-sm leading-relaxed mt-2">
+          <strong className="text-white/90">Cloudflare Web Analytics.</strong> We also use Cloudflare Web Analytics, which counts page
+          views, loading times, the referring site, the country and the device type. It sets no cookies, stores nothing on your device
+          and does not build profiles of visitors. Legal basis: legitimate interest (Art. 6 (1)(f) GDPR).
         </p>
 
         <h3 className="text-white font-semibold text-sm mt-4 mb-1">3. Local storage (no cookie banner)</h3>
@@ -84,8 +89,8 @@ export default function Legal() {
             and account storage. A Data Processing Agreement (Art. 28 GDPR) governs this relationship.
           </li>
           <li>
-            <strong className="text-white/90">Netlify</strong> (Netlify Inc.) - static site hosting and
-            content delivery.
+            <strong className="text-white/90">Cloudflare</strong> (Cloudflare Inc.) - site hosting, content delivery and
+            cookieless web analytics.
           </li>
         </ul>
         <p className="text-white/70 text-sm leading-relaxed mt-2">

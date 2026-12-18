@@ -29,12 +29,61 @@ function send(event, extra = {}) {
   supabase.from('site_events').insert({ event, path, ...ORIGIN, ...extra }).then(() => {}, () => {})
 }
 
+// ---- time on page (cookieless) ---------------------------------------------------------------------------------------------------------------
+// Counts only the seconds a page is really visible. When the visitor moves to another page of the app, hides the tab or leaves, one 'time' row
+// (path + seconds) is sent with fetch keepalive, so it also arrives while the page is closing. No id: rows of one visitor cannot be linked.
+const SB_URL = import.meta.env.VITE_SUPABASE_URL
+const SB_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY
+let segPath = null // page being timed
+let segMs = 0 // visible time collected on it so far
+let shownAt = null // when it last became visible (null while hidden)
+
+function flushTime() {
+  if (shownAt !== null) { segMs += Date.now() - shownAt; shownAt = document.visibilityState === 'visible' ? Date.now() : null }
+  const secs = Math.min(3600, Math.round(segMs / 1000))
+  segMs = 0
+  if (!ON || !SB_URL || !SB_KEY || !segPath || secs < 1) return
+  try {
+    fetch(`${SB_URL}/rest/v1/site_events`, {
+      method: 'POST',
+      keepalive: true,
+      headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ event: 'time', path: segPath, seconds: secs, ...ORIGIN }),
+    }).catch(() => {})
+  } catch { /* never disturb the visitor */ }
+}
+
+function onRoute() {
+  const p = window.location.pathname.slice(0, 120)
+  if (p === segPath) return
+  flushTime()
+  segPath = p
+  segMs = 0
+  shownAt = document.visibilityState === 'visible' ? Date.now() : null
+}
+
+function startTimer() {
+  if (typeof window === 'undefined') return
+  for (const fn of ['pushState', 'replaceState']) {
+    const orig = history[fn]
+    history[fn] = function (...a) { const r = orig.apply(this, a); setTimeout(onRoute, 0); return r }
+  }
+  window.addEventListener('popstate', onRoute)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushTime()
+    else if (shownAt === null) shownAt = Date.now()
+  })
+  window.addEventListener('pagehide', flushTime)
+  onRoute()
+}
+
 let visited = false
 /** Once per page load, at app start. */
 export function trackVisit() {
   if (visited) return
   visited = true
   send('visit')
+  startTimer()
 }
 
 const finished = new Set()
