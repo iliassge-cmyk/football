@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Trophy } from '@phosphor-icons/react'
+import { CaretRight, Trophy } from '@phosphor-icons/react'
 import { useAuth } from '../lib/AuthContext'
 import { START_ELO, getElo } from '../lib/elo'
 
@@ -43,12 +43,14 @@ export default function EloBanner({ userId, className = '' }) {
           </div>
         </>
       ) : (
-        <div>
-          <p className="font-display text-lg font-bold leading-tight text-white">Monthly ELO ranking</p>
-          <p className="text-xs text-white/60">
-            Everybody starts at {START_ELO}. Win points in the daily challenges. New race every month.{!id && ' Sign up free →'}
-          </p>
-        </div>
+        <>
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-lg font-bold leading-tight text-white">Monthly ELO ranking</p>
+            <p className="text-xs text-white/60">Everybody starts at {START_ELO}. Win points in the daily challenges.</p>
+          </div>
+          {/* the arrow sits on the right of the card, never alone on its own line (phones) */}
+          {!id && <CaretRight weight="bold" size={20} className="shrink-0 text-amber-glow" />}
+        </>
       )}
     </Link>
   )

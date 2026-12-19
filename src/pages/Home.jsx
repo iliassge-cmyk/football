@@ -84,7 +84,7 @@ export default function Home() {
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
   return (
     <div>
-      <HomeHero status={rankedStatus} />
+      <HomeHero />
 
       <EloBanner className="mx-auto mb-8 max-w-xl" />
 
