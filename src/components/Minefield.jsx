@@ -417,10 +417,11 @@ function MinefieldTile({ tile, isRevealed, justHit, disabled, onClick, wave = nu
 /** A bomb going off. With `colors` (cleared minefield): a harmless gold firework instead. */
 function BombBurst({ delay = 0, colors }) {
   const firework = !!colors
+  const count = firework ? 18 : 12
   const [particles] = useState(() =>
-    Array.from({ length: firework ? 18 : 12 }, (_, i, all) => ({
+    Array.from({ length: count }, (_, i) => ({
       id: i,
-      angle: (i / all.length) * 360 + Math.random() * 15,
+      angle: (i / count) * 360 + Math.random() * 15,
       distance: (firework ? 34 : 26) + Math.random() * 22,
       delay: delay + Math.random() * 0.05,
       size: 3 + Math.random() * 4,
