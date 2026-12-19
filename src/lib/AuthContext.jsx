@@ -31,7 +31,10 @@ export function AuthProvider({ children }) {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      // A password-reset link may land on any page (e.g. when the redirect URL is not on Supabase's allow list): send the
+      // visitor to the page where they choose the new password.
+      if (event === 'PASSWORD_RECOVERY' && window.location.pathname !== '/reset-password') window.location.replace('/reset-password')
       setUser(session?.user ?? null)
       if (session?.user) {
         loadProfile(session.user.id)

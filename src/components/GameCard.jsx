@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { CheckCircle, Flame, Trophy, Warning } from '@phosphor-icons/react'
+import { CheckCircle, Flame, Trophy } from '@phosphor-icons/react'
 
-/** status (signed-in users, ranked games only): { streak, playedToday, atRisk, lost, hoursLeft } */
+/** status (signed-in users, ranked games only): { streak, playedToday } */
 export default function GameCard({ to, name, tagline, badge, icon, ranked, status, art, fresh }) {
   return (
     <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
@@ -45,18 +45,6 @@ export default function GameCard({ to, name, tagline, badge, icon, ranked, statu
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-glow/15 px-2.5 py-1 text-amber-glow">Not played yet</span>
-            )}
-            {status.atRisk && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-red-500/15 px-2.5 py-1 text-red-400">
-                <Warning weight="fill" size={13} />
-                Save your streak with a freeze ({status.hoursLeft}h left)
-              </span>
-            )}
-            {status.lost && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-red-500/15 px-2.5 py-1 text-red-400">
-                <Warning weight="fill" size={13} />
-                Streak lost - no freeze left
-              </span>
             )}
           </div>
         )}

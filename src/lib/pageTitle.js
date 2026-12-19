@@ -19,7 +19,7 @@ const SLUG_TITLES = {
   'market-value': 'Market Value Duel',
   'guess-the-year': 'Guess the Year',
 }
-const PAGE_TITLES = { '/dashboard': 'Dashboard', '/friends': 'Friends', '/login': 'Log in', '/signup': 'Sign up', '/legal': 'Legal & Privacy', '/admin': 'Admin' }
+const PAGE_TITLES = { '/dashboard': 'Profile', '/forgot-password': 'Forgot password', '/reset-password': 'New password', '/friends': 'Friends', '/login': 'Log in', '/signup': 'Sign up', '/legal': 'Legal & Privacy', '/admin': 'Admin' }
 
 /** Browser-tab title for a path, so every page has its own title (tabs, history, search results). */
 export function titleFor(pathname) {
@@ -32,7 +32,7 @@ export function titleFor(pathname) {
     return `${SLUG_TITLES[parts[1]]}${day} | ${SUFFIX}`
   }
   if (parts[0] === 'leaderboard' && parts[1]) return `${parts[1] === 'elo' ? 'ELO' : gameLabel(parts[1])} Leaderboard | ${SUFFIX}`
-  if (parts[0] === 'dashboard') return `Dashboard | ${SUFFIX}`
+  if (parts[0] === 'dashboard') return `Profile | ${SUFFIX}`
   const page = PAGE_TITLES[`/${parts[0]}`]
   return `${page ?? 'Page not found'} | ${SUFFIX}`
 }

@@ -1,63 +1,89 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { signIn } from '../lib/auth'
+import { resendConfirmation, signIn } from '../lib/auth'
+import { useNoIndex } from '../lib/useNoIndex'
+import AuthShell, { Field, Notice, SubmitButton, friendlyAuthError } from '../components/AuthShell'
 
 export default function Login() {
+  useNoIndex()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [unconfirmed, setUnconfirmed] = useState(false)
+  const [resent, setResent] = useState(false)
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
+    setUnconfirmed(false)
     setLoading(true)
     try {
-      await signIn({ email, password })
+      await signIn({ email: email.trim(), password })
       navigate('/dashboard')
     } catch (err) {
-      setError(err.message)
+      setError(friendlyAuthError(err))
+      setUnconfirmed(/email not confirmed/i.test(err?.message ?? ''))
     } finally {
       setLoading(false)
     }
   }
 
+  async function handleResend() {
+    try {
+      await resendConfirmation(email.trim())
+      setResent(true)
+    } catch (err) {
+      setError(friendlyAuthError(err))
+    }
+  }
+
   return (
-    <div className="mx-auto max-w-sm">
-      <h1 className="font-display text-3xl font-bold text-white mb-6">Log In</h1>
+    <AuthShell
+      perks
+      title="Welcome back"
+      subtitle="Log in to keep your streaks and climb the monthly ELO ranking."
+      footer={
+        <>
+          New here?{' '}
+          <Link to="/signup" className="font-semibold text-orange-glow hover:underline underline-offset-2">
+            Create a free account
+          </Link>
+        </>
+      }
+    >
       <form onSubmit={handleSubmit} className="space-y-4">
-        <input
-          type="email"
-          required
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-orange-glow"
-        />
-        <input
+        <Field label="Email" type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Field
+          label="Password"
           type="password"
           required
-          placeholder="Password"
+          autoComplete="current-password"
+          placeholder="Your password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-orange-glow"
+          right={
+            <Link to="/forgot-password" state={{ email }} className="text-xs font-semibold text-orange-glow hover:underline underline-offset-2">
+              Forgot password?
+            </Link>
+          }
         />
-        {error && <p className="text-sm text-red-400">{error}</p>}
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full rounded-xl bg-orange-glow px-4 py-2.5 text-sm font-bold text-ink-950 hover:brightness-110 transition disabled:opacity-50"
-        >
-          {loading ? 'Signing in…' : 'Log In'}
-        </button>
+        {error && (
+          <Notice>
+            {error}
+            {unconfirmed && !resent && (
+              <button type="button" onClick={handleResend} className="ml-1 font-semibold underline underline-offset-2">
+                Send the email again
+              </button>
+            )}
+          </Notice>
+        )}
+        {resent && <Notice kind="ok">Confirmation email sent. Click the link in it, then log in.</Notice>}
+        <SubmitButton loading={loading} loadingText="Logging in…">
+          Log in
+        </SubmitButton>
       </form>
-      <p className="mt-4 text-sm text-white/50">
-        No account yet?{' '}
-        <Link to="/signup" className="text-orange-glow underline underline-offset-2">
-          Sign up
-        </Link>
-      </p>
-    </div>
+    </AuthShell>
   )
 }

@@ -47,3 +47,24 @@ export async function deleteAccount() {
   const { error } = await supabase.rpc('delete_own_account')
   if (error) throw error
 }
+
+/** Sends the "reset your password" email; the link opens /reset-password (also caught app-wide, see AuthContext). */
+export async function requestPasswordReset(email) {
+  if (!supabase) throw new Error('Accounts are not available right now.')
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` })
+  if (error) throw error
+}
+
+/** Sets a new password for the signed-in user (after following the reset link, Supabase has signed them in). */
+export async function updatePassword(password) {
+  if (!supabase) throw new Error('Accounts are not available right now.')
+  const { error } = await supabase.auth.updateUser({ password })
+  if (error) throw error
+}
+
+/** Sends the sign-up confirmation email again. */
+export async function resendConfirmation(email) {
+  if (!supabase) throw new Error('Accounts are not available right now.')
+  const { error } = await supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${window.location.origin}/login` } })
+  if (error) throw error
+}

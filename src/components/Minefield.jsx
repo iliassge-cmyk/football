@@ -11,7 +11,6 @@ import ShareResult from './ShareResult'
 import EloResult from './EloResult'
 import { eloMinefield } from '../lib/elo'
 import DayPicker from './DayPicker'
-import StreakFreezePopup from './StreakFreezePopup'
 import { useAuth } from '../lib/AuthContext'
 import {
   getTodayMinefield,
@@ -232,7 +231,6 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
 
       <DayPicker basePath="/game/minefield" activeDate={date} availableDates={availableDates} />
 
-      {isRankedRun && status !== 'playing' && <StreakFreezePopup game="minefield" />}
 
       <motion.div animate={shake ? { x: [0, -12, 11, -9, 8, -5, 4, 0] } : { x: 0 }} transition={{ duration: 0.55, ease: 'easeInOut' }}>
         {status === 'won' && <Confetti />}
@@ -306,7 +304,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
             </h3>
             {isRankedRun && (
               <p className="mt-1 text-amber-glow font-semibold">
-                {status === 'won' ? 'Streak +1' : 'Your streak breaks unless you use a freeze'}
+                {status === 'won' ? 'Streak +1' : 'Streak lost'}
               </p>
             )}
             {isRankedRun && <EloResult delta={eloMinefield(bombsHit, safeAtEnd ?? 0, status === 'won')} />}

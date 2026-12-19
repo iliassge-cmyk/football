@@ -19,7 +19,7 @@ const mobileNavLinkClass = ({ isActive }) =>
 
 const NAV_ITEMS = [
   { to: '/', end: true, label: 'Home' },
-  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/dashboard', label: 'Profile' },
   { to: '/friends', label: 'Friends' },
   { to: '/leaderboard/elo', label: 'Leaderboard' },
 ]

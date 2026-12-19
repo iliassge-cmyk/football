@@ -20,6 +20,8 @@ const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Friends = lazy(() => import('./pages/Friends'))
 const Login = lazy(() => import('./pages/Login'))
 const Signup = lazy(() => import('./pages/Signup'))
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
 const Legal = lazy(() => import('./pages/Legal'))
 const Admin = lazy(() => import('./pages/Admin'))
 
@@ -56,6 +58,8 @@ export default function App() {
               <Route path="/friends" element={<Friends />} />
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<Signup />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/legal" element={<Legal />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/leaderboard" element={<Navigate to="/leaderboard/elo" replace />} />

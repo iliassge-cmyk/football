@@ -7,7 +7,6 @@ import ShareResult from './ShareResult'
 import EloResult from './EloResult'
 import { eloTop10 } from '../lib/elo'
 import DayPicker from './DayPicker'
-import StreakFreezePopup from './StreakFreezePopup'
 import { useAuth } from '../lib/AuthContext'
 import {
   getTodayChallenge,
@@ -320,8 +319,6 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
         </div>
       )}
 
-      {isRankedRun && status !== 'playing' && <StreakFreezePopup game="daily_top10" />}
-
       {status === 'won' && <Confetti />}
 
       <div className="mb-4 text-center">
@@ -418,7 +415,7 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
                 ? 'Streak +1'
                 : foundCount >= 5
                   ? 'Streak holds'
-                  : 'Under 5 - your streak breaks unless you use a freeze'}
+                  : 'Under 5 - streak lost'}
             </p>
           )}
           {isRankedRun && <EloResult delta={eloTop10(foundCount, lives, status === 'won')} />}

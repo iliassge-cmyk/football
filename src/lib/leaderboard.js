@@ -80,16 +80,15 @@ export async function getMyDuelRank(gameType, userId) {
 // Ranked games (Daily Top 10, Minefield): the streak is days in a row, kept in streak_state
 // (see supabase/schema.sql). `sortBy` = 'current' | 'longest'.
 // ---------------------------------------------------------------------------
-const DAY_MS = 24 * 60 * 60 * 1000
 
 /**
  * The DB only resets a streak lazily (on the player's next ranked result), so the stored value can be stale:
- *  - a pending break older than 24h with no freeze spent means the streak is gone
+ *  - a pending break (left over from the freeze era, removed 2026-12-19) means the streak is gone
  *  - no pending break but the last counted day is older than yesterday: a whole day was skipped, so the streak is gone
  *    (it stays alive while the last counted day is yesterday or today, because today's challenge can still be played)
  */
 function effectiveRow(row) {
-  const expiredBreak = row.pending_break_at && new Date(row.pending_break_at).getTime() + DAY_MS <= Date.now()
+  const expiredBreak = !!row.pending_break_at
   const skippedDay = !row.pending_break_at && row.last_counted_date && row.last_counted_date < daysAgoCET(1)
   const expired = expiredBreak || skippedDay
   return {

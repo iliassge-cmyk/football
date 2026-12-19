@@ -1,6 +1,7 @@
 import { supabase } from './supabaseClient'
 import { getMyStreakRank, getMyDuelRank, resolveUserId } from './leaderboard'
-import { getStreak, getMyFreezeBalance } from './streaks'
+import { effectiveCurrentStreak, getStreak } from './streaks'
+import { getElo } from './elo'
 
 const DUEL_GAMES = ['goal_duel', 'market_value_duel', 'assist_duel', 'transfer_duel', 'guess_the_year']
 
@@ -19,19 +20,19 @@ export async function getDashboardStats(userId) {
     highscoreRows,
     dailyStreak,
     minefieldStreak,
-    freezeBalance,
+    resultRows,
+    elo,
   ] = await Promise.all([
     getMyStreakRank('daily_top10', targetId),
     getMyStreakRank('minefield', targetId),
     Promise.all(DUEL_GAMES.map((g) => getMyDuelRank(g, targetId).then((r) => [g, r]))),
-    supabase.from('daily_attempts').select('is_ranked, completed').eq('user_id', targetId),
-    supabase.from('minefield_attempts').select('is_ranked, completed').eq('user_id', targetId),
+    supabase.from('daily_attempts').select('is_ranked, completed, challenge_date, found_count').eq('user_id', targetId),
+    supabase.from('minefield_attempts').select('is_ranked, completed, challenge_date, safe_found, bombs_hit').eq('user_id', targetId),
     supabase.from('highscores').select('game_type').eq('user_id', targetId),
     getStreak(targetId, 'daily_top10'),
     getStreak(targetId, 'minefield'),
-    // Freeze balance is personal, not "this profile's" stat - only fetch it
-    // when looking at your own dashboard (userId omitted), never a friend's.
-    userId === undefined ? getMyFreezeBalance() : 0,
+    supabase.from('challenge_results').select('game, challenge_date, score').eq('user_id', targetId),
+    getElo(targetId).catch(() => null),
   ])
 
   const daily = dailyRows.data ?? []
@@ -59,9 +60,8 @@ export async function getDashboardStats(userId) {
     duelRanks: Object.fromEntries(duelRanks),
     dailyTop10: {
       longestStreak: dailyStreak.longest_streak ?? 0,
-      currentStreak: dailyStreak.current_streak ?? 0,
+      currentStreak: effectiveCurrentStreak(dailyStreak),
       perfectCount: dailyStreak.perfect_count ?? 0,
-      pendingBreakAt: dailyStreak.pending_break_at ?? null,
       rankedDaysPlayed: rankedDays.length,
       rankedDaysWon: rankedDays.filter((d) => d.completed).length,
       successRate: rankedDays.length ? Math.round((rankedDays.filter((d) => d.completed).length / rankedDays.length) * 100) : 0,
@@ -69,9 +69,8 @@ export async function getDashboardStats(userId) {
     },
     minefield: {
       longestStreak: minefieldStreak.longest_streak ?? 0,
-      currentStreak: minefieldStreak.current_streak ?? 0,
+      currentStreak: effectiveCurrentStreak(minefieldStreak),
       perfectCount: minefieldStreak.perfect_count ?? 0,
-      pendingBreakAt: minefieldStreak.pending_break_at ?? null,
       rankedDaysPlayed: rankedMinefieldDays.length,
       rankedDaysWon: rankedMinefieldDays.filter((d) => d.completed).length,
       successRate: rankedMinefieldDays.length
@@ -81,6 +80,13 @@ export async function getDashboardStats(userId) {
     },
     totalRounds,
     mostPlayed,
-    freezeBalance,
+    elo,
+    // ranked daily results by game and date, for the profile's "Today" row and the last-days grid. value 0..1 = how good it went.
+    history: {
+      guess_the_player: Object.fromEntries((resultRows.data ?? []).filter((r) => r.game === 'guess_the_player').map((r) => [r.challenge_date, { label: `${r.score}/12`, value: r.score / 12 }])),
+      triple_challenge: Object.fromEntries((resultRows.data ?? []).filter((r) => r.game === 'triple_challenge').map((r) => [r.challenge_date, { label: `${r.score}/9`, value: r.score / 9 }])),
+      daily_top10: Object.fromEntries(rankedDays.map((d) => [d.challenge_date, { label: `${d.found_count ?? 0}/10`, value: (d.found_count ?? 0) / 10 }])),
+      minefield: Object.fromEntries(rankedMinefieldDays.map((d) => [d.challenge_date, { label: d.completed ? 'Cleared' : `${d.safe_found ?? 0}/10`, value: d.completed ? 1 : (d.safe_found ?? 0) / 12 }])),
+    },
   }
 }
