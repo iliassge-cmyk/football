@@ -4,6 +4,7 @@ import ComingSoonTile from '../components/ComingSoonTile'
 import { GuessArt, MinefieldArt, TopTenArt, TripleArt } from '../components/HomeArt'
 import { BiddingArt, BingoArt, HigherLowerArt, ImposterArt, NumberArt, YearArt } from '../components/CardArt'
 import EloBanner from '../components/EloBanner'
+import HomeHero from '../components/HomeHero'
 import { useRankedStatus } from '../lib/useRankedStatus'
 
 const TODAY_GAMES = [
@@ -83,12 +84,7 @@ export default function Home() {
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
   return (
     <div>
-      <div className="mb-6 text-center">
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-white">
-          How good is your <span className="text-orange-glow">ball knowledge?</span>
-        </h1>
-        <p className="mt-2 text-sm text-white/60">Free football games. New puzzles every day.</p>
-      </div>
+      <HomeHero status={rankedStatus} />
 
       <EloBanner className="mx-auto mb-8 max-w-xl" />
 

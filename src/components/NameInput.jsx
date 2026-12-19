@@ -1,9 +1,12 @@
 import { useMemo, useRef, useState } from 'react'
 import { normalizeSearch } from '../lib/textNormalize'
-import { useDropUp } from '../lib/mobileScroll'
+import { scrollToTopOnFocus, useDropUp } from '../lib/mobileScroll'
 
-/** Search box with suggestions; only a name from the list can be sent. */
-export default function NameInput({ names, onPick, placeholder = 'Type a player…' }) {
+/**
+ * Search box with suggestions; only a name from the list can be sent.
+ * `pinRef`: on phones the page scrolls so this element sits under the header when the keyboard opens (the game stays in view).
+ */
+export default function NameInput({ names, onPick, placeholder = 'Type a player…', pinRef }) {
   const [input, setInput] = useState('')
   const hits = useMemo(() => {
     const q = normalizeSearch(input)
@@ -24,6 +27,7 @@ export default function NameInput({ names, onPick, placeholder = 'Type a player�
       <input
         value={input}
         onChange={(e) => setInput(e.target.value)}
+        onFocus={(e) => scrollToTopOnFocus(pinRef?.current ?? e.currentTarget)}
         onKeyDown={(e) => {
           if (e.key !== 'Enter' || !hits.length) return
           pick(hits.find((n) => normalizeSearch(n) === normalizeSearch(input)) ?? hits[0])

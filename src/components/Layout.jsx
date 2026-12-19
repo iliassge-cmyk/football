@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { List, X } from '@phosphor-icons/react'
 import { useAuth } from '../lib/AuthContext'
@@ -6,6 +6,7 @@ import { signOut } from '../lib/auth'
 import { isBackendConfigured } from '../lib/supabaseClient'
 import { usePageTitle } from '../lib/pageTitle'
 import SeoText from './SeoText'
+import ErrorBoundary from './ErrorBoundary'
 
 const navLinkClass = ({ isActive }) =>
   `px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
@@ -134,7 +135,12 @@ export default function Layout() {
       </header>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
-        <Outlet />
+        {/* a broken or missing page never empties the whole screen; the header stays usable */}
+        <ErrorBoundary key={location.pathname}>
+          <Suspense fallback={<p className="py-12 text-center text-white/50">Loading…</p>}>
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
         <SeoText />
       </main>
 

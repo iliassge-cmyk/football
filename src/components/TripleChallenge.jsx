@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, X } from '@phosphor-icons/react'
 import data from '../data/triple.json'
@@ -36,6 +36,7 @@ export default function TripleChallenge() {
   const [answers, setAnswers] = useState(() => loadSaved(storeKey)?.answers ?? [])
   const [shown, setShown] = useState(() => loadSaved(storeKey)?.shown ?? 0)
   const [startedHere] = useState(() => (loadSaved(storeKey)?.shown ?? 0) < 3) // finished during this visit: celebrate
+  const roundRef = useRef(null)
 
   useEffect(() => {
     save(storeKey, { answers, shown })
@@ -99,13 +100,13 @@ export default function TripleChallenge() {
           <p className="mt-3 text-sm text-white/40">Three new rounds tomorrow.</p>
         </div>
       ) : (
-        <motion.div key={shown} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }}>
+        <motion.div ref={roundRef} key={shown} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }}>
           <Requirements req={rounds[shown]} />
 
           {!answered(shown) ? (
             <div className="mt-4">
               <p className="mb-2 text-center text-xs text-white/50">Round {shown + 1} of 3 · one try · 1 point for every box your player fits</p>
-              <NameInput key={shown} names={NAMES} onPick={answer} />
+              <NameInput key={shown} names={NAMES} onPick={answer} pinRef={roundRef} />
               <button onClick={() => answer(SKIPPED)} className="mt-2 w-full text-center text-sm text-white/50 hover:text-white">
                 I don't know (0 points)
               </button>

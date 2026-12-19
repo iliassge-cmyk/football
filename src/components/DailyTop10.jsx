@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Heart, HeartBreak } from '@phosphor-icons/react'
+import { Heart, HeartBreak, Trophy } from '@phosphor-icons/react'
 import Celebration, { Stamp } from './Celebration'
 import ShareResult from './ShareResult'
 import EloResult from './EloResult'
@@ -20,12 +20,13 @@ import extraNames from '../data/extra_search_names.json'
 import { CLUB_NAMES } from '../lib/clubNames'
 import { buildSuggestionPool } from '../lib/suggestionPool'
 import { normalizeSearch } from '../lib/textNormalize'
-import { useDropUp } from '../lib/mobileScroll'
+import { scrollToTopOnFocus, useDropUp } from '../lib/mobileScroll'
 import { canonicalClub } from '../lib/clubAlias'
 import { Crest, Flag } from './Visuals'
 import answerExtra from '../data/answer_extra.json'
 
 const START_LIVES = 3
+const MEDAL = { 1: 'bg-amber-glow text-ink-950', 2: 'bg-slate-300 text-ink-950', 3: 'bg-orange-700 text-white' }
 const SCAN_STEP_MS = 130
 // One base pool per kind of answer; they are never mixed (a club question must not suggest players and vice versa).
 const SEARCH_POOLS = {
@@ -313,49 +314,118 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
   }
 
   const foundCount = dbFoundCount ?? Object.keys(found).length
+  const shownFound = Object.keys(found).length
+  const nameAt = (rank) => found[rank] ?? (status !== 'playing' ? challenge.entries[rank - 1]?.name : null)
 
+  // Redesign 2026-12-20: hero card like the other daily games, the input sticks under the header while playing
+  // (the list below can be long, the field never scrolls away), medals for the top 3.
   return (
-    <div className="mx-auto max-w-xl">
-
+    <div className="mx-auto max-w-2xl">
       <DayPicker basePath="/game/daily-top10" activeDate={date} availableDates={availableDates} />
 
       {toast && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-xl bg-ink-900 border border-amber-glow/40 px-4 py-2 text-sm font-semibold text-amber-glow shadow-lg">
+        <div className="fixed top-20 left-1/2 z-50 -translate-x-1/2 rounded-xl border border-amber-glow/40 bg-ink-900 px-4 py-2 text-sm font-semibold text-amber-glow shadow-lg">
           {toast}
         </div>
       )}
 
       {justFinished && (
-        <Celebration level={status === 'won' ? (lives === START_LIVES ? 'perfect' : 'good') : Object.keys(found).length >= 5 ? 'small' : null} />
+        <Celebration level={status === 'won' ? (lives === START_LIVES ? 'perfect' : 'good') : shownFound >= 5 ? 'small' : null} />
       )}
 
-      <div className="mb-4 text-center">
-        <p className="text-xs uppercase tracking-wide font-semibold text-orange-glow">
-          {isRankedRun ? 'Today · ranked' : 'Practice · unranked'}
+      <div className="relative mb-4 overflow-hidden rounded-3xl border border-amber-glow/30 bg-gradient-to-br from-orange-glow/20 via-ink-900 to-ink-950 p-5 text-center sm:p-6">
+        <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-amber-glow/20 blur-3xl" aria-hidden="true" />
+        <p className="relative inline-flex items-center gap-1.5 rounded-full bg-black/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-orange-glow">
+          <Trophy weight="fill" size={12} /> {isRankedRun ? 'Today · ranked' : 'Practice · unranked'}
         </p>
-        <h2 className="font-display text-2xl font-bold text-white mt-1">{challenge.title}</h2>
-        {challenge.sort_hint && <p className="mt-1 text-xs italic text-white/40">{challenge.sort_hint}</p>}
-        <div className="mt-2 flex justify-center gap-1" aria-label={`${lives} lives remaining`}>
-          {Array.from({ length: START_LIVES }, (_, i) =>
-            i < lives ? (
-              <Heart key={i} weight="fill" size={22} className="text-red-500" />
-            ) : (
-              <HeartBreak key={i} weight="fill" size={22} className="text-white/25" />
-            ),
-          )}
+        <h2 className="relative mt-2 font-display text-2xl font-extrabold leading-tight text-white sm:text-3xl">{challenge.title}</h2>
+        {challenge.sort_hint && <p className="relative mt-1 text-xs italic text-white/45">{challenge.sort_hint}</p>}
+        <div className="relative mt-4 flex items-center justify-between">
+          <div className="flex gap-1" aria-label={`${lives} lives remaining`}>
+            {Array.from({ length: START_LIVES }, (_, i) =>
+              i < lives ? (
+                <Heart key={i} weight="fill" size={22} className="text-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.5)]" />
+              ) : (
+                <motion.span key={i} initial={{ scale: 1.5 }} animate={{ scale: 1 }} transition={{ duration: 0.35 }}>
+                  <HeartBreak weight="fill" size={22} className="text-white/25" />
+                </motion.span>
+              ),
+            )}
+          </div>
+          <span className="font-display text-2xl font-extrabold tabular-nums text-white">
+            {shownFound}
+            <span className="text-base text-white/40">/10 found</span>
+          </span>
+        </div>
+        <div className="relative mt-2 flex gap-1">
+          {Array.from({ length: 10 }, (_, i) => (
+            <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+              <motion.div
+                className="h-full rounded-full bg-gradient-to-r from-orange-glow to-amber-glow"
+                initial={false}
+                animate={{ width: i < shownFound ? '100%' : '0%' }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
+              />
+            </div>
+          ))}
         </div>
       </div>
 
-      <div className="relative grid grid-cols-2 gap-2 mb-5" style={{ perspective: 900 }}>
+      {status === 'playing' && (
+        <div ref={inputBoxRef} className={`sticky top-[62px] z-30 -mx-2 mb-3 rounded-2xl bg-ink-950/85 p-2 backdrop-blur-md ${shakeInput ? 'animate-[shake_0.4s]' : ''}`}>
+          <style>{`
+            @keyframes shake {
+              0%, 100% { transform: translateX(0); }
+              20%, 60% { transform: translateX(-8px); }
+              40%, 80% { transform: translateX(8px); }
+            }
+          `}</style>
+          <input
+            autoFocus
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onFocus={() => scrollToTopOnFocus(inputBoxRef.current)}
+            onKeyDown={(e) => e.key === 'Enter' && handleSubmit(input)}
+            autoComplete="off"
+            enterKeyHint="send"
+            placeholder={scanningRank !== null ? 'Checking…' : KIND_PLACEHOLDER[questionKind]}
+            className="w-full rounded-xl border border-orange-glow/40 bg-white/[0.06] py-3 pl-4 pr-28 text-white placeholder:text-white/35 focus:border-orange-glow focus:outline-none"
+          />
+          {/* lives and progress stay in sight while the keyboard is up */}
+          <span className="pointer-events-none absolute right-5 top-1/2 flex -translate-y-1/2 items-center gap-1.5 text-xs font-bold text-white/70">
+            <span className="flex">
+              {Array.from({ length: START_LIVES }, (_, i) => (
+                <Heart key={i} weight="fill" size={14} className={i < lives ? 'text-red-500' : 'text-white/20'} />
+              ))}
+            </span>
+            <span className="tabular-nums">{shownFound}/10</span>
+          </span>
+          {suggestions.length > 0 && (
+            // opaque (not the see-through glass look): the list below must not shine through the suggestions
+            <ul className={`absolute inset-x-2 z-10 flex overflow-hidden rounded-xl border border-white/10 shadow-xl shadow-black/60 ${dropUp ? 'bottom-full mb-1 flex-col-reverse' : 'top-full -mt-1 flex-col'}`} style={{ background: '#1c1108' }}>
+              {suggestions.map((s) => (
+                <li key={s}>
+                  <button onClick={() => handleSubmit(s)} className="block w-full px-4 py-2.5 text-left text-sm text-white/80 hover:bg-white/10">
+                    {s}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      <div className="relative mb-5 grid grid-cols-2 gap-2" style={{ perspective: 900 }}>
         {justFinished && (
           <Stamp delay={1.1} tone={status === 'won' ? 'gold' : 'grey'}>
-            {Object.keys(found).length}/10
+            {shownFound}/10
           </Stamp>
         )}
         {Array.from({ length: 10 }, (_, i) => i + 1).map((rank) => {
           const isFound = !!found[rank]
           const isScanningHere = scanningRank === rank
           const finale = justFinished && status !== 'playing'
+          const name = nameAt(rank)
           return (
             <motion.div
               key={rank}
@@ -371,84 +441,40 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
                       : { scale: 1 }
               }
               transition={finale ? { delay: 0.15 + rank * 0.08, duration: 0.45, ease: 'easeOut' } : { duration: isFound ? 0.45 : SCAN_STEP_MS / 1000, ease: 'easeOut' }}
-              className={`rounded-lg border px-3 py-2 text-sm flex items-center gap-2 transition-colors duration-150 ${
+              className={`flex min-h-[52px] items-center gap-2 rounded-xl border px-2.5 py-2 text-sm transition-colors duration-150 ${
                 isFound
-                  ? 'border-orange-glow bg-orange-glow/15 text-white'
+                  ? 'border-orange-glow/80 bg-gradient-to-r from-orange-glow/25 to-amber-glow/5 text-white'
                   : isScanningHere
                     ? 'border-amber-glow bg-amber-glow/15 text-white shadow-[0_0_18px_rgba(245,185,66,0.45)]'
-                    : 'border-white/10 bg-white/[0.03] text-white/30'
+                    : name
+                      ? 'border-white/10 bg-white/[0.03] text-white/55'
+                      : 'border-white/10 bg-white/[0.03] text-white/30'
               }`}
             >
-              <span className="font-display font-bold w-5 text-right">{rank}</span>
-              <span className="min-w-0 break-words leading-tight">{found[rank] ?? (status !== 'playing' ? challenge.entries[rank - 1]?.name : '???')}</span>
-              <AnswerBadges name={found[rank] ?? (status !== 'playing' ? challenge.entries[rank - 1]?.name : null)} kind={questionKind} />
+              <span className={`grid size-7 shrink-0 place-items-center rounded-full font-display text-sm font-extrabold ${MEDAL[rank] ?? 'bg-white/10 text-white/70'} ${isFound || !name ? '' : 'opacity-60'}`}>{rank}</span>
+              {name ? <span className="min-w-0 flex-1 break-words font-semibold leading-tight">{name}</span> : <span className="h-2 flex-1 rounded-full bg-white/[0.07]" />}
+              <AnswerBadges name={name} kind={questionKind} />
             </motion.div>
           )
         })}
       </div>
 
-      {status === 'playing' ? (
-        <div ref={inputBoxRef} className={`relative ${shakeInput ? 'animate-[shake_0.4s]' : ''}`}>
-          <style>{`
-            @keyframes shake {
-              0%, 100% { transform: translateX(0); }
-              20%, 60% { transform: translateX(-8px); }
-              40%, 80% { transform: translateX(8px); }
-            }
-          `}</style>
-          <input
-            autoFocus
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleSubmit(input)}
-            autoComplete="off"
-            enterKeyHint="send"
-            placeholder={scanningRank !== null ? 'Checking…' : KIND_PLACEHOLDER[questionKind]}
-            className="w-full rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-orange-glow"
-          />
-          {suggestions.length > 0 && (
-            // opaque (not the see-through glass look): the footer text must not shine through the suggestions
-            <ul className={`glass-card absolute z-10 flex w-full rounded-xl overflow-hidden shadow-xl shadow-black/60 ${dropUp ? 'bottom-full mb-1 flex-col-reverse' : 'mt-1 flex-col'}`} style={{ background: '#1c1108' }}>
-              {suggestions.map((s) => (
-                <li key={s}>
-                  <button
-                    onClick={() => handleSubmit(s)}
-                    className="block w-full px-4 py-2 text-left text-sm text-white/80 hover:bg-white/10"
-                  >
-                    {s}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ) : (
-        <div className="text-center">
-          <h3 className="font-display text-2xl font-bold text-white">
-            {status === 'won' ? 'You found all 10!' : `You found ${foundCount} of 10`}
-          </h3>
+      {status !== 'playing' && (
+        <div className="glass-card rounded-3xl p-5 text-center">
+          <h3 className="font-display text-2xl font-bold text-white">{status === 'won' ? 'You found all 10!' : `You found ${foundCount} of 10`}</h3>
           {isRankedRun && <EloResult delta={eloTop10(foundCount, lives, status === 'won')} live={justFinished} />}
           <div className="mt-4 flex justify-center gap-3">
             {!isRankedRun && (
-              <button
-                onClick={resetRound}
-                className="rounded-xl bg-white/10 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/20 transition"
-              >
+              <button onClick={resetRound} className="rounded-xl bg-white/10 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/20">
                 Play Again
               </button>
             )}
-            <ShareResult
-              gameName="Daily Top 10"
-              lines={[
-                challenge.title,
-                status === 'won' ? `Found 10/10 with ${lives} ❤️ left` : `Found ${foundCount}/10`,
-              ]}
-            />
+            <ShareResult gameName="Daily Top 10" lines={[challenge.title, status === 'won' ? `Found 10/10 with ${lives} ❤️ left` : `Found ${foundCount}/10`]} />
           </div>
           {isRankedRun ? (
             <p className="mt-4 text-sm text-white/40">Come back tomorrow for a new category.</p>
           ) : (
-            <Link to="/game/daily-top10" className="mt-4 inline-block text-orange-glow underline underline-offset-2 text-sm">
+            <Link to="/game/daily-top10" className="mt-4 inline-block text-sm text-orange-glow underline underline-offset-2">
               Play today's ranked challenge →
             </Link>
           )}

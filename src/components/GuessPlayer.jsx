@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, User, X } from '@phosphor-icons/react'
 import data from '../data/guess_player.json'
@@ -112,8 +112,9 @@ export default function GuessPlayer() {
 function Round({ player, round, guesses, over, points, score, onGuess, onNext }) {
   const stage = over ? TRIES - 1 : guesses.length // how many extra hints are open
   const worth = TRIES - guesses.length
+  const roundRef = useRef(null)
   return (
-    <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }}>
+    <motion.div ref={roundRef} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }}>
       <div className="mb-2 flex items-center justify-between text-xs font-semibold text-white/60">
         <span>
           Player {round + 1} of {GUESS_ROUNDS}
@@ -171,7 +172,7 @@ function Round({ player, round, guesses, over, points, score, onGuess, onNext })
           <p className="mb-2 text-center text-xs text-white/50">
             Right now it is worth {worth} {worth === 1 ? 'point' : 'points'} · +{GUESS_ROUND_ELO[worth]} ELO
           </p>
-          <NameInput names={NAMES} onPick={onGuess} />
+          <NameInput names={NAMES} onPick={onGuess} pinRef={roundRef} />
           <button onClick={() => onGuess(SKIPPED)} className="mt-2 w-full text-center text-sm text-white/50 hover:text-white">
             {worth === 1 ? 'Give up' : 'Show the next hint (−1 point)'}
           </button>

@@ -13,6 +13,12 @@ import '@fontsource/barlow-condensed/800.css'
 import './index.css'
 import App from './App.jsx'
 import { trackVisit } from './lib/track'
+import { reloadOnce } from './lib/lazyRetry'
+
+// a page file of an older deploy is gone: load the new version once instead of breaking
+window.addEventListener('vite:preloadError', (e) => {
+  if (reloadOnce()) e.preventDefault()
+})
 
 trackVisit()
 

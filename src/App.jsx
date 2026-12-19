@@ -1,29 +1,30 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './lib/AuthContext'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
+import { lazyRetry } from './lib/lazyRetry'
 
-const GamePage = lazy(() => import('./pages/GamePage'))
-const DailyTop10 = lazy(() => import('./components/DailyTop10'))
-const Minefield = lazy(() => import('./components/Minefield'))
-const Imposter = lazy(() => import('./components/Imposter'))
-const BiddingWar = lazy(() => import('./components/BiddingWar'))
-const HitTheNumber = lazy(() => import('./components/HitTheNumber'))
-const FootballBingo = lazy(() => import('./components/FootballBingo'))
-const GuessPlayer = lazy(() => import('./components/GuessPlayer'))
-const TripleChallenge = lazy(() => import('./components/TripleChallenge'))
-const Leaderboard = lazy(() => import('./pages/Leaderboard'))
-const EloLeaderboard = lazy(() => import('./pages/EloLeaderboard'))
-const Dashboard = lazy(() => import('./pages/Dashboard'))
-const Friends = lazy(() => import('./pages/Friends'))
-const Login = lazy(() => import('./pages/Login'))
-const Signup = lazy(() => import('./pages/Signup'))
-const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
-const ResetPassword = lazy(() => import('./pages/ResetPassword'))
-const Legal = lazy(() => import('./pages/Legal'))
-const Admin = lazy(() => import('./pages/Admin'))
+const GamePage = lazyRetry(() => import('./pages/GamePage'))
+const DailyTop10 = lazyRetry(() => import('./components/DailyTop10'))
+const Minefield = lazyRetry(() => import('./components/Minefield'))
+const Imposter = lazyRetry(() => import('./components/Imposter'))
+const BiddingWar = lazyRetry(() => import('./components/BiddingWar'))
+const HitTheNumber = lazyRetry(() => import('./components/HitTheNumber'))
+const FootballBingo = lazyRetry(() => import('./components/FootballBingo'))
+const GuessPlayer = lazyRetry(() => import('./components/GuessPlayer'))
+const TripleChallenge = lazyRetry(() => import('./components/TripleChallenge'))
+const Leaderboard = lazyRetry(() => import('./pages/Leaderboard'))
+const EloLeaderboard = lazyRetry(() => import('./pages/EloLeaderboard'))
+const Dashboard = lazyRetry(() => import('./pages/Dashboard'))
+const Friends = lazyRetry(() => import('./pages/Friends'))
+const Login = lazyRetry(() => import('./pages/Login'))
+const Signup = lazyRetry(() => import('./pages/Signup'))
+const ForgotPassword = lazyRetry(() => import('./pages/ForgotPassword'))
+const ResetPassword = lazyRetry(() => import('./pages/ResetPassword'))
+const Legal = lazyRetry(() => import('./pages/Legal'))
+const Admin = lazyRetry(() => import('./pages/Admin'))
 
 function PageFallback() {
   return <p className="text-white/50 text-center py-12">Loading…</p>
