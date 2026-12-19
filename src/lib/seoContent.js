@@ -8,10 +8,10 @@ export const SEO_CONTENT = {
     howTo: [
       'Pick a game on this page: a new puzzle every day, party games for friends or higher-or-lower streaks.',
       'Play straight away on your phone or computer. Nothing to download.',
-      'Optional: create a free account for leaderboards, streaks and friends.',
+      'Optional: create a free account for the ELO ranking, leaderboards and friends.',
     ],
     faq: [
-      { q: 'Is TopBin free?', a: 'Yes. Every game on TopBin is free to play. You can play without an account; a free account adds leaderboards, streaks and friends.' },
+      { q: 'Is TopBin free?', a: 'Yes. Every game on TopBin is free to play. You can play without an account; a free account adds the ELO ranking, leaderboards and friends.' },
       { q: 'Which football games can I play on TopBin?', a: 'Guess the Player, Triple Challenge, Daily Top 10, Minefield, Imposter, Bidding War, Hit the Number, Football Bingo, Higher or Lower (market value, transfer fees, goals, assists) and Guess the Year.' },
       { q: 'Can I play football quizzes with friends?', a: 'Yes. Imposter, Bidding War, Hit the Number and Football Bingo can be played on one phone, and most of them also online in a room with chat.' },
       { q: 'Do I need to download an app?', a: 'No. TopBin runs in your browser on phone, tablet and desktop.' },

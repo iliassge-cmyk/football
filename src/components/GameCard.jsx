@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { CheckCircle, Flame, Trophy } from '@phosphor-icons/react'
+import { CheckCircle, Trophy } from '@phosphor-icons/react'
+import { ArtFrame } from './ScrollArt'
 
-/** status (signed-in users, ranked games only): { streak, playedToday } */
+/** status (signed-in users, ranked daily games only): { playedToday } */
 export default function GameCard({ to, name, tagline, badge, icon, ranked, status, art, fresh }) {
   return (
     <motion.div whileHover={{ y: -4 }} transition={{ duration: 0.2 }}>
@@ -12,7 +13,7 @@ export default function GameCard({ to, name, tagline, badge, icon, ranked, statu
           fresh ? 'border-orange-glow/60 hover:border-orange-glow' : ranked ? 'border-amber-glow/40 hover:border-amber-glow/70' : 'hover:border-orange-glow/40'
         }`}
       >
-        {art && <div className="-mx-5 -mt-5 mb-4 flex h-36 items-center justify-center overflow-hidden rounded-t-2xl">{art}</div>}
+        {art && <ArtFrame className="-mx-5 -mt-5 mb-4 h-36 rounded-t-2xl">{art}</ArtFrame>}
         {badge && (
           <span
             className={`absolute top-3 right-3 z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
@@ -30,14 +31,6 @@ export default function GameCard({ to, name, tagline, badge, icon, ranked, statu
         </div>
         {status && (
           <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <span
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 ${
-                status.streak > 0 ? 'bg-orange-glow/15 text-orange-glow' : 'bg-white/10 text-white/50'
-              }`}
-            >
-              <Flame weight="fill" size={13} />
-              {status.streak > 0 ? `${status.streak}-day streak` : 'No streak yet'}
-            </span>
             {status.playedToday ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-1 text-emerald-400">
                 <CheckCircle weight="fill" size={13} />

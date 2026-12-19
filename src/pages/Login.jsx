@@ -43,7 +43,7 @@ export default function Login() {
     <AuthShell
       perks
       title="Welcome back"
-      subtitle="Log in to keep your streaks and climb the monthly ELO ranking."
+      subtitle="Log in to play ranked and climb the monthly ELO ranking."
       footer={
         <>
           New here?{' '}

@@ -12,9 +12,9 @@ const TODAY_GAMES = [
     name: 'Guess the Player',
     tagline: 'Three players, four hints each. The fewer you need, the more points.',
     icon: <ChartLineUp weight="fill" size={32} />,
-    badge: 'New',
-    fresh: true,
+    badge: 'Ranked · Daily',
     ranked: true,
+    statusKey: 'guess_the_player',
     art: <GuessArt />,
   },
   {
@@ -22,9 +22,9 @@ const TODAY_GAMES = [
     name: 'Triple Challenge',
     tagline: 'One try per round, one point per match. Can you score 9?',
     icon: <Target weight="fill" size={32} />,
-    badge: 'New',
-    fresh: true,
+    badge: 'Ranked · Daily',
     ranked: true,
+    statusKey: 'triple_challenge',
     art: <TripleArt />,
   },
   {

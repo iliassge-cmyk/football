@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Eye, EyeSlash, Fire, Medal, Trophy, UsersThree } from '@phosphor-icons/react'
+import { CalendarCheck, Eye, EyeSlash, Medal, Trophy, UsersThree } from '@phosphor-icons/react'
 
 // Shared look for Log in / Sign up / Forgot password / Reset password (2026-12-19): one glass card with an orange glow,
 // and on wide screens a panel with what an account gives you.
 
 const PERKS = [
   { icon: Trophy, title: 'Monthly ELO ranking', text: 'Everybody starts at 400. Climb the table with every daily challenge.' },
-  { icon: Fire, title: 'Streaks', text: 'Play Daily Top 10 and Minefield every day and keep your run alive.' },
+  { icon: CalendarCheck, title: 'Daily challenges', text: 'Four ranked puzzles every day. Your last 14 days at a glance.' },
   { icon: Medal, title: 'Badges', text: 'From Bronze to Platinum for every game.' },
   { icon: UsersThree, title: 'Friends', text: 'Add friends and compare your profiles.' },
 ]

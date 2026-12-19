@@ -9,4 +9,7 @@ export const GAME_LABELS = {
   guess_the_year: 'Guess the Year',
 }
 
+// Games with an endless-run leaderboard (the daily games are ranked by ELO instead).
+export const RUN_LABELS = Object.fromEntries(Object.entries(GAME_LABELS).filter(([k]) => k !== 'daily_top10' && k !== 'minefield'))
+
 export const gameLabel = (key) => GAME_LABELS[key] ?? key

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/AuthContext'
 import { getEloTable } from '../lib/elo'
 import { getFriendIds } from '../lib/leaderboard'
-import { GAME_LABELS } from '../lib/gameLabels'
+import { RUN_LABELS } from '../lib/gameLabels'
 import LeaderboardTable from '../components/LeaderboardTable'
 import EloBanner from '../components/EloBanner'
 
@@ -60,7 +60,7 @@ export default function EloLeaderboard() {
           <option value="elo" className="bg-ink-900">
             ELO Ranking
           </option>
-          {Object.entries(GAME_LABELS).map(([k, name]) => (
+          {Object.entries(RUN_LABELS).map(([k, name]) => (
             <option key={k} value={k} className="bg-ink-900">
               {name}
             </option>

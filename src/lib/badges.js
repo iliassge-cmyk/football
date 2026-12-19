@@ -24,7 +24,7 @@ function bestRunStreak(stats) {
 const CATEGORIES = [
   {
     id: 'duel-streaks',
-    label: 'Hot Streak',
+    label: 'Hot Run',
     description: 'Most right answers in a row in a single round of a Higher/Lower duel or Guess the Year',
     unit: 'right answers in a row',
     icon: 'Target',
@@ -50,13 +50,13 @@ const CATEGORIES = [
     value: (stats) => stats?.minefield?.rankedDaysWon ?? 0,
   },
   {
-    id: 'streak',
+    id: 'elo',
     label: 'On Fire',
-    description: 'Longest daily streak in a ranked game (Daily Top 10 or Minefield)',
-    unit: 'days in a row',
+    description: 'All-time ELO rating (everybody starts at 400)',
+    unit: 'ELO all time',
     icon: 'Fire',
-    thresholds: { bronze: 3, silver: 7, gold: 14, platinum: 30 },
-    value: (stats) => Math.max(stats?.dailyTop10?.longestStreak ?? 0, stats?.minefield?.longestStreak ?? 0),
+    thresholds: { bronze: 500, silver: 650, gold: 850, platinum: 1100 },
+    value: (stats) => stats?.elo?.all?.rating ?? 0,
   },
   {
     id: 'total-rounds',

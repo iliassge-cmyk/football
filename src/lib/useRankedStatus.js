@@ -3,17 +3,18 @@ import { useAuth } from './AuthContext'
 import { todayCET } from './challengeApi'
 import { getMyRankedAttempt } from './dailyChallenge'
 import { getMyRankedMinefieldAttempt } from './minefieldChallenge'
-import { effectiveCurrentStreak, getStreak } from './streaks'
+import { getMyResult } from './elo'
 
 const GAMES = {
-  daily_top10: getMyRankedAttempt,
-  minefield: getMyRankedMinefieldAttempt,
+  guess_the_player: (date, userId) => getMyResult(userId, 'guess_the_player', date).then((r) => r != null),
+  triple_challenge: (date, userId) => getMyResult(userId, 'triple_challenge', date).then((r) => r != null),
+  daily_top10: (date) => getMyRankedAttempt(date).then((a) => !!a),
+  minefield: (date) => getMyRankedMinefieldAttempt(date).then((a) => !!a),
 }
 
 /**
- * For the signed-in user: per ranked game the current streak and whether today's ranked challenge was already played.
- * Returns { daily_top10: { streak, playedToday }, minefield: { ... } }, or null while loading / for guests / on errors
- * (the cards then simply show no status).
+ * For the signed-in user: per ranked daily game whether today's challenge was already played.
+ * Returns { guess_the_player: { playedToday }, ... }, or null while loading / for guests / on errors (the cards then show no status).
  */
 export function useRankedStatus() {
   const { user } = useAuth()
@@ -23,12 +24,7 @@ export function useRankedStatus() {
     if (!user) return undefined
     let cancelled = false
     const today = todayCET()
-    Promise.all(
-      Object.entries(GAMES).map(async ([game, getAttempt]) => {
-        const [streakRow, attempt] = await Promise.all([getStreak(user.id, game), getAttempt(today)])
-        return [game, { streak: effectiveCurrentStreak(streakRow), playedToday: !!attempt }]
-      })
-    )
+    Promise.all(Object.entries(GAMES).map(async ([game, played]) => [game, { playedToday: await played(today, user.id) }]))
       .then((entries) => {
         if (!cancelled) setResult({ userId: user.id, value: Object.fromEntries(entries) })
       })

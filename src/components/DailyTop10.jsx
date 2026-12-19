@@ -269,8 +269,8 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
       setFound(nextFound)
       const count = Object.keys(nextFound).length
       if (isRankedRun) {
-        if (count === 5) setToast('Streak safe at 5/10!')
-        else if (count === 7) setToast('7/10 - your streak will grow!')
+        if (count === 5) setToast('Halfway there - 5/10!')
+        else if (count === 8) setToast('8/10 - so close!')
       }
       if (count >= 10) finish('won', nextFound, lives)
     } else {
@@ -409,15 +409,6 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
           <h3 className="font-display text-2xl font-bold text-white">
             {status === 'won' ? 'You found all 10!' : `You found ${foundCount} of 10`}
           </h3>
-          {isRankedRun && (
-            <p className="mt-1 text-amber-glow font-semibold">
-              {foundCount >= 7
-                ? 'Streak +1'
-                : foundCount >= 5
-                  ? 'Streak holds'
-                  : 'Under 5 - streak lost'}
-            </p>
-          )}
           {isRankedRun && <EloResult delta={eloTop10(foundCount, lives, status === 'won')} />}
           <div className="mt-4 flex justify-center gap-3">
             {!isRankedRun && (

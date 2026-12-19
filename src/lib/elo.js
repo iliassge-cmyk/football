@@ -7,7 +7,10 @@ export const START_ELO = 400
 export const eloTop10 = (found, lives, completed) => (completed ? 50 - 5 * (3 - lives) : found * 8 - 30)
 export const eloMinefield = (bombs, safe, completed) => (completed ? 50 - 10 * bombs : safe * 5 - 30)
 export const eloTriple = (score) => Math.round((score * 80) / 9) - 30
-export const eloGuess = (score) => Math.round((score * 80) / 12) - 30
+// Guess the Player counts every player on its own (2026-12-20): the earlier you know him the more, solved is never a minus.
+export const GUESS_ROUND_ELO = { 4: 17, 3: 12, 2: 7, 1: 3, 0: -8 } // points of a round (4 = first try, 0 = not solved) -> ELO
+export const eloGuess = (score, rounds) =>
+  Array.isArray(rounds) && rounds.length ? rounds.reduce((s, p) => s + (GUESS_ROUND_ELO[p] ?? 0), 0) : Math.round((score * 80) / 12) - 30 // old results without rounds
 
 const thisMonth = () => `${todayCET().slice(0, 7)}-01`
 
@@ -35,15 +38,17 @@ export async function getElo(userId) {
   return { month: mine(month), all: mine(all) }
 }
 
-/** The saved score of a daily game: a number, null = not played, undefined = unknown (offline / not set up). */
+/** The saved result of a daily game: { score, rounds }, null = not played, undefined = unknown (offline / not set up). */
 export async function getMyResult(userId, game, date) {
   if (!supabase) return undefined
-  const { data, error } = await supabase.from('challenge_results').select('score').eq('user_id', userId).eq('game', game).eq('challenge_date', date).maybeSingle()
+  const { data, error } = await supabase.from('challenge_results').select('*').eq('user_id', userId).eq('game', game).eq('challenge_date', date).maybeSingle()
   if (error) return undefined
-  return data ? data.score : null
+  return data ? { score: data.score, rounds: data.rounds ?? null } : null
 }
 
-export async function saveResult(userId, game, date, score) {
-  const { error } = await supabase.from('challenge_results').insert({ user_id: userId, game, challenge_date: date, score })
+export async function saveResult(userId, game, date, score, rounds) {
+  const row = { user_id: userId, game, challenge_date: date, score }
+  if (rounds) row.rounds = rounds
+  const { error } = await supabase.from('challenge_results').insert(row)
   if (error) throw error
 }

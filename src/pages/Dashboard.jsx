@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Bomb, ChartLineUp, CheckCircle, Flame, Key, Lightning, SignOut, Target, Trash, Trophy } from '@phosphor-icons/react'
+import { ArrowRight, Bomb, ChartLineUp, CheckCircle, Key, Lightning, SignOut, Target, Trash, Trophy } from '@phosphor-icons/react'
 import { useAuth } from '../lib/AuthContext'
 import { isBackendConfigured, supabase } from '../lib/supabaseClient'
 import { getDashboardStats } from '../lib/dashboardStats'
@@ -14,8 +14,8 @@ import { START_ELO } from '../lib/elo'
 import Badges from '../components/Badges'
 import { useNoIndex } from '../lib/useNoIndex'
 
-// Profile (route /dashboard, redesigned 2026-12-19): ELO hero, today's four daily games, streaks, the last 14 days, best runs,
-// badges, account. Streak freezes are gone (the monthly ELO ranking replaced them).
+// Profile (route /dashboard, redesigned 2026-12-19): ELO hero, today's four daily games, the last 14 days, best runs,
+// badges, account. No streaks any more (2026-12-20): the monthly ELO ranking replaced them.
 
 const RUN_GAMES = ['goal_duel', 'market_value_duel', 'assist_duel', 'transfer_duel', 'guess_the_year']
 const DAILY = [
@@ -100,11 +100,6 @@ export default function Dashboard() {
           ))}
         </div>
       </Section>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <StreakCard title="Daily Top 10" to="/leaderboard/daily_top10" data={stats?.dailyTop10} rank={stats?.dailyRank} won="won" />
-        <StreakCard title="Minefield" to="/leaderboard/minefield" data={stats?.minefield} rank={stats?.minefieldRank} won="cleared" />
-      </div>
 
       <Section title="Last 14 days" sub="Every ranked daily challenge. Brighter = better result.">
         <HistoryGrid history={stats?.history} />
@@ -247,34 +242,6 @@ function TodayTile({ game, result, own, delay }) {
   )
 }
 
-function StreakCard({ title, to, data, rank, won }) {
-  const cur = data?.currentStreak ?? 0
-  const longest = data?.longestStreak ?? 0
-  const pct = longest ? Math.min(100, Math.round((cur / longest) * 100)) : 0
-  return (
-    <Link to={to} className="glass-card group block rounded-3xl p-5 transition hover:border-orange-glow/50">
-      <div className="flex items-start justify-between">
-        <p className="text-xs font-semibold uppercase tracking-wide text-orange-glow">{title} · streak</p>
-        <span className="text-xs text-white/45">{rank ? `#${rank.rank} of ${rank.of}` : 'Not ranked yet'}</span>
-      </div>
-      <div className="mt-2 flex items-end gap-2">
-        <Flame weight="fill" size={40} className={cur > 0 ? 'text-orange-glow drop-shadow-[0_0_12px_rgba(251,122,36,0.6)]' : 'text-white/20'} />
-        <span className="font-display text-5xl font-extrabold leading-none text-white">{cur}</span>
-        <span className="mb-1 text-sm text-white/50">{cur === 1 ? 'day' : 'days'}</span>
-      </div>
-      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
-        <div className="h-full rounded-full bg-gradient-to-r from-orange-glow to-amber-glow" style={{ width: `${pct}%` }} />
-      </div>
-      <div className="mt-2 flex justify-between text-xs text-white/50">
-        <span>Best: {longest}</span>
-        <span>
-          {data?.rankedDaysWon ?? 0} of {data?.rankedDaysPlayed ?? 0} days {won}
-        </span>
-      </div>
-    </Link>
-  )
-}
-
 function HistoryGrid({ history }) {
   const days = Array.from({ length: GRID_DAYS }, (_, i) => daysAgoCET(GRID_DAYS - 1 - i))
   return (
@@ -385,7 +352,7 @@ function SignedOut() {
         <Trophy weight="fill" size={34} />
       </span>
       <h1 className="mt-4 font-display text-3xl font-extrabold text-white">Your profile</h1>
-      <p className="mt-2 text-sm text-white/60">Log in to see your ELO, streaks, badges and the last 14 days.</p>
+      <p className="mt-2 text-sm text-white/60">Log in to see your ELO, badges and the last 14 days.</p>
       <div className="mt-6 flex justify-center gap-3">
         <Link to="/login" className="rounded-xl bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15">
           Log in
@@ -407,10 +374,7 @@ function ProfileSkeleton() {
           <div key={i} className="h-32 rounded-2xl bg-white/5" />
         ))}
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="h-40 rounded-3xl bg-white/5" />
-        <div className="h-40 rounded-3xl bg-white/5" />
-      </div>
+      <div className="h-40 rounded-2xl bg-white/5" />
     </div>
   )
 }

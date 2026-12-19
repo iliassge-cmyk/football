@@ -302,11 +302,6 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
             <h3 className="font-display text-2xl font-bold text-white">
               {status === 'won' ? 'You cleared the minefield!' : `Boom - you hit ${MAX_BOMBS} mines.`}
             </h3>
-            {isRankedRun && (
-              <p className="mt-1 text-amber-glow font-semibold">
-                {status === 'won' ? 'Streak +1' : 'Streak lost'}
-              </p>
-            )}
             {isRankedRun && <EloResult delta={eloMinefield(bombsHit, safeAtEnd ?? 0, status === 'won')} />}
             <div className="mt-4 flex justify-center gap-3">
               {!isRankedRun && (

@@ -4,7 +4,7 @@ import { Check, X } from '@phosphor-icons/react'
 import data from '../data/guess_player.json'
 import pool from '../data/triple.json'
 import { GUESS_ROUNDS, dayNumber, guessPlayersFor, loadSaved, save, todayKey } from '../lib/dailySeries'
-import { eloGuess } from '../lib/elo'
+import { GUESS_ROUND_ELO, eloGuess } from '../lib/elo'
 import { useDailyResult } from '../lib/useDailyResult'
 import { Crest, Flag, Pitch } from './Visuals'
 import NameInput from './NameInput'
@@ -41,7 +41,8 @@ export default function GuessPlayer() {
   const allOver = names.every((_, r) => isOver(r))
   const finished = shown >= GUESS_ROUNDS
 
-  const { earlier } = useDailyResult('guess_the_player', date, allOver, score)
+  const roundPoints = names.map((_, r) => points(r))
+  const { earlier, earlierRounds } = useDailyResult('guess_the_player', date, allOver, score, roundPoints)
   const playedElsewhere = earlier !== null && guesses.every((g) => g.length === 0)
 
   function guess(name) {
@@ -67,7 +68,7 @@ export default function GuessPlayer() {
         <div className="text-center">
           <Score score={earlier} />
           <p className="mt-1 text-white/70">You already played today's challenge.</p>
-          <EloResult delta={eloGuess(earlier)} />
+          <EloResult delta={eloGuess(earlier, earlierRounds)} />
           <p className="mt-3 text-sm text-white/40">Three new players tomorrow.</p>
         </div>
       ) : finished ? (
@@ -75,7 +76,7 @@ export default function GuessPlayer() {
           {score >= 9 && <Confetti />}
           <Score score={score} />
           <p className="mt-1 text-white/70">{score === MAX_SCORE ? 'Perfect. Are you a scout?' : score >= 8 ? 'Serious ball knowledge.' : score >= 4 ? 'Not bad at all.' : 'Tough one today.'}</p>
-          <EloResult delta={eloGuess(score)} />
+          <EloResult delta={eloGuess(score, roundPoints)} />
           <ul className="mt-5 space-y-2 text-left">
             {names.map((n, r) => (
               <li key={n} className="glass-card flex items-center gap-3 rounded-2xl px-4 py-3">
@@ -168,7 +169,7 @@ function Round({ player, round, guesses, over, points, score, onGuess, onNext })
       {!over ? (
         <div className="mt-4">
           <p className="mb-2 text-center text-xs text-white/50">
-            Right now it is worth {worth} {worth === 1 ? 'point' : 'points'}
+            Right now it is worth {worth} {worth === 1 ? 'point' : 'points'} · +{GUESS_ROUND_ELO[worth]} ELO
           </p>
           <NameInput names={NAMES} onPick={onGuess} />
           <button onClick={() => onGuess(SKIPPED)} className="mt-2 w-full text-center text-sm text-white/50 hover:text-white">
