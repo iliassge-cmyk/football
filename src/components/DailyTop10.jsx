@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Heart, HeartBreak, Trophy } from '@phosphor-icons/react'
+import { Heart, HeartBreak } from '@phosphor-icons/react'
 import Celebration, { Stamp } from './Celebration'
 import ShareResult from './ShareResult'
 import EloResult from './EloResult'
@@ -26,7 +26,6 @@ import { Crest, Flag } from './Visuals'
 import answerExtra from '../data/answer_extra.json'
 
 const START_LIVES = 3
-const MEDAL = { 1: 'bg-amber-glow text-ink-950', 2: 'bg-slate-300 text-ink-950', 3: 'bg-orange-700 text-white' }
 const SCAN_STEP_MS = 130
 // One base pool per kind of answer; they are never mixed (a club question must not suggest players and vice versa).
 const SEARCH_POOLS = {
@@ -47,7 +46,7 @@ function AnswerBadges({ name, kind }) {
   if (!name) return null
   const p = kind === 'player' ? PLAYER_INFO.get(normalize(name)) : null
   return (
-    <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.15 }} className="ml-auto flex shrink-0 flex-col items-center gap-1">
+    <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.15 }} className="ml-auto flex shrink-0 items-center gap-1.5">
       {p && <Flag nation={p.nationality} className="h-3 w-[18px]" />}
       {(p || kind === 'club') && <Crest club={kind === 'club' ? canonicalClub(name) : p.club} className="h-5 w-5" fallback />}
     </motion.span>
@@ -317,8 +316,8 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
   const shownFound = Object.keys(found).length
   const nameAt = (rank) => found[rank] ?? (status !== 'playing' ? challenge.entries[rank - 1]?.name : null)
 
-  // Redesign 2026-12-20: hero card like the other daily games, the input sticks under the header while playing
-  // (the list below can be long, the field never scrolls away), medals for the top 3.
+  // Design D (2026-12-20, chosen by the user): short question line, one column, a found name fills its row in orange.
+  // The input sticks under the header while playing and shows lives and count, so it never scrolls away.
   return (
     <div className="mx-auto max-w-2xl">
       <DayPicker basePath="/game/daily-top10" activeDate={date} availableDates={availableDates} />
@@ -333,42 +332,21 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
         <Celebration level={status === 'won' ? (lives === START_LIVES ? 'perfect' : 'good') : shownFound >= 5 ? 'small' : null} />
       )}
 
-      <div className="relative mb-4 overflow-hidden rounded-3xl border border-amber-glow/30 bg-gradient-to-br from-orange-glow/20 via-ink-900 to-ink-950 p-5 text-center sm:p-6">
-        <div className="pointer-events-none absolute -right-16 -top-20 size-56 rounded-full bg-amber-glow/20 blur-3xl" aria-hidden="true" />
-        <p className="relative inline-flex items-center gap-1.5 rounded-full bg-black/30 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-orange-glow">
-          <Trophy weight="fill" size={12} /> {isRankedRun ? 'Today · ranked' : 'Practice · unranked'}
-        </p>
-        <h2 className="relative mt-2 font-display text-2xl font-extrabold leading-tight text-white sm:text-3xl">{challenge.title}</h2>
-        {challenge.sort_hint && <p className="relative mt-1 text-xs italic text-white/45">{challenge.sort_hint}</p>}
-        <div className="relative mt-4 flex items-center justify-between">
-          <div className="flex gap-1" aria-label={`${lives} lives remaining`}>
-            {Array.from({ length: START_LIVES }, (_, i) =>
-              i < lives ? (
-                <Heart key={i} weight="fill" size={22} className="text-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.5)]" />
-              ) : (
-                <motion.span key={i} initial={{ scale: 1.5 }} animate={{ scale: 1 }} transition={{ duration: 0.35 }}>
-                  <HeartBreak weight="fill" size={22} className="text-white/25" />
-                </motion.span>
-              ),
-            )}
+      {/* compact head: the question is one short line, so all 10 places fit on a phone screen without scrolling */}
+      <div className="mb-3">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-orange-glow">{isRankedRun ? 'Today · ranked' : 'Practice · unranked'}</p>
+        <h2 className="mt-0.5 font-display text-lg font-bold leading-snug text-white sm:text-xl">{challenge.title}</h2>
+        {challenge.sort_hint && <p className="text-xs text-white/45">{challenge.sort_hint}</p>}
+        {status !== 'playing' && (
+          <div className="mt-2 flex items-center justify-between text-sm font-bold text-white/80">
+            <span className="flex gap-0.5" aria-label={`${lives} lives remaining`}>
+              {Array.from({ length: START_LIVES }, (_, i) =>
+                i < lives ? <Heart key={i} weight="fill" size={18} className="text-red-500" /> : <HeartBreak key={i} weight="fill" size={18} className="text-white/25" />,
+              )}
+            </span>
+            <span className="tabular-nums">{shownFound}/10</span>
           </div>
-          <span className="font-display text-2xl font-extrabold tabular-nums text-white">
-            {shownFound}
-            <span className="text-base text-white/40">/10 found</span>
-          </span>
-        </div>
-        <div className="relative mt-2 flex gap-1">
-          {Array.from({ length: 10 }, (_, i) => (
-            <div key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-              <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-orange-glow to-amber-glow"
-                initial={false}
-                animate={{ width: i < shownFound ? '100%' : '0%' }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
-              />
-            </div>
-          ))}
-        </div>
+        )}
       </div>
 
       {status === 'playing' && (
@@ -415,7 +393,7 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
         </div>
       )}
 
-      <div className="relative mb-5 grid grid-cols-2 gap-2" style={{ perspective: 900 }}>
+      <div className="relative mb-5 flex flex-col gap-1.5" style={{ perspective: 900 }}>
         {justFinished && (
           <Stamp delay={1.1} tone={status === 'won' ? 'gold' : 'grey'}>
             {shownFound}/10
@@ -427,34 +405,36 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
           const finale = justFinished && status !== 'playing'
           const name = nameAt(rank)
           return (
-            <motion.div
-              key={rank}
-              animate={
-                finale
-                  ? isFound
-                    ? { scale: [1, 1.1, 1], boxShadow: ['0 0 0 rgba(245,185,66,0)', '0 0 22px rgba(245,185,66,0.7)', '0 0 0 rgba(245,185,66,0)'] }
-                    : { rotateX: [90, 0], opacity: [0, 1] }
-                  : isFound
-                    ? { scale: [0.85, 1.08, 1] }
+            <div key={rank} className="flex items-center gap-2.5">
+              <span className="w-5 shrink-0 text-right font-display text-base font-extrabold text-orange-glow">{rank}</span>
+              <motion.div
+                animate={
+                  finale
+                    ? isFound
+                      ? { scale: [1, 1.04, 1], boxShadow: ['0 0 0 rgba(251,122,36,0)', '0 0 20px rgba(251,122,36,0.7)', '0 0 0 rgba(251,122,36,0)'] }
+                      : { rotateX: [90, 0], opacity: [0, 1] }
+                    : isFound
+                      ? { scaleX: [0.6, 1.03, 1], opacity: [0.4, 1, 1] }
+                      : isScanningHere
+                        ? { scale: [1, 1.03, 1] }
+                        : { scale: 1 }
+                }
+                transition={finale ? { delay: 0.15 + rank * 0.08, duration: 0.45, ease: 'easeOut' } : { duration: isFound ? 0.4 : SCAN_STEP_MS / 1000, ease: 'easeOut' }}
+                style={{ originX: 0 }}
+                className={`flex min-h-[38px] flex-1 items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors duration-150 ${
+                  isFound
+                    ? 'bg-orange-glow font-bold text-ink-950'
                     : isScanningHere
-                      ? { scale: [1, 1.1, 1] }
-                      : { scale: 1 }
-              }
-              transition={finale ? { delay: 0.15 + rank * 0.08, duration: 0.45, ease: 'easeOut' } : { duration: isFound ? 0.45 : SCAN_STEP_MS / 1000, ease: 'easeOut' }}
-              className={`flex min-h-[52px] items-center gap-2 rounded-xl border px-2.5 py-2 text-sm transition-colors duration-150 ${
-                isFound
-                  ? 'border-orange-glow/80 bg-gradient-to-r from-orange-glow/25 to-amber-glow/5 text-white'
-                  : isScanningHere
-                    ? 'border-amber-glow bg-amber-glow/15 text-white shadow-[0_0_18px_rgba(245,185,66,0.45)]'
-                    : name
-                      ? 'border-white/10 bg-white/[0.03] text-white/55'
-                      : 'border-white/10 bg-white/[0.03] text-white/30'
-              }`}
-            >
-              <span className={`grid size-7 shrink-0 place-items-center rounded-full font-display text-sm font-extrabold ${MEDAL[rank] ?? 'bg-white/10 text-white/70'} ${isFound || !name ? '' : 'opacity-60'}`}>{rank}</span>
-              {name ? <span className="min-w-0 flex-1 break-words font-semibold leading-tight">{name}</span> : <span className="h-2 flex-1 rounded-full bg-white/[0.07]" />}
-              <AnswerBadges name={name} kind={questionKind} />
-            </motion.div>
+                      ? 'bg-amber-glow/25 text-white ring-1 ring-amber-glow'
+                      : name
+                        ? 'bg-white/[0.06] text-white/55'
+                        : 'bg-white/[0.05] text-white/25'
+                }`}
+              >
+                <span className="min-w-0 flex-1 break-words leading-tight">{name ?? '?'}</span>
+                <AnswerBadges name={name} kind={questionKind} />
+              </motion.div>
+            </div>
           )
         })}
       </div>
