@@ -9,8 +9,9 @@ import { useDailyResult } from '../lib/useDailyResult'
 import Requirements from './Requirements'
 import NameInput from './NameInput'
 import ShareResult from './ShareResult'
-import Confetti from './Confetti'
 import EloResult from './EloResult'
+import Celebration, { CountUp, ScrollToTop } from './Celebration'
+import { buzz, thud } from '../lib/celebrate'
 
 const DATES = Object.keys(data.days)
 // the first-name letter is also derived from the name itself, so a gap in the data can never cost a point again (2026-12-15: Ballack scored 2 of 3)
@@ -34,6 +35,7 @@ export default function TripleChallenge() {
   const storeKey = `topbin:triple:v2:${date}`
   const [answers, setAnswers] = useState(() => loadSaved(storeKey)?.answers ?? [])
   const [shown, setShown] = useState(() => loadSaved(storeKey)?.shown ?? 0)
+  const [startedHere] = useState(() => (loadSaved(storeKey)?.shown ?? 0) < 3) // finished during this visit: celebrate
 
   useEffect(() => {
     save(storeKey, { answers, shown })
@@ -71,15 +73,15 @@ export default function TripleChallenge() {
         <div className="text-center">
           <Score score={earlier} />
           <p className="mt-1 text-white/70">You already played today's challenge.</p>
-          <EloResult delta={eloTriple(earlier)} />
+          <EloResult delta={eloTriple(earlier)} live={false} />
           <p className="mt-3 text-sm text-white/40">Three new rounds tomorrow.</p>
         </div>
       ) : finished ? (
         <div className="text-center">
-          {score >= 7 && <Confetti />}
-          <Score score={score} />
+          {startedHere && <ScrollToTop />}
+          {startedHere ? <Slam points={rounds.map((_, r) => points(r))} score={score} /> : <Score score={score} />}
           <p className="mt-1 text-white/70">{score === 9 ? 'Perfect. Unbelievable ball knowledge.' : score >= 6 ? 'Serious ball knowledge.' : score >= 3 ? 'Not bad at all.' : 'Tough one today.'}</p>
-          <EloResult delta={eloTriple(score)} />
+          <EloResult delta={eloTriple(score)} live={startedHere} />
           <div className="mt-5 space-y-3">
             {rounds.map((req, r) => (
               <div key={r} className="glass-card rounded-2xl p-3">
@@ -137,6 +139,57 @@ export default function TripleChallenge() {
             </div>
           )}
         </motion.div>
+      )}
+    </div>
+  )
+}
+
+const ROUND_COLOR = ['bg-red-500', 'bg-orange-500', 'bg-yellow-400', 'bg-emerald-400']
+const SLAM_AT = 0.95 // seconds until the three cards crash together
+
+/** Finale: the three rounds fly in from three sides, crash together and become the score. */
+function Slam({ points, score }) {
+  const [hit, setHit] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => {
+      thud()
+      buzz(50)
+      setHit(true)
+    }, SLAM_AT * 1000)
+    return () => clearTimeout(t)
+  }, [])
+  const from = [
+    { x: -170, y: 0, r: -25 },
+    { x: 0, y: -120, r: 10 },
+    { x: 170, y: 0, r: 25 },
+  ]
+  const level = score === 9 ? 'perfect' : score >= 6 ? 'good' : score >= 3 ? 'small' : null
+  return (
+    <div className="relative flex h-24 items-center justify-center">
+      {points.map((p, i) => (
+        <motion.span
+          key={i}
+          className={`absolute grid size-14 place-items-center rounded-xl font-display text-xl font-extrabold text-ink-950 shadow-lg ${ROUND_COLOR[p]}`}
+          initial={{ x: from[i].x, y: from[i].y, rotate: from[i].r, opacity: 0 }}
+          animate={{ x: [from[i].x, 0, 0], y: [from[i].y, 0, 0], rotate: [from[i].r, 0, 0], opacity: [0, 1, 0], scale: [1, 1, 0.3] }}
+          transition={{ duration: SLAM_AT + 0.15, times: [0, 0.82, 1], delay: 0, ease: 'easeIn' }}
+        >
+          {p}/3
+        </motion.span>
+      ))}
+      {hit && (
+        <>
+          <motion.span
+            className="absolute size-24 rounded-full border-4 border-amber-glow"
+            initial={{ scale: 0.3, opacity: 1 }}
+            animate={{ scale: 2.6, opacity: 0 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+          />
+          <motion.div initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 14 }}>
+            <Score score={<CountUp to={score} duration={0.5} />} />
+          </motion.div>
+          <Celebration level={level} />
+        </>
       )}
     </div>
   )

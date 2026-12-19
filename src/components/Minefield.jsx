@@ -6,7 +6,7 @@ import { Crest, Flag } from './Visuals'
 import players from '../data/players.json'
 import answerExtra from '../data/answer_extra.json'
 import { normalizeSearch } from '../lib/textNormalize'
-import Confetti from './Confetti'
+import Celebration from './Celebration'
 import ShareResult from './ShareResult'
 import EloResult from './EloResult'
 import { eloMinefield } from '../lib/elo'
@@ -80,6 +80,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
   const [bombsHit, setBombsHit] = useState(0)
   const [shake, setShake] = useState(false)
   const [status, setStatus] = useState('playing') // playing | won | lost
+  const [justFinished, setJustFinished] = useState(false) // finished in this visit (not opened again later): celebrate
   const [submitted, setSubmitted] = useState(false)
   const [safeAtEnd, setSafeAtEnd] = useState(null) // safe tiles found by the player (at the end all tiles are turned over)
 
@@ -109,12 +110,14 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
           setRevealed(saved.revealed)
           setBombsHit(saved.bombsHit)
           setStatus(saved.status)
+          setJustFinished(false)
           setSubmitted(saved.submitted)
           setSafeAtEnd(saved.safeAtEnd ?? null)
         } else {
           setRevealed({})
           setBombsHit(0)
           setStatus('playing')
+          setJustFinished(false)
           setSubmitted(false)
           setSafeAtEnd(null)
         }
@@ -131,6 +134,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
           setRevealed(Object.fromEntries(data.tiles.map((_, i) => [i, true])))
           setBombsHit(attempt.bombs_hit)
           setStatus(attempt.completed ? 'won' : 'lost')
+          setJustFinished(false)
           setSubmitted(true)
           setSafeAtEnd(attempt.safe_found)
         }
@@ -155,6 +159,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
     setBombsHit(0)
     setShake(false)
     setStatus('playing')
+    setJustFinished(false)
     setSubmitted(false)
     setSafeAtEnd(null)
   }
@@ -163,6 +168,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
 
   async function finish(nextStatus, finalBombs) {
     setStatus(nextStatus)
+    setJustFinished(true)
     setSafeAtEnd(nextStatus === 'won' ? 10 : safeRevealedCount)
     if (!submitted) {
       setSubmitted(true)
@@ -233,7 +239,9 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
 
 
       <motion.div animate={shake ? { x: [0, -12, 11, -9, 8, -5, 4, 0] } : { x: 0 }} transition={{ duration: 0.55, ease: 'easeInOut' }}>
-        {status === 'won' && <Confetti />}
+        {justFinished && (
+          <Celebration level={status === 'won' ? (bombsHit === 0 ? 'perfect' : 'good') : (safeAtEnd ?? 0) >= 6 ? 'small' : null} />
+        )}
 
         <div className="mb-4 text-center">
           <p className="text-xs uppercase tracking-wide text-orange-glow font-semibold">
@@ -279,10 +287,11 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" style={{ perspective: 1000 }}>
-          {tiles.map((tile) => (
+          {tiles.map((tile, i) => (
             <MinefieldTile
               key={tile.tileId}
               tile={tile}
+              wave={justFinished && status === 'won' ? i : null}
               isRevealed={!!revealed[tile.tileId]}
               justHit={tile.tileId === justHitTileId}
               disabled={status !== 'playing'}
@@ -302,7 +311,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
             <h3 className="font-display text-2xl font-bold text-white">
               {status === 'won' ? 'You cleared the minefield!' : `Boom - you hit ${MAX_BOMBS} mines.`}
             </h3>
-            {isRankedRun && <EloResult delta={eloMinefield(bombsHit, safeAtEnd ?? 0, status === 'won')} />}
+            {isRankedRun && <EloResult delta={eloMinefield(bombsHit, safeAtEnd ?? 0, status === 'won')} live={justFinished} />}
             <div className="mt-4 flex justify-center gap-3">
               {!isRankedRun && (
                 <button
@@ -334,7 +343,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
   )
 }
 
-function MinefieldTile({ tile, isRevealed, justHit, disabled, onClick }) {
+function MinefieldTile({ tile, isRevealed, justHit, disabled, onClick, wave = null }) {
   const faceClass =
     'absolute inset-0 flex h-full w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm [backface-visibility:hidden]'
   const info = PLAYER_INFO.get(normalizeSearch(tile.name))
@@ -345,8 +354,20 @@ function MinefieldTile({ tile, isRevealed, justHit, disabled, onClick }) {
     </span>
   )
 
+  const celebrating = wave !== null
+  const waveDelay = celebrating ? 0.65 + (Math.floor(wave / 4) + (wave % 4)) * 0.09 : 0
   return (
-    <div className="relative h-16">
+    <motion.div
+      className="relative h-16 rounded-lg"
+      animate={
+        celebrating
+          ? tile.meets_criteria
+            ? { scale: [1, 1.08, 1], boxShadow: ['0 0 0 rgba(52,211,153,0)', '0 0 20px rgba(52,211,153,0.75)', '0 0 0 rgba(52,211,153,0)'] }
+            : { scale: [1, 0.9, 1], opacity: [1, 1, 0.55] }
+          : {}
+      }
+      transition={{ delay: waveDelay, duration: 0.5 }}
+    >
       <motion.div
         className="relative h-full w-full [transform-style:preserve-3d]"
         animate={{ rotateY: isRevealed ? 180 : 0 }}
@@ -388,19 +409,22 @@ function MinefieldTile({ tile, isRevealed, justHit, disabled, onClick }) {
       </motion.div>
 
       {justHit && isRevealed && <BombBurst />}
-    </div>
+      {celebrating && !tile.meets_criteria && <BombBurst delay={waveDelay} colors={['#f5b942', '#34d399', '#f7f0ea']} />}
+    </motion.div>
   )
 }
 
-function BombBurst() {
+/** A bomb going off. With `colors` (cleared minefield): a harmless gold firework instead. */
+function BombBurst({ delay = 0, colors }) {
+  const firework = !!colors
   const [particles] = useState(() =>
-    Array.from({ length: 12 }, (_, i) => ({
+    Array.from({ length: firework ? 18 : 12 }, (_, i, all) => ({
       id: i,
-      angle: (i / 12) * 360 + Math.random() * 15,
-      distance: 26 + Math.random() * 22,
-      delay: Math.random() * 0.05,
+      angle: (i / all.length) * 360 + Math.random() * 15,
+      distance: (firework ? 34 : 26) + Math.random() * 22,
+      delay: delay + Math.random() * 0.05,
       size: 3 + Math.random() * 4,
-      color: i % 2 === 0 ? '#ef4444' : '#fb7a24',
+      color: firework ? colors[i % colors.length] : i % 2 === 0 ? '#ef4444' : '#fb7a24',
     })),
   )
 
@@ -409,8 +433,8 @@ function BombBurst() {
       <motion.span
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: [0, 1.6, 1.1], opacity: [0, 1, 0] }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="absolute text-red-500"
+        transition={{ duration: 0.5, delay, ease: 'easeOut' }}
+        className={`absolute ${firework ? 'text-amber-glow' : 'text-red-500'}`}
       >
         <Bomb weight="fill" size={32} />
       </motion.span>

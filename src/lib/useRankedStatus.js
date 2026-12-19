@@ -12,6 +12,13 @@ const GAMES = {
   minefield: (date) => getMyRankedMinefieldAttempt(date).then((a) => !!a),
 }
 
+/** { guess_the_player: true/false, ... } for today. */
+export async function getPlayedToday(userId) {
+  const today = todayCET()
+  const entries = await Promise.all(Object.entries(GAMES).map(async ([game, played]) => [game, await played(today, userId)]))
+  return Object.fromEntries(entries)
+}
+
 /**
  * For the signed-in user: per ranked daily game whether today's challenge was already played.
  * Returns { guess_the_player: { playedToday }, ... }, or null while loading / for guests / on errors (the cards then show no status).

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Check, X } from '@phosphor-icons/react'
+import { Check, User, X } from '@phosphor-icons/react'
 import data from '../data/guess_player.json'
 import pool from '../data/triple.json'
 import { GUESS_ROUNDS, dayNumber, guessPlayersFor, loadSaved, save, todayKey } from '../lib/dailySeries'
@@ -11,6 +11,7 @@ import NameInput from './NameInput'
 import ShareResult from './ShareResult'
 import Confetti from './Confetti'
 import EloResult from './EloResult'
+import Celebration, { CountUp, ScrollToTop } from './Celebration'
 
 const byName = new Map(data.players.map((p) => [p.name, p]))
 const NAMES = [...new Set([...pool.players.map((p) => p[0]), ...data.players.map((p) => p.name)])]
@@ -29,6 +30,7 @@ export default function GuessPlayer() {
   const storeKey = `topbin:guess-player:v2:${date}`
   const [guesses, setGuesses] = useState(() => loadSaved(storeKey)?.guesses ?? [[], [], []])
   const [shown, setShown] = useState(() => loadSaved(storeKey)?.shown ?? 0)
+  const [startedHere] = useState(() => (loadSaved(storeKey)?.shown ?? 0) < GUESS_ROUNDS) // finished during this visit: celebrate
 
   useEffect(() => {
     save(storeKey, { guesses, shown })
@@ -68,25 +70,23 @@ export default function GuessPlayer() {
         <div className="text-center">
           <Score score={earlier} />
           <p className="mt-1 text-white/70">You already played today's challenge.</p>
-          <EloResult delta={eloGuess(earlier, earlierRounds)} />
+          <EloResult delta={eloGuess(earlier, earlierRounds)} live={false} />
           <p className="mt-3 text-sm text-white/40">Three new players tomorrow.</p>
         </div>
       ) : finished ? (
         <div className="text-center">
-          {score >= 9 && <Confetti />}
-          <Score score={score} />
-          <p className="mt-1 text-white/70">{score === MAX_SCORE ? 'Perfect. Are you a scout?' : score >= 8 ? 'Serious ball knowledge.' : score >= 4 ? 'Not bad at all.' : 'Tough one today.'}</p>
-          <EloResult delta={eloGuess(score, roundPoints)} />
-          <ul className="mt-5 space-y-2 text-left">
+          {startedHere && <ScrollToTop />}
+          {startedHere && <DelayedCelebration level={score === MAX_SCORE ? 'perfect' : score >= 8 ? 'good' : score >= 1 ? 'small' : null} delay={1900} />}
+          <div className="grid grid-cols-3 gap-2" style={{ perspective: 900 }}>
             {names.map((n, r) => (
-              <li key={n} className="glass-card flex items-center gap-3 rounded-2xl px-4 py-3">
-                <Flag nation={byName.get(n).nat} className="h-6 w-9" />
-                <Crest club={byName.get(n).clubs.at(-1)} className="h-8 w-8" fallback />
-                <span className="font-semibold text-white">{n}</span>
-                <span className={`ml-auto font-display text-2xl font-bold ${points(r) ? 'text-emerald-400' : 'text-red-400'}`}>+{points(r)}</span>
-              </li>
+              <RevealCard key={n} player={byName.get(n)} points={points(r)} delay={startedHere ? 0.25 + r * 0.45 : 0} />
             ))}
-          </ul>
+          </div>
+          <div className="mt-4">
+            <Score score={startedHere ? <CountUp to={score} delay={1.6} duration={0.7} /> : score} />
+          </div>
+          <p className="mt-1 text-white/70">{score === MAX_SCORE ? 'Perfect. Are you a scout?' : score >= 8 ? 'Serious ball knowledge.' : score >= 4 ? 'Not bad at all.' : 'Tough one today.'}</p>
+          <EloResult delta={eloGuess(score, roundPoints)} live={startedHere} />
           <div className="mt-5 flex justify-center">
             <ShareResult gameName={`Guess the Player #${number}`} lines={[`${squares} ${score}/${MAX_SCORE}`]} url={`${window.location.origin}/game/guess-the-player`} />
           </div>
@@ -190,6 +190,48 @@ function Round({ player, round, guesses, over, points, score, onGuess, onNext })
         </div>
       )}
     </motion.div>
+  )
+}
+
+/** Celebration that starts after the cards have turned. */
+function DelayedCelebration({ level, delay }) {
+  const [go, setGo] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setGo(true), delay)
+    return () => clearTimeout(t)
+  }, [delay])
+  return go ? <Celebration level={level} /> : null
+}
+
+/** A mystery card that turns over and shows the player (finale of the day). */
+function RevealCard({ player, points, delay }) {
+  const solved = points > 0
+  const face = 'absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-2xl border p-2 [backface-visibility:hidden]'
+  return (
+    <div className="relative h-36">
+      <motion.div
+        className="relative h-full w-full [transform-style:preserve-3d]"
+        initial={{ rotateY: delay ? 0 : 180 }}
+        animate={{ rotateY: 180 }}
+        transition={{ delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className={`${face} border-white/10 bg-gradient-to-br from-amber-900/40 to-ink-950`}>
+          <User weight="fill" size={56} className="text-white/15 blur-[1px]" />
+          <span className="font-display text-3xl font-extrabold text-white/70">?</span>
+        </div>
+        <div
+          className={`${face} ${solved ? 'border-amber-glow/70 bg-amber-glow/10 shadow-[0_0_22px_rgba(245,185,66,0.35)]' : 'border-red-500/50 bg-red-500/10'}`}
+          style={{ transform: 'rotateY(180deg)' }}
+        >
+          <div className="flex items-center gap-1.5">
+            <Flag nation={player.nat} className="h-4 w-6" />
+            <Crest club={player.clubs.at(-1)} className="h-6 w-6" fallback />
+          </div>
+          <span className="text-center text-xs font-semibold leading-tight text-white">{player.name}</span>
+          <span className={`font-display text-2xl font-extrabold ${solved ? 'text-amber-glow' : 'text-red-400'}`}>{solved ? `+${points}` : <X weight="bold" />}</span>
+        </div>
+      </motion.div>
+    </div>
   )
 }
 

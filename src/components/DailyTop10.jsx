@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Heart, HeartBreak } from '@phosphor-icons/react'
-import Confetti from './Confetti'
+import Celebration, { Stamp } from './Celebration'
 import ShareResult from './ShareResult'
 import EloResult from './EloResult'
 import { eloTop10 } from '../lib/elo'
@@ -96,6 +96,7 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
   const [lives, setLives] = useState(START_LIVES)
   const [shakeInput, setShakeInput] = useState(false)
   const [status, setStatus] = useState('playing') // playing | won | lost
+  const [justFinished, setJustFinished] = useState(false) // finished in this visit (not opened again later): celebrate
   const [submitted, setSubmitted] = useState(false)
   const [scanningRank, setScanningRank] = useState(null)
   const [dbFoundCount, setDbFoundCount] = useState(null)
@@ -134,11 +135,13 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
           setFound(saved.found)
           setLives(saved.lives)
           setStatus(saved.status)
+          setJustFinished(false)
           setSubmitted(saved.submitted)
         } else {
           setFound({})
           setLives(START_LIVES)
           setStatus('playing')
+          setJustFinished(false)
           setSubmitted(false)
         }
       }
@@ -152,6 +155,7 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
         if (cancelled) return
         if (attempt && !loadRound(data.date)) {
           setStatus(attempt.completed ? 'won' : 'lost')
+          setJustFinished(false)
           setLives(attempt.lives_remaining)
           setSubmitted(true)
           setDbFoundCount(attempt.found_count)
@@ -193,6 +197,7 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
     setLives(START_LIVES)
     setShakeInput(false)
     setStatus('playing')
+    setJustFinished(false)
     setSubmitted(false)
     setScanningRank(null)
   }
@@ -201,6 +206,7 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
 
   async function finish(nextStatus, foundMap, livesLeft) {
     setStatus(nextStatus)
+    setJustFinished(true)
     if (!submitted) {
       setSubmitted(true)
       try {
@@ -319,7 +325,9 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
         </div>
       )}
 
-      {status === 'won' && <Confetti />}
+      {justFinished && (
+        <Celebration level={status === 'won' ? (lives === START_LIVES ? 'perfect' : 'good') : Object.keys(found).length >= 5 ? 'small' : null} />
+      )}
 
       <div className="mb-4 text-center">
         <p className="text-xs uppercase tracking-wide font-semibold text-orange-glow">
@@ -338,21 +346,31 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 mb-5">
+      <div className="relative grid grid-cols-2 gap-2 mb-5" style={{ perspective: 900 }}>
+        {justFinished && (
+          <Stamp delay={1.1} tone={status === 'won' ? 'gold' : 'grey'}>
+            {Object.keys(found).length}/10
+          </Stamp>
+        )}
         {Array.from({ length: 10 }, (_, i) => i + 1).map((rank) => {
           const isFound = !!found[rank]
           const isScanningHere = scanningRank === rank
+          const finale = justFinished && status !== 'playing'
           return (
             <motion.div
               key={rank}
               animate={
-                isFound
-                  ? { scale: [0.85, 1.08, 1] }
-                  : isScanningHere
-                    ? { scale: [1, 1.1, 1] }
-                    : { scale: 1 }
+                finale
+                  ? isFound
+                    ? { scale: [1, 1.1, 1], boxShadow: ['0 0 0 rgba(245,185,66,0)', '0 0 22px rgba(245,185,66,0.7)', '0 0 0 rgba(245,185,66,0)'] }
+                    : { rotateX: [90, 0], opacity: [0, 1] }
+                  : isFound
+                    ? { scale: [0.85, 1.08, 1] }
+                    : isScanningHere
+                      ? { scale: [1, 1.1, 1] }
+                      : { scale: 1 }
               }
-              transition={{ duration: isFound ? 0.45 : SCAN_STEP_MS / 1000, ease: 'easeOut' }}
+              transition={finale ? { delay: 0.15 + rank * 0.08, duration: 0.45, ease: 'easeOut' } : { duration: isFound ? 0.45 : SCAN_STEP_MS / 1000, ease: 'easeOut' }}
               className={`rounded-lg border px-3 py-2 text-sm flex items-center gap-2 transition-colors duration-150 ${
                 isFound
                   ? 'border-orange-glow bg-orange-glow/15 text-white'
@@ -409,7 +427,7 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
           <h3 className="font-display text-2xl font-bold text-white">
             {status === 'won' ? 'You found all 10!' : `You found ${foundCount} of 10`}
           </h3>
-          {isRankedRun && <EloResult delta={eloTop10(foundCount, lives, status === 'won')} />}
+          {isRankedRun && <EloResult delta={eloTop10(foundCount, lives, status === 'won')} live={justFinished} />}
           <div className="mt-4 flex justify-center gap-3">
             {!isRankedRun && (
               <button
