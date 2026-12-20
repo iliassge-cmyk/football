@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUp, Bomb, ChartLineUp, Target, TrendDown, TrendUp, Trophy, X } from '@phosphor-icons/react'
+import { ArrowRight, ArrowUp, Bomb, ChartLineUp, Target, TrendDown, TrendUp, Trophy, UsersThree, X } from '@phosphor-icons/react'
 import { useAuth } from '../lib/AuthContext'
 import { getEloTable } from '../lib/elo'
 import { todayCET } from '../lib/challengeApi'
@@ -107,16 +107,73 @@ export default function EloResult({ delta, live = true }) {
     {/* account made in the background: pick a name, later save it with Google */}
     <NameCard />
     <SaveAccountCard />
+    <NextGame />
     </>
   )
 }
 
 const DAILY = [
-  { key: 'guess_the_player', name: 'Guess the Player', icon: ChartLineUp },
-  { key: 'triple_challenge', name: 'Triple Challenge', icon: Target },
-  { key: 'daily_top10', name: 'Daily Top 10', icon: Trophy },
-  { key: 'minefield', name: 'Minefield', icon: Bomb },
+  { key: 'guess_the_player', name: 'Guess the Player', icon: ChartLineUp, to: '/game/guess-the-player' },
+  { key: 'triple_challenge', name: 'Triple Challenge', icon: Target, to: '/game/triple-challenge' },
+  { key: 'daily_top10', name: 'Daily Top 10', icon: Trophy, to: '/game/daily-top10' },
+  { key: 'minefield', name: 'Minefield', icon: Bomb, to: '/game/minefield' },
 ]
+
+/**
+ * "Next: Daily Top 10 →" under a finished daily game (2026-12-20): straight on to the next daily game not played yet
+ * today, in the home page's order. All four done: on to the games for friends.
+ */
+function NextGame() {
+  const { user } = useAuth()
+  const { pathname } = useLocation()
+  const [played, setPlayed] = useState(null)
+  const current = DAILY.findIndex((g) => pathname.startsWith(g.to))
+
+  useEffect(() => {
+    let cancelled = false
+    if (!user) {
+      setPlayed({})
+      return undefined
+    }
+    // a short wait, so the result that was just sent is already counted
+    const t = setTimeout(() => {
+      getPlayedToday(user.id)
+        .then((p) => !cancelled && setPlayed(p))
+        .catch(() => !cancelled && setPlayed({}))
+    }, 1200)
+    return () => {
+      cancelled = true
+      clearTimeout(t)
+    }
+  }, [user])
+
+  if (!played) return <div className="mt-5 h-14" />
+  const others = current < 0 ? DAILY : [...DAILY.slice(current + 1), ...DAILY.slice(0, current)]
+  const next = others.find((g) => !played[g.key])
+
+  const cls = 'mx-auto mt-5 flex max-w-xs items-center justify-center gap-2 rounded-2xl px-5 py-4 font-display text-lg font-extrabold transition'
+  if (!next) {
+    return (
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+        <Link to="/#friends" className={`${cls} border border-orange-glow/50 bg-orange-glow/10 text-orange-glow hover:bg-orange-glow/20`}>
+          <UsersThree weight="fill" size={22} />
+          All done · Play with friends
+          <ArrowRight weight="bold" size={20} />
+        </Link>
+      </motion.div>
+    )
+  }
+  const Icon = next.icon
+  return (
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+      <Link to={next.to} className={`${cls} bg-orange-glow text-ink-950 shadow-lg shadow-orange-glow/20 hover:brightness-110`}>
+        <Icon weight="fill" size={22} />
+        Next: {next.name}
+        <ArrowRight weight="bold" size={20} />
+      </Link>
+    </motion.div>
+  )
+}
 
 function untilTomorrow() {
   const [h, m] = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).split(':').map(Number)

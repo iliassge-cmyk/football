@@ -5,6 +5,8 @@ import { GuessArt, MinefieldArt, TopTenArt, TripleArt } from '../components/Home
 import { BiddingArt, BingoArt, HigherLowerArt, ImposterArt, NumberArt, YearArt } from '../components/CardArt'
 import EloBanner from '../components/EloBanner'
 import HomeHero from '../components/HomeHero'
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useRankedStatus } from '../lib/useRankedStatus'
 
 const TODAY_GAMES = [
@@ -62,9 +64,9 @@ const CLASSIC_GAMES = [
   { to: '/game/guess-the-year', art: <YearArt />, name: 'Guess the Year', tagline: 'When did this match happen?', icon: <CalendarBlank weight="fill" size={32} /> },
 ]
 
-function GameSection({ title, description, games, trailing, statusByGame, columns = 'lg:grid-cols-3' }) {
+function GameSection({ id, title, description, games, trailing, statusByGame, columns = 'lg:grid-cols-3' }) {
   return (
-    <section className="mb-10">
+    <section id={id} className="mb-10 scroll-mt-20">
       <div className="mb-4">
         <h2 className="font-display text-xl font-bold text-white">{title}</h2>
         <p className="text-sm text-white/50">{description}</p>
@@ -81,6 +83,13 @@ function GameSection({ title, description, games, trailing, statusByGame, column
 
 export default function Home() {
   const rankedStatus = useRankedStatus() // null for guests / while loading: the cards then show no status
+  const { hash } = useLocation()
+  // "/#friends" (after all daily games): scroll to that section once the page has rendered
+  useEffect(() => {
+    if (!hash) return undefined
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 150)
+    return () => clearTimeout(t)
+  }, [hash])
   const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
   return (
     <div>
@@ -90,7 +99,7 @@ export default function Home() {
 
       <GameSection title="Today" description={today} games={TODAY_GAMES} statusByGame={rankedStatus} columns="lg:grid-cols-4" />
 
-      <GameSection title="Play with friends" description="Pass the phone around. No leaderboard, just bragging rights." games={MULTIPLAYER_GAMES} />
+      <GameSection id="friends" title="Play with friends" description="Pass the phone around. No leaderboard, just bragging rights." games={MULTIPLAYER_GAMES} />
 
       <GameSection title="Play endlessly" description="As often as you like." games={CLASSIC_GAMES} trailing={<ComingSoonTile />} />
     </div>
