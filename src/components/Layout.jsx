@@ -26,7 +26,7 @@ const NAV_ITEMS = [
 ]
 
 export default function Layout() {
-  const { user, profile } = useAuth()
+  const { user, profile, isAnonymous } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
   usePageTitle()
@@ -59,12 +59,19 @@ export default function Layout() {
                 <span className="hidden sm:inline text-sm text-white/60">
                   {profile?.username ?? '…'}
                 </span>
-                <button
-                  onClick={() => signOut()}
-                  className="hidden sm:inline-block px-3 py-2 rounded-lg text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition-colors"
-                >
-                  Log Out
-                </button>
+                {/* an account made in the background has nothing to log out of (it would be lost); offer Log In instead */}
+                {isAnonymous ? (
+                  <Link to="/login" className="hidden sm:inline-block px-3 py-2 rounded-lg text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition-colors">
+                    Log In
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => signOut()}
+                    className="hidden sm:inline-block px-3 py-2 rounded-lg text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+                  >
+                    Log Out
+                  </button>
+                )}
               </>
             ) : (
               <>
@@ -101,12 +108,18 @@ export default function Layout() {
             {user ? (
               <>
                 <p className="px-3 py-1 text-xs text-white/40">{profile?.username ?? '…'}</p>
-                <button
-                  onClick={() => signOut()}
-                  className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition-colors"
-                >
-                  Log Out
-                </button>
+                {isAnonymous ? (
+                  <Link to="/login" className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition-colors">
+                    Log In
+                  </Link>
+                ) : (
+                  <button
+                    onClick={() => signOut()}
+                    className="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+                  >
+                    Log Out
+                  </button>
+                )}
               </>
             ) : (
               <div className="flex gap-2 px-1">

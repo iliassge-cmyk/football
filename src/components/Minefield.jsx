@@ -11,7 +11,7 @@ import ShareResult from './ShareResult'
 import EloResult from './EloResult'
 import { eloMinefield } from '../lib/elo'
 import DayPicker from './DayPicker'
-import { useAuth } from '../lib/AuthContext'
+import { useAuth, useAutoAccount } from '../lib/AuthContext'
 import {
   getTodayMinefield,
   getMinefieldForDate,
@@ -68,6 +68,7 @@ function shuffledTiles(challenge) {
 export default function Minefield({ mode }) {
   const { date: dateParam } = useParams()
   const { user } = useAuth()
+  useAutoAccount(mode === 'today') // ranked day: an account in the background, so the result counts
   return <MinefieldRunner mode={mode} date={mode === 'date' ? dateParam : null} isSignedIn={!!user} />
 }
 
@@ -327,6 +328,12 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
                   challenge.title,
                   status === 'won' ? `Cleared with ${bombsHit}/${MAX_BOMBS} bombs hit` : `Hit ${MAX_BOMBS} bombs (${safeAtEnd ?? 0}/10 safe found)`,
                 ]}
+                card={{
+                  title: challenge.title,
+                  score: status === 'won' ? 10 : safeAtEnd ?? 0,
+                  max: 10,
+                  label: status === 'won' ? (bombsHit ? `Cleared · ${bombsHit} ${bombsHit === 1 ? 'mine' : 'mines'} hit` : 'Cleared without a single mine') : 'safe picks before the 4th mine',
+                }}
               />
             </div>
             {isRankedRun ? (

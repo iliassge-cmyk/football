@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from './supabaseClient'
+import { signInAnonymously } from './auth'
 
-const AuthContext = createContext({ user: null, profile: null, loading: true, refreshProfile: async () => {} })
+const AuthContext = createContext({ user: null, profile: null, loading: true, isAnonymous: false, refreshProfile: async () => {}, ensureAccount: async () => null })
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
@@ -50,10 +51,31 @@ export function AuthProvider({ children }) {
     user,
     profile,
     loading,
+    // an account made in the background (no email yet); it can be saved with Google later
+    isAnonymous: !!user?.is_anonymous,
     refreshProfile: () => (user ? loadProfile(user.id) : Promise.resolve()),
+    ensureAccount,
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+}
+
+// one anonymous sign-in at a time, even if several games ask at once
+let pendingAccount = null
+async function ensureAccount() {
+  if (!supabase) return null
+  const { data } = await supabase.auth.getSession()
+  if (data.session?.user) return data.session.user
+  pendingAccount ??= signInAnonymously().finally(() => (pendingAccount = null))
+  return pendingAccount
+}
+
+/** Ranked games call this: a visitor without an account gets an anonymous one, so the result counts in the leaderboard. */
+export function useAutoAccount(active = true) {
+  const { loading, user } = useContext(AuthContext)
+  useEffect(() => {
+    if (active && !loading && !user) ensureAccount()
+  }, [active, loading, user])
 }
 
 export function useAuth() {

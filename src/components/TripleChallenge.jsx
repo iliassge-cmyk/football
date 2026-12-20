@@ -1,3 +1,4 @@
+import { useAutoAccount } from '../lib/AuthContext'
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, X } from '@phosphor-icons/react'
@@ -28,6 +29,7 @@ function pointsFor(name, req) {
 }
 
 export default function TripleChallenge() {
+  useAutoAccount() // ranked every day: an account in the background, so the result counts
   const today = todayKey()
   const date = data.days[today] ? today : today < DATES[0] ? DATES[0] : DATES.at(-1)
   const number = DATES.indexOf(date) + 1
@@ -95,7 +97,7 @@ export default function TripleChallenge() {
             ))}
           </div>
           <div className="mt-5 flex justify-center">
-            <ShareResult gameName={`Triple Challenge #${number}`} lines={[`${squares} ${score}/9`]} url={`${window.location.origin}/game/triple-challenge`} />
+            <ShareResult gameName={`Triple Challenge #${number}`} lines={[`${squares} ${score}/9`]} card={{ title: 'Three rounds, one try each', score, max: 9, label: 'points' }} url={`${window.location.origin}/game/triple-challenge`} />
           </div>
           <p className="mt-3 text-sm text-white/40">Three new rounds tomorrow.</p>
         </div>

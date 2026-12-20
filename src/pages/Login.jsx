@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom'
 import { resendConfirmation, signIn } from '../lib/auth'
 import { useNoIndex } from '../lib/useNoIndex'
 import AuthShell, { Field, Notice, SubmitButton, friendlyAuthError } from '../components/AuthShell'
+import { GoogleButton, OrDivider } from '../components/AccountPrompt'
 
 export default function Login() {
   useNoIndex()
@@ -53,6 +54,8 @@ export default function Login() {
         </>
       }
     >
+      <GoogleButton />
+      <OrDivider />
       <form onSubmit={handleSubmit} className="space-y-4">
         <Field label="Email" type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
         <Field

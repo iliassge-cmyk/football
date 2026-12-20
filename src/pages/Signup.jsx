@@ -5,6 +5,7 @@ import { resendConfirmation, signUp } from '../lib/auth'
 import { containsProfanity } from '../lib/profanity'
 import { useNoIndex } from '../lib/useNoIndex'
 import AuthShell, { Field, Notice, SubmitButton, friendlyAuthError } from '../components/AuthShell'
+import { GoogleButton, OrDivider } from '../components/AccountPrompt'
 
 const USERNAME_RE = /^[a-zA-Z0-9_]{3,20}$/
 
@@ -99,6 +100,8 @@ export default function Signup() {
         </>
       }
     >
+      <GoogleButton />
+      <OrDivider />
       <form onSubmit={handleSubmit} className="space-y-4">
         <Field
           label="Username"

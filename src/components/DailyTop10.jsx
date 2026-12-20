@@ -7,7 +7,7 @@ import ShareResult from './ShareResult'
 import EloResult from './EloResult'
 import { eloTop10 } from '../lib/elo'
 import DayPicker from './DayPicker'
-import { useAuth } from '../lib/AuthContext'
+import { useAuth, useAutoAccount } from '../lib/AuthContext'
 import {
   getTodayChallenge,
   getChallengeForDate,
@@ -85,6 +85,7 @@ function saveRound(date, round) {
 export default function DailyTop10({ mode }) {
   const { date: dateParam } = useParams()
   const { user } = useAuth()
+  useAutoAccount(mode === 'today') // ranked day: an account in the background, so the result counts
   return <ChallengeRunner mode={mode} date={mode === 'date' ? dateParam : null} isSignedIn={!!user} />
 }
 
@@ -449,7 +450,11 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
                 Play Again
               </button>
             )}
-            <ShareResult gameName="Daily Top 10" lines={[challenge.title, status === 'won' ? `Found 10/10 with ${lives} ❤️ left` : `Found ${foundCount}/10`]} />
+            <ShareResult
+              gameName="Daily Top 10"
+              lines={[challenge.title, status === 'won' ? `Found 10/10 with ${lives} ❤️ left` : `Found ${foundCount}/10`]}
+              card={{ title: challenge.title, score: foundCount, max: 10, label: status === 'won' ? `All found · ${lives} ${lives === 1 ? 'life' : 'lives'} left` : 'answers found' }}
+            />
           </div>
           {isRankedRun ? (
             <p className="mt-4 text-sm text-white/40">Come back tomorrow for a new category.</p>

@@ -1,3 +1,4 @@
+import { useAutoAccount } from '../lib/AuthContext'
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, User, X } from '@phosphor-icons/react'
@@ -24,6 +25,7 @@ const money = (v) => (v >= 1e6 ? `€${(v / 1e6).toFixed(v >= 1e8 ? 0 : 1).repla
 const yearOf = (day) => new Date(day * 864e5).getUTCFullYear()
 
 export default function GuessPlayer() {
+  useAutoAccount() // ranked every day: an account in the background, so the result counts
   const date = todayKey()
   const number = dayNumber(data.start, date) + 1
   const names = guessPlayersFor(data, date)
@@ -88,7 +90,7 @@ export default function GuessPlayer() {
           <p className="mt-1 text-white/70">{score === MAX_SCORE ? 'Perfect. Are you a scout?' : score >= 8 ? 'Serious ball knowledge.' : score >= 4 ? 'Not bad at all.' : 'Tough one today.'}</p>
           <EloResult delta={eloGuess(score, roundPoints)} live={startedHere} />
           <div className="mt-5 flex justify-center">
-            <ShareResult gameName={`Guess the Player #${number}`} lines={[`${squares} ${score}/${MAX_SCORE}`]} url={`${window.location.origin}/game/guess-the-player`} />
+            <ShareResult gameName={`Guess the Player #${number}`} lines={[`${squares} ${score}/${MAX_SCORE}`]} card={{ title: 'Three players, four hints each', score, max: MAX_SCORE, label: 'points' }} url={`${window.location.origin}/game/guess-the-player`} />
           </div>
           <p className="mt-3 text-sm text-white/40">Three new players tomorrow.</p>
         </div>

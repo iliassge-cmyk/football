@@ -9,6 +9,7 @@ import { todayCET } from '../lib/challengeApi'
 import { getPlayedToday } from '../lib/useRankedStatus'
 import { step } from '../lib/celebrate'
 import Celebration, { CountUp } from './Celebration'
+import { NameCard, SaveAccountCard } from './AccountPrompt'
 
 /**
  * What a finished ranked challenge is worth (2026-12-20): "+34 ELO" counts up, then the new monthly rating, the jump in the table
@@ -38,6 +39,7 @@ export default function EloResult({ delta, live = true }) {
   const climbed = me && live && rankBefore > me.rank
 
   return (
+    <>
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -102,6 +104,10 @@ export default function EloResult({ delta, live = true }) {
 
       {user && live && <MatchdaySweep userId={user.id} />}
     </motion.div>
+    {/* account made in the background: pick a name, later save it with Google */}
+    <NameCard />
+    <SaveAccountCard />
+    </>
   )
 }
 

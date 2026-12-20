@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight, Bomb, ChartLineUp, CheckCircle, Key, Lightning, SignOut, Target, Trash, Trophy } from '@phosphor-icons/react'
 import { useAuth } from '../lib/AuthContext'
+import { NameCard, SaveAccountCard } from '../components/AccountPrompt'
 import { isBackendConfigured, supabase } from '../lib/supabaseClient'
 import { getDashboardStats } from '../lib/dashboardStats'
 import { deleteAccount, signOut } from '../lib/auth'
@@ -291,6 +292,7 @@ function MiniStat({ label, value, small }) {
 }
 
 function Account({ username, email, onSignedOut }) {
+  const { isAnonymous } = useAuth()
   const [confirming, setConfirming] = useState(false)
   const [deleting, setDeleting] = useState(false)
   async function handleDelete() {
@@ -309,7 +311,16 @@ function Account({ username, email, onSignedOut }) {
         Signed in as <span className="text-white">{username}</span>
         {email && <span className="text-white/40"> · {email}</span>}
       </p>
+      {isAnonymous && (
+        <>
+          <p className="mt-1 text-xs text-white/40">Made automatically when you played. It lives only in this browser until you save it.</p>
+          <NameCard />
+          <SaveAccountCard always />
+        </>
+      )}
       <div className="mt-4 flex flex-wrap gap-2">
+        {!isAnonymous && (
+        <>
         <Link to="/reset-password" className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/15">
           <Key size={14} weight="bold" /> Change password
         </Link>
@@ -319,6 +330,8 @@ function Account({ username, email, onSignedOut }) {
         >
           <SignOut size={14} weight="bold" /> Log out
         </button>
+        </>
+        )}
         {!confirming && (
           <button
             onClick={() => setConfirming(true)}
