@@ -6854,95 +6854,6 @@
  },
  {
   "date": "2026-12-25",
-  "title": "Players who played for both Newcastle and Manchester City",
-  "criteria_description": null,
-  "tiles": [
-   {
-    "name": "Kevin De Bruyne",
-    "meets_criteria": false,
-    "actual_value": ""
-   },
-   {
-    "name": "Sandro Tonali",
-    "meets_criteria": false,
-    "actual_value": ""
-   },
-   {
-    "name": "Andrew Cole",
-    "meets_criteria": true,
-    "actual_value": "Newcastle & Man City"
-   },
-   {
-    "name": "James Milner",
-    "meets_criteria": true,
-    "actual_value": "Newcastle & Man City"
-   },
-   {
-    "name": "Alan Shearer",
-    "meets_criteria": false,
-    "actual_value": ""
-   },
-   {
-    "name": "Craig Bellamy",
-    "meets_criteria": true,
-    "actual_value": "Newcastle & Man City"
-   },
-   {
-    "name": "Joey Barton",
-    "meets_criteria": true,
-    "actual_value": "Newcastle & Man City"
-   },
-   {
-    "name": "Stephen Ireland",
-    "meets_criteria": true,
-    "actual_value": "Newcastle & Man City"
-   },
-   {
-    "name": "Dietmar Hamann",
-    "meets_criteria": true,
-    "actual_value": "Newcastle & Man City"
-   },
-   {
-    "name": "Steve Howey",
-    "meets_criteria": true,
-    "actual_value": "Newcastle & Man City"
-   },
-   {
-    "name": "Sergio Agüero",
-    "meets_criteria": false,
-    "actual_value": ""
-   },
-   {
-    "name": "Elliot Anderson",
-    "meets_criteria": true,
-    "actual_value": "Newcastle & Man City"
-   },
-   {
-    "name": "Shay Given",
-    "meets_criteria": true,
-    "actual_value": "Newcastle & Man City"
-   },
-   {
-    "name": "Bruno Guimarães",
-    "meets_criteria": false,
-    "actual_value": ""
-   },
-   {
-    "name": "Phil Foden",
-    "meets_criteria": false,
-    "actual_value": ""
-   },
-   {
-    "name": "Sylvain Distin",
-    "meets_criteria": true,
-    "actual_value": "Newcastle & Man City"
-   }
-  ],
-  "source": "Computed from the Transfermarkt club histories in players.json/players_deep.json (senior clubs), for the Boxing Day match",
-  "verified_date": "2026-12-20"
- },
- {
-  "date": "2026-12-26",
   "title": "Forwards with 150+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -7029,6 +6940,95 @@
   ],
   "source": "TopBin player database (players.json)",
   "verified_date": "2026-12-06"
+ },
+ {
+  "date": "2026-12-26",
+  "title": "Players who played for both Newcastle and Manchester City",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Kevin De Bruyne",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Sandro Tonali",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Andrew Cole",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "James Milner",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Alan Shearer",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Craig Bellamy",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Joey Barton",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Stephen Ireland",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Dietmar Hamann",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Steve Howey",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Sergio Agüero",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Elliot Anderson",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Shay Given",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Bruno Guimarães",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Phil Foden",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Sylvain Distin",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   }
+  ],
+  "source": "Computed from the Transfermarkt club histories in players.json/players_deep.json (senior clubs), for the Boxing Day match",
+  "verified_date": "2026-12-20"
  },
  {
   "date": "2026-12-27",

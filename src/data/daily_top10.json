@@ -5925,6 +5925,56 @@
  },
  {
   "date": "2026-12-25",
+  "title": "Liverpool's record signings",
+  "sort_hint": "Sorted by transfer fee, highest to lowest",
+  "entries": [
+   {
+    "rank": 1,
+    "name": "Alexander Isak"
+   },
+   {
+    "rank": 2,
+    "name": "Florian Wirtz"
+   },
+   {
+    "rank": 3,
+    "name": "Bradley Barcola"
+   },
+   {
+    "rank": 4,
+    "name": "Hugo Ekitike"
+   },
+   {
+    "rank": 5,
+    "name": "Darwin Núñez"
+   },
+   {
+    "rank": 6,
+    "name": "Virgil van Dijk"
+   },
+   {
+    "rank": 7,
+    "name": "Alisson Becker"
+   },
+   {
+    "rank": 8,
+    "name": "Dominik Szoboszlai"
+   },
+   {
+    "rank": 9,
+    "name": "Jérémy Jacquet"
+   },
+   {
+    "rank": 10,
+    "name": "Naby Keïta"
+   }
+  ],
+  "source_primary": "Curated trivia review batch, added 2026-09-25",
+  "source_secondary": null,
+  "verified_date": "2026-09-25"
+ },
+ {
+  "date": "2026-12-26",
   "title": "Newcastle vs Man City: most goals + assists this season",
   "sort_hint": "Sorted by goals + assists this season (all competitions), ties by goals",
   "question_type": "player",
@@ -6005,56 +6055,6 @@
   "source_primary": "Verified player data (weekly player files refreshed 2026-12-20, both full squads, season 26/27 all competitions); both clubs played last on 2026-12-19",
   "source_secondary": null,
   "verified_date": "2026-12-20"
- },
- {
-  "date": "2026-12-26",
-  "title": "Liverpool's record signings",
-  "sort_hint": "Sorted by transfer fee, highest to lowest",
-  "entries": [
-   {
-    "rank": 1,
-    "name": "Alexander Isak"
-   },
-   {
-    "rank": 2,
-    "name": "Florian Wirtz"
-   },
-   {
-    "rank": 3,
-    "name": "Bradley Barcola"
-   },
-   {
-    "rank": 4,
-    "name": "Hugo Ekitike"
-   },
-   {
-    "rank": 5,
-    "name": "Darwin Núñez"
-   },
-   {
-    "rank": 6,
-    "name": "Virgil van Dijk"
-   },
-   {
-    "rank": 7,
-    "name": "Alisson Becker"
-   },
-   {
-    "rank": 8,
-    "name": "Dominik Szoboszlai"
-   },
-   {
-    "rank": 9,
-    "name": "Jérémy Jacquet"
-   },
-   {
-    "rank": 10,
-    "name": "Naby Keïta"
-   }
-  ],
-  "source_primary": "Curated trivia review batch, added 2026-09-25",
-  "source_secondary": null,
-  "verified_date": "2026-09-25"
  },
  {
   "date": "2026-12-27",
