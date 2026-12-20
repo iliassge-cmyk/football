@@ -4,28 +4,36 @@ import { todayCET } from './challengeApi'
 import { getMyRankedAttempt, submitDailyAttempt } from './dailyChallenge'
 import { getMyRankedMinefieldAttempt, submitMinefieldAttempt } from './minefieldChallenge'
 import { getMyResult } from './elo'
-import { loadOwnedRound, roundOwner } from './roundStore'
+import { loadOwnedRound, roundOwner, saveOwnedRound } from './roundStore'
 
 // A round this account finished in this browser whose result never reached the server (played as a guest just before
 // the background account was ready): send it now, so it counts and the card does not say "Not played yet".
 function localRound(base, user) {
   const r = loadOwnedRound(base, roundOwner(user), !!user?.is_anonymous)
-  return r && r.status && r.status !== 'playing' ? r : null
+  return r && r.pendingSync && r.status && r.status !== 'playing' ? r : null
+}
+
+function markSent(base, user, r) {
+  saveOwnedRound(base, roundOwner(user), { ...r, pendingSync: false })
 }
 
 async function top10Played(date, user) {
   if (await getMyRankedAttempt(date)) return true
-  const r = localRound(`topbin:daily-top10:${date}`, user)
+  const base = `topbin:daily-top10:${date}`
+  const r = localRound(base, user)
   if (!r) return false
   await submitDailyAttempt({ challengeDate: date, livesRemaining: r.lives, foundCount: Object.keys(r.found ?? {}).length, completed: r.status === 'won' })
+  markSent(base, user, r)
   return true
 }
 
 async function minefieldPlayed(date, user) {
   if (await getMyRankedMinefieldAttempt(date)) return true
-  const r = localRound(`topbin:minefield:${date}`, user)
+  const base = `topbin:minefield:${date}`
+  const r = localRound(base, user)
   if (!r) return false
   await submitMinefieldAttempt({ challengeDate: date, bombsHit: r.bombsHit, safeFound: r.status === 'won' ? 10 : r.safeAtEnd ?? 0, completed: r.status === 'won' })
+  markSent(base, user, r)
   return true
 }
 

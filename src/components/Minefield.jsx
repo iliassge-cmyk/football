@@ -80,6 +80,9 @@ function MinefieldRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
   const [status, setStatus] = useState('playing') // playing | won | lost
   const [justFinished, setJustFinished] = useState(false) // finished in this visit (not opened again later): celebrate
   const [submitted, setSubmitted] = useState(false)
+  // finished without an account (the server did not take it): only such a round is sent later, never one that was
+  // just rebuilt from the server (2026-12-20: a deleted result came back that way)
+  const [pendingSync, setPendingSync] = useState(false)
   const [safeAtEnd, setSafeAtEnd] = useState(null) // safe tiles found by the player (at the end all tiles are turned over)
 
   const isRankedRun = mode === 'today'
@@ -110,6 +113,7 @@ function MinefieldRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
           setStatus(saved.status)
           setJustFinished(false)
           setSubmitted(saved.submitted)
+          setPendingSync(!!saved.pendingSync)
           setSafeAtEnd(saved.safeAtEnd ?? null)
         } else {
           setRevealed({})
@@ -118,6 +122,7 @@ function MinefieldRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
           setJustFinished(false)
           setSubmitted(false)
           setSafeAtEnd(null)
+          setPendingSync(false)
         }
       }
 
@@ -132,12 +137,19 @@ function MinefieldRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
         // This account finished the round here but the result never reached the server (e.g. played as a guest just
         // before the background account was ready, 2026-12-20): send it now.
         if (!attempt && local && local.status !== 'playing') {
-          submitMinefieldAttempt({
-            challengeDate: data.date,
-            bombsHit: local.bombsHit,
-            safeFound: local.status === 'won' ? 10 : local.safeAtEnd ?? 0,
-            completed: local.status === 'won',
-          }).catch((err) => console.error('late submitMinefieldAttempt failed:', err))
+          if (local.pendingSync) {
+            submitMinefieldAttempt({
+              challengeDate: data.date,
+              bombsHit: local.bombsHit,
+              safeFound: local.status === 'won' ? 10 : local.safeAtEnd ?? 0,
+              completed: local.status === 'won',
+            })
+              .then((row) => row && !cancelled && setPendingSync(false))
+              .catch((err) => console.error('late submitMinefieldAttempt failed:', err))
+          } else {
+            // finished here but the server has no result (it was removed): the saved round is stale, start fresh
+            resetRound(data)
+          }
         }
         if (attempt && !local) {
           setRevealed(Object.fromEntries(data.tiles.map((_, i) => [i, true])))
@@ -157,9 +169,9 @@ function MinefieldRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
 
   useEffect(() => {
     if (challenge) {
-      saveRound(challenge.date, owner, { revealed, bombsHit, status, submitted, safeAtEnd })
+      saveRound(challenge.date, owner, { revealed, bombsHit, status, submitted, safeAtEnd, pendingSync })
     }
-  }, [challenge, owner, revealed, bombsHit, status, submitted, safeAtEnd])
+  }, [challenge, owner, revealed, bombsHit, status, submitted, safeAtEnd, pendingSync])
 
   function resetRound(data) {
     setTiles(shuffledTiles(data))
@@ -182,12 +194,13 @@ function MinefieldRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
     if (!submitted) {
       setSubmitted(true)
       try {
-        await submitMinefieldAttempt({
+        const row = await submitMinefieldAttempt({
           challengeDate: challenge.date,
           bombsHit: finalBombs,
           safeFound: nextStatus === 'won' ? 10 : safeRevealedCount,
           completed: nextStatus === 'won',
         })
+        if (!row) setPendingSync(true) // no account yet: sent as soon as there is one
       } catch (err) {
         // best-effort - the round result is still shown locally either way,
         // but log it: a silently-swallowed insert failure here (e.g. a

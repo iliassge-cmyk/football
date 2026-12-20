@@ -96,6 +96,9 @@ function ChallengeRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
   const [status, setStatus] = useState('playing') // playing | won | lost
   const [justFinished, setJustFinished] = useState(false) // finished in this visit (not opened again later): celebrate
   const [submitted, setSubmitted] = useState(false)
+  // finished without an account (the server did not take it): only such a round is sent later, never one that was
+  // just rebuilt from the server (2026-12-20: a deleted result came back that way)
+  const [pendingSync, setPendingSync] = useState(false)
   const [scanningRank, setScanningRank] = useState(null)
   const [dbFoundCount, setDbFoundCount] = useState(null)
   const [toast, setToast] = useState(null)
@@ -135,12 +138,14 @@ function ChallengeRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
           setStatus(saved.status)
           setJustFinished(false)
           setSubmitted(saved.submitted)
+          setPendingSync(!!saved.pendingSync)
         } else {
           setFound({})
           setLives(START_LIVES)
           setStatus('playing')
           setJustFinished(false)
           setSubmitted(false)
+          setPendingSync(false)
         }
       }
 
@@ -155,12 +160,23 @@ function ChallengeRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
         // This account finished the round here but the result never reached the server (e.g. played as a guest just
         // before the background account was ready, 2026-12-20): send it now.
         if (!attempt && local && local.status !== 'playing') {
-          submitDailyAttempt({
-            challengeDate: data.date,
-            livesRemaining: local.lives,
-            foundCount: Object.keys(local.found ?? {}).length,
-            completed: local.status === 'won',
-          }).catch((err) => console.error('late submitDailyAttempt failed:', err))
+          if (local.pendingSync) {
+            submitDailyAttempt({
+              challengeDate: data.date,
+              livesRemaining: local.lives,
+              foundCount: Object.keys(local.found ?? {}).length,
+              completed: local.status === 'won',
+            })
+              .then((row) => row && !cancelled && setPendingSync(false))
+              .catch((err) => console.error('late submitDailyAttempt failed:', err))
+          } else {
+            // finished here but the server has no result (it was removed): the saved round is stale, start fresh
+            setFound({})
+            setLives(START_LIVES)
+            setStatus('playing')
+            setSubmitted(false)
+            setDbFoundCount(null)
+          }
         }
         if (attempt && !local) {
           setStatus(attempt.completed ? 'won' : 'lost')
@@ -179,9 +195,9 @@ function ChallengeRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
 
   useEffect(() => {
     if (challenge) {
-      saveRound(challenge.date, owner, { found, lives, status, submitted })
+      saveRound(challenge.date, owner, { found, lives, status, submitted, pendingSync })
     }
-  }, [challenge, owner, found, lives, status, submitted])
+  }, [challenge, owner, found, lives, status, submitted, pendingSync])
 
   const questionKind = challenge?.question_type ?? 'player'
 
@@ -219,12 +235,13 @@ function ChallengeRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
     if (!submitted) {
       setSubmitted(true)
       try {
-        await submitDailyAttempt({
+        const row = await submitDailyAttempt({
           challengeDate: challenge.date,
           livesRemaining: livesLeft,
           foundCount: Object.keys(foundMap).length,
           completed: nextStatus === 'won',
         })
+        if (!row) setPendingSync(true) // no account yet: sent as soon as there is one
       } catch (err) {
         // best-effort - the round result is still shown locally either way,
         // but log it: a silently-swallowed insert failure here (e.g. a
