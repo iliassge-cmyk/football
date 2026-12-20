@@ -6854,6 +6854,95 @@
  },
  {
   "date": "2026-12-25",
+  "title": "Players who played for both Newcastle and Manchester City",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Kevin De Bruyne",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Sandro Tonali",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Andrew Cole",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "James Milner",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Alan Shearer",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Craig Bellamy",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Joey Barton",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Stephen Ireland",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Dietmar Hamann",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Steve Howey",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Sergio Agüero",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Elliot Anderson",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Shay Given",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   },
+   {
+    "name": "Bruno Guimarães",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Phil Foden",
+    "meets_criteria": false,
+    "actual_value": ""
+   },
+   {
+    "name": "Sylvain Distin",
+    "meets_criteria": true,
+    "actual_value": "Newcastle & Man City"
+   }
+  ],
+  "source": "Computed from the Transfermarkt club histories in players.json/players_deep.json (senior clubs), for the Boxing Day match",
+  "verified_date": "2026-12-20"
+ },
+ {
+  "date": "2026-12-26",
   "title": "Forwards with 150+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -6942,7 +7031,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "title": "Active players with 40+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -7031,7 +7120,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "title": "Players worth €100M or more",
   "criteria_description": null,
   "tiles": [
@@ -7120,7 +7209,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "title": "Active players with 100+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -7209,7 +7298,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "title": "Players with 75+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -7298,7 +7387,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "title": "Players worth €90M or more",
   "criteria_description": null,
   "tiles": [
@@ -7387,7 +7476,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "title": "Active players with 75+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -7476,7 +7565,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "title": "Active players with 75+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -7565,7 +7654,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-02",
+  "date": "2027-01-03",
   "title": "Forwards worth €60M or more",
   "criteria_description": null,
   "tiles": [
@@ -7654,7 +7743,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-03",
+  "date": "2027-01-04",
   "title": "Players with 75+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -7743,7 +7832,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-04",
+  "date": "2027-01-05",
   "title": "Retired players with 75+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -7832,7 +7921,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-05",
+  "date": "2027-01-06",
   "title": "Players worth €80M or more",
   "criteria_description": null,
   "tiles": [
@@ -7921,7 +8010,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-06",
+  "date": "2027-01-07",
   "title": "Players with 200+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8010,7 +8099,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-07",
+  "date": "2027-01-08",
   "title": "Forwards with 75+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -8099,7 +8188,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-08",
+  "date": "2027-01-09",
   "title": "Players worth €70M or more",
   "criteria_description": null,
   "tiles": [
@@ -8188,7 +8277,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-09",
+  "date": "2027-01-10",
   "title": "Retired players with 125+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8277,7 +8366,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-10",
+  "date": "2027-01-11",
   "title": "Active players with 50+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -8366,7 +8455,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-11",
+  "date": "2027-01-12",
   "title": "Players with 350+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8455,7 +8544,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-12",
+  "date": "2027-01-13",
   "title": "Active players with 90+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -8544,7 +8633,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-13",
+  "date": "2027-01-14",
   "title": "Retired players with 350+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8633,7 +8722,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-14",
+  "date": "2027-01-15",
   "title": "Retired players with 60+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -8722,7 +8811,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-15",
+  "date": "2027-01-16",
   "title": "Active players with 150+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8811,7 +8900,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-16",
+  "date": "2027-01-17",
   "title": "Forwards with 100+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -8900,7 +8989,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-17",
+  "date": "2027-01-18",
   "title": "Retired players with 175+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -8989,7 +9078,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-18",
+  "date": "2027-01-19",
   "title": "Players with 50+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -9078,7 +9167,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-19",
+  "date": "2027-01-20",
   "title": "Players with 125+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -9167,7 +9256,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-20",
+  "date": "2027-01-21",
   "title": "Retired players with 40+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -9256,7 +9345,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-21",
+  "date": "2027-01-22",
   "title": "Players with 250+ career goals",
   "criteria_description": null,
   "tiles": [
@@ -9345,7 +9434,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-22",
+  "date": "2027-01-23",
   "title": "Players with 40+ career assists",
   "criteria_description": null,
   "tiles": [
@@ -9434,7 +9523,7 @@
   "verified_date": "2026-12-06"
  },
  {
-  "date": "2027-01-23",
+  "date": "2027-01-24",
   "title": "Players who won the World Cup with Spain in 2010",
   "criteria_description": null,
   "tiles": [
@@ -9523,7 +9612,7 @@
   "verified_date": "2026-12-08"
  },
  {
-  "date": "2027-01-24",
+  "date": "2027-01-25",
   "title": "Players who scored in a European Championship final",
   "criteria_description": null,
   "tiles": [
@@ -9612,7 +9701,7 @@
   "verified_date": "2026-12-08"
  },
  {
-  "date": "2027-01-25",
+  "date": "2027-01-26",
   "title": "Players who won the 2013 Treble with Bayern Munich",
   "criteria_description": null,
   "tiles": [
@@ -9701,7 +9790,7 @@
   "verified_date": "2026-12-08"
  },
  {
-  "date": "2027-01-26",
+  "date": "2027-01-27",
   "title": "Players who won the 2006 World Cup with Italy",
   "criteria_description": null,
   "tiles": [
@@ -9790,7 +9879,7 @@
   "verified_date": "2026-12-08"
  },
  {
-  "date": "2027-01-27",
+  "date": "2027-01-28",
   "title": "Players who won the 2014 World Cup with Germany",
   "criteria_description": null,
   "tiles": [
@@ -9879,7 +9968,7 @@
   "verified_date": "2026-12-09"
  },
  {
-  "date": "2027-01-28",
+  "date": "2027-01-29",
   "title": "Players who won the 2018 World Cup with France",
   "criteria_description": null,
   "tiles": [
@@ -9968,7 +10057,7 @@
   "verified_date": "2026-12-09"
  },
  {
-  "date": "2027-01-29",
+  "date": "2027-01-30",
   "title": "Players who won the 2022 World Cup with Argentina",
   "criteria_description": null,
   "tiles": [
@@ -10057,7 +10146,7 @@
   "verified_date": "2026-12-09"
  },
  {
-  "date": "2027-01-30",
+  "date": "2027-01-31",
   "title": "Players who played for both Arsenal and Chelsea",
   "criteria_description": null,
   "tiles": [
@@ -10146,7 +10235,7 @@
   "verified_date": "2026-12-09"
  },
  {
-  "date": "2027-01-31",
+  "date": "2027-02-01",
   "title": "Players who scored in a World Cup final",
   "criteria_description": null,
   "tiles": [
@@ -10235,7 +10324,7 @@
   "verified_date": "2026-12-09"
  },
  {
-  "date": "2027-02-01",
+  "date": "2027-02-02",
   "title": "Players who won the Champions League with Liverpool",
   "criteria_description": null,
   "tiles": [
@@ -10324,7 +10413,7 @@
   "verified_date": "2026-12-16"
  },
  {
-  "date": "2027-02-02",
+  "date": "2027-02-03",
   "title": "Players who scored in a Champions League final",
   "criteria_description": null,
   "tiles": [
@@ -10413,7 +10502,7 @@
   "verified_date": "2026-12-16"
  },
  {
-  "date": "2027-02-03",
+  "date": "2027-02-04",
   "title": "Players who won Euro 2012 with Spain",
   "criteria_description": null,
   "tiles": [
@@ -10502,7 +10591,7 @@
   "verified_date": "2026-12-16"
  },
  {
-  "date": "2027-02-04",
+  "date": "2027-02-05",
   "title": "Players who won the Champions League with Manchester United",
   "criteria_description": null,
   "tiles": [
