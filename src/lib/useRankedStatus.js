@@ -4,29 +4,26 @@ import { todayCET } from './challengeApi'
 import { getMyRankedAttempt, submitDailyAttempt } from './dailyChallenge'
 import { getMyRankedMinefieldAttempt, submitMinefieldAttempt } from './minefieldChallenge'
 import { getMyResult } from './elo'
+import { loadOwnedRound, roundOwner } from './roundStore'
 
-// A round finished in this browser before it had an account (as a guest, or before the background account was ready)
-// is only stored locally. 2026-12-20: send it now, so it counts and the card does not say "Not played yet".
-function localRound(key) {
-  try {
-    const r = JSON.parse(localStorage.getItem(key) || 'null')
-    return r && r.status && r.status !== 'playing' ? r : null
-  } catch {
-    return null
-  }
+// A round this account finished in this browser whose result never reached the server (played as a guest just before
+// the background account was ready): send it now, so it counts and the card does not say "Not played yet".
+function localRound(base, user) {
+  const r = loadOwnedRound(base, roundOwner(user), !!user?.is_anonymous)
+  return r && r.status && r.status !== 'playing' ? r : null
 }
 
-async function top10Played(date) {
+async function top10Played(date, user) {
   if (await getMyRankedAttempt(date)) return true
-  const r = localRound(`topbin:daily-top10:${date}`)
+  const r = localRound(`topbin:daily-top10:${date}`, user)
   if (!r) return false
   await submitDailyAttempt({ challengeDate: date, livesRemaining: r.lives, foundCount: Object.keys(r.found ?? {}).length, completed: r.status === 'won' })
   return true
 }
 
-async function minefieldPlayed(date) {
+async function minefieldPlayed(date, user) {
   if (await getMyRankedMinefieldAttempt(date)) return true
-  const r = localRound(`topbin:minefield:${date}`)
+  const r = localRound(`topbin:minefield:${date}`, user)
   if (!r) return false
   await submitMinefieldAttempt({ challengeDate: date, bombsHit: r.bombsHit, safeFound: r.status === 'won' ? 10 : r.safeAtEnd ?? 0, completed: r.status === 'won' })
   return true
@@ -35,14 +32,14 @@ async function minefieldPlayed(date) {
 const GAMES = {
   guess_the_player: (date, userId) => getMyResult(userId, 'guess_the_player', date).then((r) => r != null),
   triple_challenge: (date, userId) => getMyResult(userId, 'triple_challenge', date).then((r) => r != null),
-  daily_top10: (date) => top10Played(date).catch(() => false),
-  minefield: (date) => minefieldPlayed(date).catch(() => false),
+  daily_top10: (date, userId, user) => top10Played(date, user).catch(() => false),
+  minefield: (date, userId, user) => minefieldPlayed(date, user).catch(() => false),
 }
 
 /** { guess_the_player: true/false, ... } for today. */
 export async function getPlayedToday(userId) {
   const today = todayCET()
-  const entries = await Promise.all(Object.entries(GAMES).map(async ([game, played]) => [game, await played(today, userId)]))
+  const entries = await Promise.all(Object.entries(GAMES).map(async ([game, played]) => [game, await played(today, userId, { id: userId })]))
   return Object.fromEntries(entries)
 }
 
@@ -58,7 +55,7 @@ export function useRankedStatus() {
     if (!user) return undefined
     let cancelled = false
     const today = todayCET()
-    Promise.all(Object.entries(GAMES).map(async ([game, played]) => [game, { playedToday: await played(today, user.id) }]))
+    Promise.all(Object.entries(GAMES).map(async ([game, played]) => [game, { playedToday: await played(today, user.id, user) }]))
       .then((entries) => {
         if (!cancelled) setResult({ userId: user.id, value: Object.fromEntries(entries) })
       })

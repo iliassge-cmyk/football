@@ -12,6 +12,7 @@ import EloResult from './EloResult'
 import { eloMinefield } from '../lib/elo'
 import DayPicker from './DayPicker'
 import { useAuth, useAutoAccount } from '../lib/AuthContext'
+import { loadOwnedRound, roundOwner, saveOwnedRound } from '../lib/roundStore'
 import {
   getTodayMinefield,
   getMinefieldForDate,
@@ -39,22 +40,15 @@ function roundKey(date) {
   return `topbin:minefield:${date}`
 }
 
-function loadRound(date) {
-  try {
-    const raw = localStorage.getItem(roundKey(date))
-    return raw ? JSON.parse(raw) : null
-  } catch {
-    return null
-  }
+// owner: the account the round belongs to (see roundStore.js)
+function loadRound(date, owner, isAnonymous) {
+  return loadOwnedRound(roundKey(date), owner, isAnonymous)
 }
 
-function saveRound(date, round) {
-  try {
-    localStorage.setItem(roundKey(date), JSON.stringify(round))
-  } catch {
-    // ignore storage errors (private mode, quota, etc.) - worst case the round doesn't persist
-  }
+function saveRound(date, owner, round) {
+  saveOwnedRound(roundKey(date), owner, round)
 }
+
 
 function shuffledTiles(challenge) {
   const tiles = challenge.tiles.map((t, i) => ({ ...t, tileId: i }))
@@ -67,12 +61,15 @@ function shuffledTiles(challenge) {
 
 export default function Minefield({ mode }) {
   const { date: dateParam } = useParams()
-  const { user } = useAuth()
+  const { user, loading, isAnonymous } = useAuth()
   useAutoAccount(mode === 'today') // ranked day: an account in the background, so the result counts
-  return <MinefieldRunner mode={mode} date={mode === 'date' ? dateParam : null} isSignedIn={!!user} />
+  if (loading) return null // which account's round to show is only known once the session is read
+  const owner = roundOwner(user)
+  // key: a new account (log-out, other log-in) starts from its own saved round, nothing of the previous one stays
+  return <MinefieldRunner key={owner} mode={mode} date={mode === 'date' ? dateParam : null} isSignedIn={!!user} owner={owner} isAnonymous={isAnonymous} />
 }
 
-function MinefieldRunner({ mode, date, isSignedIn }) {
+function MinefieldRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
   const [challenge, setChallenge] = useState(undefined) // undefined = loading, null = not found
   const [availableDates, setAvailableDates] = useState([])
   const [tiles, setTiles] = useState([])
@@ -104,7 +101,7 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
       }
 
       if (data) {
-        const saved = loadRound(data.date)
+        const saved = loadRound(data.date, owner, isAnonymous)
         setJustHitTileId(null)
         setShake(false)
         if (saved) {
@@ -131,9 +128,9 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
       if (mode === 'today' && isSignedIn && data) {
         const attempt = await getMyRankedMinefieldAttempt(data.date)
         if (cancelled) return
-        const local = loadRound(data.date)
-        // Finished here before this browser had an account (as a guest, or before the background account was ready,
-        // 2026-12-20): the result never reached the server and the home page said "Not played yet". Send it now.
+        const local = loadRound(data.date, owner, false)
+        // This account finished the round here but the result never reached the server (e.g. played as a guest just
+        // before the background account was ready, 2026-12-20): send it now.
         if (!attempt && local && local.status !== 'playing') {
           submitMinefieldAttempt({
             challengeDate: data.date,
@@ -156,13 +153,13 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
     return () => {
       cancelled = true
     }
-  }, [mode, date, isSignedIn])
+  }, [mode, date, isSignedIn, owner, isAnonymous])
 
   useEffect(() => {
     if (challenge) {
-      saveRound(challenge.date, { revealed, bombsHit, status, submitted, safeAtEnd })
+      saveRound(challenge.date, owner, { revealed, bombsHit, status, submitted, safeAtEnd })
     }
-  }, [challenge, revealed, bombsHit, status, submitted, safeAtEnd])
+  }, [challenge, owner, revealed, bombsHit, status, submitted, safeAtEnd])
 
   function resetRound(data) {
     setTiles(shuffledTiles(data))

@@ -1,10 +1,11 @@
-import { useAutoAccount } from '../lib/AuthContext'
+import { useAuth, useAutoAccount } from '../lib/AuthContext'
+import { loadOwnedRound, ownedKey, roundOwner } from '../lib/roundStore'
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, User, X } from '@phosphor-icons/react'
 import data from '../data/guess_player.json'
 import pool from '../data/triple.json'
-import { GUESS_ROUNDS, dayNumber, guessPlayersFor, loadSaved, save, todayKey } from '../lib/dailySeries'
+import { GUESS_ROUNDS, dayNumber, guessPlayersFor, save, todayKey } from '../lib/dailySeries'
 import { GUESS_ROUND_ELO, eloGuess } from '../lib/elo'
 import { useDailyResult } from '../lib/useDailyResult'
 import { Crest, Flag, Pitch } from './Visuals'
@@ -26,13 +27,23 @@ const yearOf = (day) => new Date(day * 864e5).getUTCFullYear()
 
 export default function GuessPlayer() {
   useAutoAccount() // ranked every day: an account in the background, so the result counts
+  const { user, loading, isAnonymous } = useAuth()
+  if (loading) return null // which account's round to show is only known once the session is read
+  const owner = roundOwner(user)
+  // key: a new account (log-out, other log-in) starts from its own saved round, nothing of the previous one stays
+  return <GuessRound key={owner} owner={owner} isAnonymous={isAnonymous} />
+}
+
+function GuessRound({ owner, isAnonymous }) {
   const date = todayKey()
   const number = dayNumber(data.start, date) + 1
   const names = guessPlayersFor(data, date)
-  const storeKey = `topbin:guess-player:v2:${date}`
-  const [guesses, setGuesses] = useState(() => loadSaved(storeKey)?.guesses ?? [[], [], []])
-  const [shown, setShown] = useState(() => loadSaved(storeKey)?.shown ?? 0)
-  const [startedHere] = useState(() => (loadSaved(storeKey)?.shown ?? 0) < GUESS_ROUNDS) // finished during this visit: celebrate
+  const baseKey = `topbin:guess-player:v2:${date}`
+  const storeKey = ownedKey(baseKey, owner)
+  const [initial] = useState(() => loadOwnedRound(baseKey, owner, isAnonymous))
+  const [guesses, setGuesses] = useState(() => initial?.guesses ?? [[], [], []])
+  const [shown, setShown] = useState(() => initial?.shown ?? 0)
+  const [startedHere] = useState(() => (initial?.shown ?? 0) < GUESS_ROUNDS) // finished during this visit: celebrate
 
   useEffect(() => {
     save(storeKey, { guesses, shown })

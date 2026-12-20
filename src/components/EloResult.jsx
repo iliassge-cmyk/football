@@ -129,7 +129,7 @@ function MatchdaySweep({ userId }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const key = `topbin:matchday:${todayCET()}`
+    const key = `topbin:matchday:${todayCET()}:${userId}`
     if (localStorage.getItem(key)) return undefined
     let cancelled = false
     const t = setTimeout(async () => {
