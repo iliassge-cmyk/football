@@ -154,7 +154,18 @@ function ChallengeRunner({ mode, date, isSignedIn }) {
       if (mode === 'today' && isSignedIn && data) {
         const attempt = await getMyRankedAttempt(data.date)
         if (cancelled) return
-        if (attempt && !loadRound(data.date)) {
+        const local = loadRound(data.date)
+        // Finished here before this browser had an account (as a guest, or before the background account was ready,
+        // 2026-12-20): the result never reached the server and the home page said "Not played yet". Send it now.
+        if (!attempt && local && local.status !== 'playing') {
+          submitDailyAttempt({
+            challengeDate: data.date,
+            livesRemaining: local.lives,
+            foundCount: Object.keys(local.found ?? {}).length,
+            completed: local.status === 'won',
+          }).catch((err) => console.error('late submitDailyAttempt failed:', err))
+        }
+        if (attempt && !local) {
           setStatus(attempt.completed ? 'won' : 'lost')
           setJustFinished(false)
           setLives(attempt.lives_remaining)

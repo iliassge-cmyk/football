@@ -131,7 +131,18 @@ function MinefieldRunner({ mode, date, isSignedIn }) {
       if (mode === 'today' && isSignedIn && data) {
         const attempt = await getMyRankedMinefieldAttempt(data.date)
         if (cancelled) return
-        if (attempt && !loadRound(data.date)) {
+        const local = loadRound(data.date)
+        // Finished here before this browser had an account (as a guest, or before the background account was ready,
+        // 2026-12-20): the result never reached the server and the home page said "Not played yet". Send it now.
+        if (!attempt && local && local.status !== 'playing') {
+          submitMinefieldAttempt({
+            challengeDate: data.date,
+            bombsHit: local.bombsHit,
+            safeFound: local.status === 'won' ? 10 : local.safeAtEnd ?? 0,
+            completed: local.status === 'won',
+          }).catch((err) => console.error('late submitMinefieldAttempt failed:', err))
+        }
+        if (attempt && !local) {
           setRevealed(Object.fromEntries(data.tiles.map((_, i) => [i, true])))
           setBombsHit(attempt.bombs_hit)
           setStatus(attempt.completed ? 'won' : 'lost')

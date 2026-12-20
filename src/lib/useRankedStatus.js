@@ -1,15 +1,42 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from './AuthContext'
 import { todayCET } from './challengeApi'
-import { getMyRankedAttempt } from './dailyChallenge'
-import { getMyRankedMinefieldAttempt } from './minefieldChallenge'
+import { getMyRankedAttempt, submitDailyAttempt } from './dailyChallenge'
+import { getMyRankedMinefieldAttempt, submitMinefieldAttempt } from './minefieldChallenge'
 import { getMyResult } from './elo'
+
+// A round finished in this browser before it had an account (as a guest, or before the background account was ready)
+// is only stored locally. 2026-12-20: send it now, so it counts and the card does not say "Not played yet".
+function localRound(key) {
+  try {
+    const r = JSON.parse(localStorage.getItem(key) || 'null')
+    return r && r.status && r.status !== 'playing' ? r : null
+  } catch {
+    return null
+  }
+}
+
+async function top10Played(date) {
+  if (await getMyRankedAttempt(date)) return true
+  const r = localRound(`topbin:daily-top10:${date}`)
+  if (!r) return false
+  await submitDailyAttempt({ challengeDate: date, livesRemaining: r.lives, foundCount: Object.keys(r.found ?? {}).length, completed: r.status === 'won' })
+  return true
+}
+
+async function minefieldPlayed(date) {
+  if (await getMyRankedMinefieldAttempt(date)) return true
+  const r = localRound(`topbin:minefield:${date}`)
+  if (!r) return false
+  await submitMinefieldAttempt({ challengeDate: date, bombsHit: r.bombsHit, safeFound: r.status === 'won' ? 10 : r.safeAtEnd ?? 0, completed: r.status === 'won' })
+  return true
+}
 
 const GAMES = {
   guess_the_player: (date, userId) => getMyResult(userId, 'guess_the_player', date).then((r) => r != null),
   triple_challenge: (date, userId) => getMyResult(userId, 'triple_challenge', date).then((r) => r != null),
-  daily_top10: (date) => getMyRankedAttempt(date).then((a) => !!a),
-  minefield: (date) => getMyRankedMinefieldAttempt(date).then((a) => !!a),
+  daily_top10: (date) => top10Played(date).catch(() => false),
+  minefield: (date) => minefieldPlayed(date).catch(() => false),
 }
 
 /** { guess_the_player: true/false, ... } for today. */
