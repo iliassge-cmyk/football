@@ -9742,5 +9742,360 @@
   ],
   "source": "https://en.wikipedia.org/wiki/1999_UEFA_Champions_League_final https://en.wikipedia.org/wiki/2008_UEFA_Champions_League_final",
   "verified_date": "2026-12-16"
+ },
+ {
+  "title": "Retired players with 300+ career goals",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Ferenc Puskás",
+    "meets_criteria": true,
+    "actual_value": "668 goals"
+   },
+   {
+    "name": "Sergio Agüero",
+    "meets_criteria": true,
+    "actual_value": "426 goals"
+   },
+   {
+    "name": "Rudi Völler",
+    "meets_criteria": true,
+    "actual_value": "375 goals"
+   },
+   {
+    "name": "Alessandro Del Piero",
+    "meets_criteria": true,
+    "actual_value": "342 goals"
+   },
+   {
+    "name": "Raúl González",
+    "meets_criteria": true,
+    "actual_value": "431 goals"
+   },
+   {
+    "name": "Gonzalo Higuaín",
+    "meets_criteria": true,
+    "actual_value": "366 goals"
+   },
+   {
+    "name": "Michel Platini",
+    "meets_criteria": true,
+    "actual_value": "359 goals"
+   },
+   {
+    "name": "Zico",
+    "meets_criteria": true,
+    "actual_value": "496 goals"
+   },
+   {
+    "name": "Johan Cruyff",
+    "meets_criteria": true,
+    "actual_value": "403 goals"
+   },
+   {
+    "name": "Romário",
+    "meets_criteria": true,
+    "actual_value": "525 goals"
+   },
+   {
+    "name": "David Beckham",
+    "meets_criteria": false,
+    "actual_value": "145 goals"
+   },
+   {
+    "name": "George Weah",
+    "meets_criteria": false,
+    "actual_value": "211 goals"
+   },
+   {
+    "name": "David Silva",
+    "meets_criteria": false,
+    "actual_value": "160 goals"
+   },
+   {
+    "name": "Goran Pandev",
+    "meets_criteria": false,
+    "actual_value": "172 goals"
+   },
+   {
+    "name": "Aleksandr Kerzhakov",
+    "meets_criteria": false,
+    "actual_value": "241 goals"
+   },
+   {
+    "name": "Zinedine Zidane",
+    "meets_criteria": false,
+    "actual_value": "156 goals"
+   }
+  ],
+  "source": "TopBin player database (players.json)",
+  "verified_date": "2026-12-23"
+ },
+ {
+  "id": "players-who-played-for-both-ac-milan-and-inter",
+  "title": "Players who played for both AC Milan and Inter",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Ronaldo Nazário",
+    "meets_criteria": true,
+    "actual_value": "Inter 1997-2002, Milan 2007-08"
+   },
+   {
+    "name": "Zlatan Ibrahimović",
+    "meets_criteria": true,
+    "actual_value": "Inter 2006-09, Milan 2010-12 & 2020-23"
+   },
+   {
+    "name": "Andrea Pirlo",
+    "meets_criteria": true,
+    "actual_value": "Inter, then Milan 2001-11"
+   },
+   {
+    "name": "Clarence Seedorf",
+    "meets_criteria": true,
+    "actual_value": "Inter 2000-02, Milan 2002-12"
+   },
+   {
+    "name": "Roberto Baggio",
+    "meets_criteria": true,
+    "actual_value": "Milan 1995-97, Inter 1998-2000"
+   },
+   {
+    "name": "Christian Vieri",
+    "meets_criteria": true,
+    "actual_value": "Inter 1999-2005, Milan 2005"
+   },
+   {
+    "name": "Hernán Crespo",
+    "meets_criteria": true,
+    "actual_value": "Inter and a Milan loan 2004-05"
+   },
+   {
+    "name": "Mario Balotelli",
+    "meets_criteria": true,
+    "actual_value": "Inter 2007-10, Milan 2013-14"
+   },
+   {
+    "name": "Antonio Cassano",
+    "meets_criteria": true,
+    "actual_value": "Milan 2011-12, Inter 2012-13"
+   },
+   {
+    "name": "Hakan Çalhanoğlu",
+    "meets_criteria": true,
+    "actual_value": "Milan 2017-21, then Inter"
+   },
+   {
+    "name": "Paolo Maldini",
+    "meets_criteria": false,
+    "actual_value": "Only Milan"
+   },
+   {
+    "name": "Javier Zanetti",
+    "meets_criteria": false,
+    "actual_value": "Inter, never Milan"
+   },
+   {
+    "name": "Kaká",
+    "meets_criteria": false,
+    "actual_value": "Milan, never Inter"
+   },
+   {
+    "name": "Andriy Shevchenko",
+    "meets_criteria": false,
+    "actual_value": "Milan, never Inter"
+   },
+   {
+    "name": "Samuel Eto'o",
+    "meets_criteria": false,
+    "actual_value": "Inter, never Milan"
+   },
+   {
+    "name": "Lautaro Martínez",
+    "meets_criteria": false,
+    "actual_value": "Inter, never Milan"
+   }
+  ],
+  "source": "https://www.fourfourtwo.com/us/features/players-who-played-for-milan-and-inter https://www.90min.com/posts/every-player-both-inter-ac-milan https://www.planetfootball.com/quick-reads/ranking-all-26-players-to-have-played-for-ac-milan-and-inter-since-1995",
+  "verified_date": "2026-12-23"
+ },
+ {
+  "id": "players-who-won-the-champions-league-with-two-or-more-clubs",
+  "title": "Players who won the Champions League with two or more clubs",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Clarence Seedorf",
+    "meets_criteria": true,
+    "actual_value": "Ajax, Real Madrid, Milan"
+   },
+   {
+    "name": "Cristiano Ronaldo",
+    "meets_criteria": true,
+    "actual_value": "Man United, Real Madrid"
+   },
+   {
+    "name": "Samuel Eto'o",
+    "meets_criteria": true,
+    "actual_value": "Barcelona, Inter"
+   },
+   {
+    "name": "Toni Kroos",
+    "meets_criteria": true,
+    "actual_value": "Bayern, Real Madrid"
+   },
+   {
+    "name": "David Alaba",
+    "meets_criteria": true,
+    "actual_value": "Bayern, Real Madrid"
+   },
+   {
+    "name": "Antonio Rüdiger",
+    "meets_criteria": true,
+    "actual_value": "Chelsea, Real Madrid"
+   },
+   {
+    "name": "Mateo Kovačić",
+    "meets_criteria": true,
+    "actual_value": "Real Madrid, Chelsea"
+   },
+   {
+    "name": "Gerard Piqué",
+    "meets_criteria": true,
+    "actual_value": "Man United, Barcelona"
+   },
+   {
+    "name": "Daniel Sturridge",
+    "meets_criteria": true,
+    "actual_value": "Chelsea 2012, Liverpool 2019"
+   },
+   {
+    "name": "Marcel Desailly",
+    "meets_criteria": true,
+    "actual_value": "Marseille 1993, Milan 1994"
+   },
+   {
+    "name": "Lionel Messi",
+    "meets_criteria": false,
+    "actual_value": "Only with Barcelona"
+   },
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": false,
+    "actual_value": "Only with Barcelona (2009)"
+   },
+   {
+    "name": "Luka Modrić",
+    "meets_criteria": false,
+    "actual_value": "Only with Real Madrid"
+   },
+   {
+    "name": "Arjen Robben",
+    "meets_criteria": false,
+    "actual_value": "Only with Bayern (2013)"
+   },
+   {
+    "name": "Frank Lampard",
+    "meets_criteria": false,
+    "actual_value": "Only with Chelsea (2012)"
+   },
+   {
+    "name": "Zlatan Ibrahimović",
+    "meets_criteria": false,
+    "actual_value": "Never won it"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_footballers_who_won_the_UEFA_Champions_League_with_more_than_one_club https://www.fourfourtwo.com/features/players-who-won-the-champions-league-with-more-than-one-club https://www.planetfootball.com/champions-league/champions-league-won-with-more-than-one-club-seedorf-ronaldo-pique-kroos-alaba",
+  "verified_date": "2026-12-23"
+ },
+ {
+  "id": "players-who-were-part-of-arsenal-s-2003-04-invincibles",
+  "title": "Players who were part of Arsenal's 2003-04 Invincibles",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": true,
+    "actual_value": "37 league games in 2003-04"
+   },
+   {
+    "name": "Jens Lehmann",
+    "meets_criteria": true,
+    "actual_value": "38 league games in 2003-04"
+   },
+   {
+    "name": "Kolo Touré",
+    "meets_criteria": true,
+    "actual_value": "37 league games in 2003-04"
+   },
+   {
+    "name": "Sol Campbell",
+    "meets_criteria": true,
+    "actual_value": "35 league games in 2003-04"
+   },
+   {
+    "name": "Ashley Cole",
+    "meets_criteria": true,
+    "actual_value": "32 league games in 2003-04"
+   },
+   {
+    "name": "Patrick Vieira",
+    "meets_criteria": true,
+    "actual_value": "29 league games in 2003-04"
+   },
+   {
+    "name": "Robert Pirès",
+    "meets_criteria": true,
+    "actual_value": "36 league games in 2003-04"
+   },
+   {
+    "name": "Dennis Bergkamp",
+    "meets_criteria": true,
+    "actual_value": "28 league games in 2003-04"
+   },
+   {
+    "name": "Freddie Ljungberg",
+    "meets_criteria": true,
+    "actual_value": "30 league games in 2003-04"
+   },
+   {
+    "name": "Gilberto Silva",
+    "meets_criteria": true,
+    "actual_value": "32 league games in 2003-04"
+   },
+   {
+    "name": "Robin van Persie",
+    "meets_criteria": false,
+    "actual_value": "Joined Arsenal in 2004"
+   },
+   {
+    "name": "Emmanuel Adebayor",
+    "meets_criteria": false,
+    "actual_value": "Joined Arsenal in 2006"
+   },
+   {
+    "name": "Tomas Rosicky",
+    "meets_criteria": false,
+    "actual_value": "Joined Arsenal in 2006"
+   },
+   {
+    "name": "Theo Walcott",
+    "meets_criteria": false,
+    "actual_value": "Joined Arsenal in 2006"
+   },
+   {
+    "name": "Andrey Arshavin",
+    "meets_criteria": false,
+    "actual_value": "Joined Arsenal in 2009"
+   },
+   {
+    "name": "Ian Wright",
+    "meets_criteria": false,
+    "actual_value": "Left Arsenal in 1998"
+   }
+  ],
+  "source": "https://www.arsenal.com/node/12083 https://www.premierleague.com/en/news/59016 https://www.skysports.com/football/news/15118/9520756/where-are-the-invincibles-now",
+  "verified_date": "2026-12-23"
  }
 ]
