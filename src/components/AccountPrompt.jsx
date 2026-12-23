@@ -223,3 +223,110 @@ export function OrDivider() {
     </div>
   )
 }
+
+const FIELD =
+  'w-full rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-orange-glow focus:outline-none'
+
+/**
+ * "Stay on the leaderboard" under a ranked result (2026-12-23), in the page (no pop-up): name, email and password, or
+ * Google, in one card. Saving keeps the account made in the background (same ELO). Only a name, no email: the name is
+ * saved and the card stays, so the account can still be saved later. `rank`: the player's place this month.
+ */
+export function StayCard({ rank = null }) {
+  const { user, isAnonymous, profile, refreshProfile } = useAuth()
+  const google = useGoogleEnabled()
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [note, setNote] = useState('')
+  const [busy, setBusy] = useState(false)
+  if (!user || !isAnonymous || !profile) return null
+
+  const clean = name.trim()
+  async function saveName() {
+    if (!clean || clean === profile.username) return
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(clean)) throw new Error('Name: 3–20 letters, numbers or _ only.')
+    await setUsername(user.id, clean)
+  }
+
+  async function submit(e) {
+    e.preventDefault()
+    setError('')
+    setNote('')
+    const mail = email.trim()
+    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return setError('That email does not look right.')
+    if (mail && password.length < 8) return setError('The password needs at least 8 characters.')
+    if (!mail && !clean) return setError('Enter a name, or an email and a password.')
+    setBusy(true)
+    try {
+      await saveName()
+      if (mail) {
+        const { pending } = await linkEmail(mail, password)
+        if (pending) setNote(`Check ${mail} and click the link to finish.`)
+      } else {
+        setNote('Name saved. Add an email to keep your ELO on any device.')
+      }
+      await refreshProfile()
+    } catch (err) {
+      setError(/already|registered|exists/i.test(err.message) ? 'This email already has an account. Log in with it instead.' : err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function withGoogle() {
+    setError('')
+    try {
+      await saveName()
+      await linkGoogle()
+    } catch (err) {
+      setError(/already|exists|linked/i.test(err.message) ? 'This Google account already has a TopBin account. Log in with it instead.' : err.message)
+    }
+  }
+
+  return (
+    <motion.form
+      onSubmit={submit}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 1.4 }}
+      className="mx-auto mt-4 max-w-sm rounded-2xl border border-amber-glow/50 bg-gradient-to-br from-amber-glow/15 to-white/[0.03] p-4 text-left"
+    >
+      <p className="font-display text-xl font-bold text-white">{rank ? `Stay on the leaderboard at #${rank}` : 'Stay on the leaderboard'}</p>
+      <p className="mt-0.5 text-xs text-white/60">
+        You play as <span className="font-semibold text-white/85">{profile.username}</span>, saved only in this browser. Pick your name and save it to keep your
+        ELO on any device.
+      </p>
+
+      <div className="mt-3 space-y-2">
+        <input value={name} onChange={(e) => { setName(e.target.value); setError('') }} placeholder={profile.username} maxLength={20} autoComplete="username" aria-label="Your name" className={FIELD} />
+        <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setError('') }} placeholder="you@example.com" autoComplete="email" aria-label="Email" className={FIELD} />
+        <input type="password" value={password} onChange={(e) => { setPassword(e.target.value); setError('') }} placeholder="Password (8+ characters)" autoComplete="new-password" aria-label="Password" className={FIELD} />
+        <button disabled={busy} className="w-full rounded-xl bg-orange-glow px-4 py-2.5 text-sm font-bold text-ink-950 disabled:opacity-60">
+          {busy ? 'Saving…' : 'Save my spot'}
+        </button>
+      </div>
+
+      {google && (
+        <>
+          <div className="my-3 flex items-center gap-3 text-xs text-white/40">
+            <span className="h-px flex-1 bg-white/10" /> or <span className="h-px flex-1 bg-white/10" />
+          </div>
+          <button type="button" onClick={withGoogle} className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-ink-950 transition hover:bg-white/90">
+            <GoogleLogo weight="bold" size={18} /> Continue with Google
+          </button>
+        </>
+      )}
+
+      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {note && <p className="mt-2 text-xs text-emerald-300">{note}</p>}
+      <p className="mt-3 text-center text-xs text-white/50">
+        Already have an account?{' '}
+        <Link to="/login" className="font-semibold text-orange-glow hover:underline underline-offset-2">
+          Log in
+        </Link>
+      </p>
+    </motion.form>
+  )
+}

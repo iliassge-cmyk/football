@@ -9,7 +9,7 @@ import { todayCET } from '../lib/challengeApi'
 import { getPlayedToday } from '../lib/useRankedStatus'
 import { step } from '../lib/celebrate'
 import Celebration, { CountUp } from './Celebration'
-import { NameCard, SaveAccountCard } from './AccountPrompt'
+import { StayCard } from './AccountPrompt'
 import RankClimb from './RankClimb'
 
 /**
@@ -77,9 +77,8 @@ export default function EloResult({ delta, live = true }) {
 
       {user && live && <MatchdaySweep userId={user.id} />}
     </motion.div>
-    {/* account made in the background: pick a name, later save it with Google */}
-    <NameCard />
-    <SaveAccountCard rank={me?.rank ?? null} />
+    {/* account made in the background: name + email/password or Google, in the page (no pop-up) */}
+    <StayCard rank={me?.rank ?? null} />
     <NextGame />
     </>
   )
