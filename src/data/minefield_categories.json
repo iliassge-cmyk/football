@@ -9742,5 +9742,93 @@
   ],
   "source": "https://en.wikipedia.org/wiki/1999_UEFA_Champions_League_final https://en.wikipedia.org/wiki/2008_UEFA_Champions_League_final",
   "verified_date": "2026-12-16"
+ },
+ {
+  "title": "Retired players with 300+ career goals",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Ferenc Puskás",
+    "meets_criteria": true,
+    "actual_value": "668 goals"
+   },
+   {
+    "name": "Sergio Agüero",
+    "meets_criteria": true,
+    "actual_value": "426 goals"
+   },
+   {
+    "name": "Rudi Völler",
+    "meets_criteria": true,
+    "actual_value": "375 goals"
+   },
+   {
+    "name": "Alessandro Del Piero",
+    "meets_criteria": true,
+    "actual_value": "342 goals"
+   },
+   {
+    "name": "Raúl González",
+    "meets_criteria": true,
+    "actual_value": "431 goals"
+   },
+   {
+    "name": "Gonzalo Higuaín",
+    "meets_criteria": true,
+    "actual_value": "366 goals"
+   },
+   {
+    "name": "Michel Platini",
+    "meets_criteria": true,
+    "actual_value": "359 goals"
+   },
+   {
+    "name": "Zico",
+    "meets_criteria": true,
+    "actual_value": "496 goals"
+   },
+   {
+    "name": "Johan Cruyff",
+    "meets_criteria": true,
+    "actual_value": "403 goals"
+   },
+   {
+    "name": "Romário",
+    "meets_criteria": true,
+    "actual_value": "525 goals"
+   },
+   {
+    "name": "David Beckham",
+    "meets_criteria": false,
+    "actual_value": "145 goals"
+   },
+   {
+    "name": "George Weah",
+    "meets_criteria": false,
+    "actual_value": "211 goals"
+   },
+   {
+    "name": "David Silva",
+    "meets_criteria": false,
+    "actual_value": "160 goals"
+   },
+   {
+    "name": "Goran Pandev",
+    "meets_criteria": false,
+    "actual_value": "172 goals"
+   },
+   {
+    "name": "Aleksandr Kerzhakov",
+    "meets_criteria": false,
+    "actual_value": "241 goals"
+   },
+   {
+    "name": "Zinedine Zidane",
+    "meets_criteria": false,
+    "actual_value": "156 goals"
+   }
+  ],
+  "source": "TopBin player database (players.json)",
+  "verified_date": "2026-12-23"
  }
 ]
