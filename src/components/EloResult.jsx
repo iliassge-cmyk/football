@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ArrowUp, Bomb, ChartLineUp, Target, TrendDown, TrendUp, Trophy, UsersThree, X } from '@phosphor-icons/react'
+import { ArrowRight, Bomb, ChartLineUp, Target, TrendDown, TrendUp, Trophy, UsersThree, X } from '@phosphor-icons/react'
 import { useAuth } from '../lib/AuthContext'
 import { getEloTable } from '../lib/elo'
 import { todayCET } from '../lib/challengeApi'
@@ -10,10 +10,11 @@ import { getPlayedToday } from '../lib/useRankedStatus'
 import { step } from '../lib/celebrate'
 import Celebration, { CountUp } from './Celebration'
 import { NameCard, SaveAccountCard } from './AccountPrompt'
+import RankClimb from './RankClimb'
 
 /**
- * What a finished ranked challenge is worth (2026-12-20): "+34 ELO" counts up, then the new monthly rating, the jump in the table
- * ("#7 → #4") and the players you just passed. `live` = the game was just finished (not opened again later).
+ * What a finished ranked challenge is worth (2026-12-20): "+34 ELO" counts up, then the new monthly rating and (2026-12-23) the
+ * table around the player, where their row slides past the others to the new place. `live` = the game was just finished (not opened again later).
  * After the fourth daily game of the day, "Matchday complete" follows (once a day).
  */
 export default function EloResult({ delta, live = true }) {
@@ -34,9 +35,6 @@ export default function EloResult({ delta, live = true }) {
   const up = delta >= 0
   const me = user && table?.find((r) => r.userId === user.id)
   const before = me ? Math.max(0, me.rating - delta) : null
-  const rankBefore = me ? 1 + table.filter((r) => r.userId !== user.id && r.rating > before).length : null
-  const passed = me && live && delta > 0 ? table.filter((r) => r.userId !== user.id && r.rank > me.rank && r.rating >= before).slice(0, 3) : []
-  const climbed = me && live && rankBefore > me.rank
 
   return (
     <>
@@ -44,7 +42,7 @@ export default function EloResult({ delta, live = true }) {
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ type: 'spring', delay: 0.2 }}
-      className={`mx-auto mt-4 max-w-xs overflow-hidden rounded-2xl border p-3 text-center ${up ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-red-500/50 bg-red-500/10'}`}
+      className={`mx-auto mt-4 max-w-sm overflow-hidden rounded-2xl border p-3 text-center ${up ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-red-500/50 bg-red-500/10'}`}
     >
       <p className={`flex items-center justify-center gap-2 font-display text-4xl font-extrabold tabular-nums ${up ? 'text-emerald-400' : 'text-red-400'}`}>
         {up ? <TrendUp weight="bold" /> : <TrendDown weight="bold" />}
@@ -69,44 +67,19 @@ export default function EloResult({ delta, live = true }) {
               </>
             ) : (
               `This month: ${me.rating} ELO`
-            )}
+            )}{' '}
+            · full ranking →
           </span>
-          <motion.span
-            className={`ml-2 inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-bold ${climbed ? 'bg-amber-glow text-ink-950' : 'bg-white/10 text-white/80'}`}
-            initial={climbed ? { scale: 0 } : false}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.5, type: 'spring', stiffness: 500, damping: 14 }}
-          >
-            {climbed && <ArrowUp weight="bold" size={11} />}
-            {climbed ? `#${rankBefore} → #${me.rank}` : `#${me.rank}`}
-          </motion.span>
         </Link>
       )}
 
-      {passed.length > 0 && (
-        <div className="mt-3 border-t border-white/10 pt-2">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-amber-glow">You passed</p>
-          <div className="mt-1 flex flex-wrap justify-center gap-1.5">
-            {passed.map((p, i) => (
-              <motion.span
-                key={p.userId}
-                className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/80"
-                initial={{ y: -14, opacity: 0 }}
-                animate={{ y: [-14, 0, 6], opacity: [0, 1, 0.55] }}
-                transition={{ delay: 0.8 + i * 0.25, duration: 1.1, times: [0, 0.35, 1] }}
-              >
-                {p.username}
-              </motion.span>
-            ))}
-          </div>
-        </div>
-      )}
+      {me && <RankClimb table={table} userId={user.id} before={live ? before : me.rating} live={live && delta !== 0} />}
 
       {user && live && <MatchdaySweep userId={user.id} />}
     </motion.div>
     {/* account made in the background: pick a name, later save it with Google */}
     <NameCard />
-    <SaveAccountCard />
+    <SaveAccountCard rank={me?.rank ?? null} />
     <NextGame />
     </>
   )

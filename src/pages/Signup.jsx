@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { EnvelopeSimpleOpen } from '@phosphor-icons/react'
-import { resendConfirmation, signUp } from '../lib/auth'
+import { linkEmail, resendConfirmation, setUsername as saveUsername, signUp } from '../lib/auth'
+import { useAuth } from '../lib/AuthContext'
 import { containsProfanity } from '../lib/profanity'
 import { useNoIndex } from '../lib/useNoIndex'
 import AuthShell, { Field, Notice, SubmitButton, friendlyAuthError } from '../components/AuthShell'
@@ -23,6 +24,9 @@ const STRENGTH_COLOR = ['bg-red-500', 'bg-amber-glow', 'bg-amber-glow', 'bg-emer
 
 export default function Signup() {
   useNoIndex()
+  // a visitor who already played has an account in the background: keep it (and its ELO), only add the email to it
+  const { user, isAnonymous, profile, refreshProfile } = useAuth()
+  const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [username, setUsername] = useState('')
@@ -42,7 +46,16 @@ export default function Signup() {
     if (password.length < 8) return setError('The password needs at least 8 characters.')
     setLoading(true)
     try {
-      await signUp({ email: email.trim(), password, username })
+      if (isAnonymous) {
+        if (username !== profile?.username) await saveUsername(user.id, username)
+        const { pending } = await linkEmail(email.trim(), password)
+        if (pending) return setDone(true)
+        await refreshProfile()
+        return navigate('/dashboard')
+      }
+      const data = await signUp({ email: email.trim(), password, username })
+      // "Confirm email" off in Supabase: signed in at once
+      if (data?.session) return navigate('/dashboard')
       setDone(true)
     } catch (err) {
       setError(friendlyAuthError(err))
@@ -66,8 +79,13 @@ export default function Signup() {
             <EnvelopeSimpleOpen weight="fill" size={34} />
           </span>
           <p className="mt-4 text-sm text-white/70">
-            We sent a confirmation link to <span className="font-semibold text-white">{email.trim()}</span>. Click it, then log in as{' '}
-            <span className="font-semibold text-white">{username}</span>.
+            We sent a confirmation link to <span className="font-semibold text-white">{email.trim()}</span>. {isAnonymous ? (
+              <>Click it, then pick a password. Your ELO and results stay with <span className="font-semibold text-white">{username}</span>.</>
+            ) : (
+              <>
+                Click it, then log in as <span className="font-semibold text-white">{username}</span>.
+              </>
+            )}
           </p>
           {resent ? (
             <p className="mt-4 text-xs text-emerald-300">Sent again.</p>
@@ -100,7 +118,7 @@ export default function Signup() {
         </>
       }
     >
-      <GoogleButton />
+      <GoogleButton link={isAnonymous} />
       <OrDivider />
       <form onSubmit={handleSubmit} className="space-y-4">
         <Field
@@ -135,6 +153,7 @@ export default function Signup() {
             </div>
           )}
         </div>
+        {isAnonymous && <p className="text-xs text-white/50">Your results so far stay with this account.</p>}
         {error && <Notice>{error}</Notice>}
         <SubmitButton loading={loading} loadingText="Creating account…">
           Create account

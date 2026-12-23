@@ -4,7 +4,7 @@ import { useAuth } from '../lib/AuthContext'
 import { getEloTable } from '../lib/elo'
 import { getFriendIds } from '../lib/leaderboard'
 import { RUN_LABELS } from '../lib/gameLabels'
-import LeaderboardTable from '../components/LeaderboardTable'
+import Ranking from '../components/EloRanking'
 import EloBanner from '../components/EloBanner'
 
 const RULES = [
@@ -31,7 +31,7 @@ export default function EloLeaderboard() {
         const ids = new Set(await getFriendIds())
         rows = rows.filter((r) => ids.has(r.userId)).map((r, i) => ({ ...r, rank: i + 1 }))
       }
-      if (!cancelled) setResult({ key: `${scope}:${friendsOnly}`, rows: rows?.slice(0, 100) ?? null })
+      if (!cancelled) setResult({ key: `${scope}:${friendsOnly}`, rows: rows ?? null })
     }
     load()
     return () => {
@@ -86,14 +86,7 @@ export default function EloLeaderboard() {
       ) : result.rows === null ? (
         <p className="py-6 text-center text-sm text-white/60">The ELO ranking is starting soon.</p>
       ) : (
-        <LeaderboardTable
-          rows={result.rows}
-          columns={[
-            { key: 'rating', label: 'ELO', render: (r) => <span className="font-bold text-amber-glow">{r.rating}</span> },
-            { key: 'games', label: 'Played' },
-          ]}
-          emptyLabel="Nobody has played yet this month. Be the first."
-        />
+        <Ranking rows={result.rows} userId={user?.id} scope={scope} friendsOnly={friendsOnly} />
       )}
 
       <div className="glass-card mt-6 rounded-2xl p-4 text-sm">

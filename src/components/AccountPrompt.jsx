@@ -1,12 +1,13 @@
 // Cards for accounts made without signup (2026-12-20):
 // - NameCard: after the first ranked game, pick the name the leaderboard shows (instead of player_123456).
-// - SaveAccountCard: from the second day, link Google so the account (and its ELO) is not lost with the browser data.
+// - SaveAccountCard: after a ranked game, link Google or an email so the account (and its ELO) is not lost with the browser data.
 // - GoogleButton: log in / sign up with Google; only shown once Google is switched on in Supabase.
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { GoogleLogo, ShieldCheck } from '@phosphor-icons/react'
+import { Link } from 'react-router-dom'
+import { EnvelopeSimple, GoogleLogo, ShieldCheck } from '@phosphor-icons/react'
 import { useAuth } from '../lib/AuthContext'
-import { getAuthProviders, linkGoogle, setUsername, signInWithGoogle } from '../lib/auth'
+import { getAuthProviders, linkEmail, linkGoogle, setUsername, signInWithGoogle } from '../lib/auth'
 
 export function useGoogleEnabled() {
   const [on, setOn] = useState(false)
@@ -100,24 +101,117 @@ export function NameCard() {
   )
 }
 
-/** `always`: show on the profile page; else only from the account's second day (after the game result). */
-export function SaveAccountCard({ always = false }) {
+/**
+ * "Save your account" after a ranked game (2026-12-23: from the first game, not the second day). The account made in the
+ * background lives only in this browser; Google or an email keeps it (same account, same ELO). `rank`: the player's
+ * place, to say what is at stake. `always`: also on the profile page.
+ */
+export function SaveAccountCard({ always = false, rank = null }) {
   const { isAnonymous, profile } = useAuth()
-  const enabled = useGoogleEnabled()
-  if (!isAnonymous || !enabled || !profile || profile.name_chosen === false) return null
-  const ageDays = (Date.now() - new Date(profile.created_at).getTime()) / 86400000
-  if (!always && ageDays < 1) return null
+  const google = useGoogleEnabled()
+  const [mode, setMode] = useState('pick') // pick | email | sent
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  if (!isAnonymous || !profile) return null
+  if (!always && profile.name_chosen === false) return null // the name card comes first
+
+  async function sendLink(e) {
+    e.preventDefault()
+    const clean = email.trim()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) return setError('That email does not look right.')
+    if (password.length < 8) return setError('The password needs at least 8 characters.')
+    setBusy(true)
+    setError('')
+    try {
+      const { pending } = await linkEmail(clean, password)
+      if (pending) setMode('sent') // else the account is saved: the card goes away with the anonymous state
+    } catch (err) {
+      setError(/already|registered|exists/i.test(err.message) ? 'This email already has an account. Log in with it instead.' : err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
-    <div className="mx-auto mt-4 max-w-xs rounded-2xl border border-white/15 bg-white/[0.04] p-4 text-left">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: always ? 0 : 1.6 }}
+      className="mx-auto mt-4 max-w-xs rounded-2xl border border-emerald-400/40 bg-gradient-to-br from-emerald-500/15 to-white/[0.03] p-4 text-left"
+    >
       <p className="flex items-center gap-1.5 font-display text-lg font-bold text-white">
-        <ShieldCheck weight="fill" className="text-emerald-400" /> Save your progress
+        <ShieldCheck weight="fill" className="text-emerald-400" /> {rank ? `Keep your #${rank} spot` : 'Save your progress'}
       </p>
-      <p className="mt-0.5 text-xs text-white/60">Your account lives only in this browser. Link Google to keep your ELO on any device.</p>
-      <GoogleButton link className="mt-3" />
-    </div>
+      <p className="mt-0.5 text-xs text-white/60">
+        You play as <span className="font-semibold text-white/85">{profile.username}</span>. Right now that account lives only in this browser. Save it to keep
+        your ELO on any device.
+      </p>
+
+      {mode === 'sent' ? (
+        <p className="mt-3 flex items-start gap-2 rounded-xl bg-white/[0.06] p-3 text-xs text-white/80">
+          <EnvelopeSimple weight="fill" size={16} className="mt-0.5 shrink-0 text-emerald-400" />
+          <span>
+            Check <span className="font-semibold text-white">{email.trim()}</span> and click the link. Then pick a password. Your ELO stays.
+          </span>
+        </p>
+      ) : mode === 'email' ? (
+        <form onSubmit={sendLink} className="mt-3 space-y-2">
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              setError('')
+            }}
+            placeholder="you@example.com"
+            autoComplete="email"
+            aria-label="Your email"
+            autoFocus
+            className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-orange-glow focus:outline-none"
+          />
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value)
+              setError('')
+            }}
+            placeholder="Password (8+ characters)"
+            autoComplete="new-password"
+            aria-label="Password"
+            minLength={8}
+            className="w-full rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-orange-glow focus:outline-none"
+          />
+          <button disabled={busy} className="w-full rounded-xl bg-orange-glow px-4 py-2.5 text-sm font-bold text-ink-950 disabled:opacity-60">
+            {busy ? 'Saving…' : 'Save my account'}
+          </button>
+          <button type="button" onClick={() => setMode('pick')} className="w-full text-center text-xs text-white/50 hover:text-white">
+            Back
+          </button>
+        </form>
+      ) : (
+        <div className="mt-3 space-y-2">
+          {google && <GoogleButton link label="Save with Google" />}
+          <button
+            onClick={() => setMode('email')}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/10"
+          >
+            <EnvelopeSimple weight="bold" size={18} /> Save with email
+          </button>
+          <p className="pt-1 text-center text-xs text-white/50">
+            Already have an account?{' '}
+            <Link to="/login" className="font-semibold text-orange-glow hover:underline underline-offset-2">
+              Log in
+            </Link>
+          </p>
+        </div>
+      )}
+      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+    </motion.div>
   )
 }
-
 
 /** "or" line between the Google button and the email form (hidden while Google is off). */
 export function OrDivider() {

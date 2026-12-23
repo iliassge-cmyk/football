@@ -116,6 +116,21 @@ export async function linkGoogle() {
   if (error) throw error
 }
 
+/**
+ * Keeps the anonymous account and adds an email and a password to it (2026-12-23). With "Confirm email" off in Supabase the
+ * account is saved at once: returns { pending: false }. If Supabase still asks for a confirmation, it sends a link
+ * (opens /reset-password?new=1 to pick the password again) and this returns { pending: true }.
+ */
+export async function linkEmail(email, password) {
+  if (!supabase) throw new Error('Accounts are not available right now.')
+  const { data, error } = await supabase.auth.updateUser({ email }, { emailRedirectTo: `${window.location.origin}/reset-password?new=1` })
+  if (error) throw error
+  if (data.user?.email?.toLowerCase() !== email.toLowerCase()) return { pending: true }
+  const { error: pwError } = await supabase.auth.updateUser({ password })
+  if (pwError) throw pwError
+  return { pending: false }
+}
+
 /** Sets the player's name (the first chosen name has no 30-day cooldown, see supabase/auto-accounts.sql). */
 export async function setUsername(userId, username) {
   if (!supabase) throw new Error('Accounts are not available right now.')

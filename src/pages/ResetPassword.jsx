@@ -16,6 +16,8 @@ export default function ResetPassword() {
   const [done, setDone] = useState(false)
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  // ?new=1: opened from the "save your account with email" link; the account is kept, only a password is missing
+  const isNew = new URLSearchParams(window.location.search).has('new')
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -38,7 +40,7 @@ export default function ResetPassword() {
 
   if (done) {
     return (
-      <AuthShell title="Password changed">
+      <AuthShell title={isNew ? 'Account saved' : 'Password changed'}>
         <div className="flex flex-col items-center text-center">
           <CheckCircle weight="fill" size={56} className="text-emerald-400" />
           <p className="mt-3 text-sm text-white/70">All set - taking you to your profile…</p>
@@ -66,13 +68,13 @@ export default function ResetPassword() {
   }
 
   return (
-    <AuthShell title="Choose a new password" subtitle={`For ${user.email}`}>
+    <AuthShell title={isNew ? 'Pick your password' : 'Choose a new password'} subtitle={isNew ? `Email confirmed. Log in with ${user.email} on any device.` : `For ${user.email}`}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <Field label="New password" type="password" required minLength={8} autoComplete="new-password" placeholder="At least 8 characters" value={password} onChange={(e) => setPassword(e.target.value)} />
         <Field label="Repeat it" type="password" required minLength={8} autoComplete="new-password" placeholder="Same password again" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
         {error && <Notice>{error}</Notice>}
         <SubmitButton loading={loading} loadingText="Saving…">
-          Save new password
+          {isNew ? 'Save my account' : 'Save new password'}
         </SubmitButton>
       </form>
     </AuthShell>

@@ -1,10 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- TopBin icon (2026-12-23): a goal seen from the front, the ball in the top corner ("top bin").
+       Square and edge to edge, so Google's round crop and the iPhone's rounded crop both show only the dark ground. -->
   <defs>
-    <linearGradient id="bGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fb7a24"/>
-      <stop offset="100%" stop-color="#f5b942"/>
+    <radialGradient id="glow" cx="0.68" cy="0.36" r="0.6">
+      <stop offset="0" stop-color="#fb7a24" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#fb7a24" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5b942"/>
+      <stop offset="1" stop-color="#fb7a24"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#120a06"/>
-  <text x="32" y="45" font-family="Arial, sans-serif" font-size="38" font-weight="800" fill="url(#bGrad)" text-anchor="middle">B</text>
+  <rect width="64" height="64" fill="#120a06"/>
+  <rect width="64" height="64" fill="url(#glow)"/>
+  <!-- net -->
+  <g stroke="#ffffff" stroke-opacity="0.16" stroke-width="1">
+    <path d="M22 20v26M28 20v26M34 20v26M40 20v26M16 26h36M16 32h36M16 38h36"/>
+  </g>
+  <!-- goal frame -->
+  <path d="M14 48V18h36v30" fill="none" stroke="#fff7ee" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- ball in the top corner -->
+  <circle cx="42.5" cy="25.5" r="7" fill="url(#ball)"/>
+  <path d="M42.5 21.6l3.2 2.3-1.2 3.8h-4l-1.2-3.8z" fill="#120a06"/>
 </svg>
