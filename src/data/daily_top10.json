@@ -6261,11 +6261,11 @@
    },
    {
     "rank": 4,
-    "name": "Ángel Di María"
+    "name": "Cristiano Ronaldo"
    },
    {
     "rank": 5,
-    "name": "Cristiano Ronaldo"
+    "name": "Ángel Di María"
    },
    {
     "rank": 6,
@@ -6281,11 +6281,11 @@
    },
    {
     "rank": 9,
-    "name": "Christian Eriksen"
+    "name": "Karim Benzema"
    },
    {
     "rank": 10,
-    "name": "Karim Benzema"
+    "name": "Riyad Mahrez"
    }
   ],
   "also_ran": [
@@ -6323,7 +6323,7 @@
   "question_type": "player",
   "source_primary": "Computed from players.json (Transfermarkt data), refreshed before the day",
   "source_secondary": null,
-  "verified_date": "2026-12-11"
+  "verified_date": "2026-12-27"
  },
  {
   "date": "2026-12-30",
