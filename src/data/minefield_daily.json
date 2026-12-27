@@ -11034,5 +11034,94 @@
   ],
   "source": "https://www.arsenal.com/node/12083 https://www.premierleague.com/en/news/59016 https://www.skysports.com/football/news/15118/9520756/where-are-the-invincibles-now",
   "verified_date": "2026-12-23"
+ },
+ {
+  "date": "2027-02-10",
+  "title": "Players with 150+ career assists",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Zlatan Ibrahimović",
+    "meets_criteria": true,
+    "actual_value": "185 assists"
+   },
+   {
+    "name": "Luís Figo",
+    "meets_criteria": true,
+    "actual_value": "274 assists"
+   },
+   {
+    "name": "Dimitri Payet",
+    "meets_criteria": true,
+    "actual_value": "205 assists"
+   },
+   {
+    "name": "Lionel Messi",
+    "meets_criteria": true,
+    "actual_value": "418 assists"
+   },
+   {
+    "name": "Christian Eriksen",
+    "meets_criteria": true,
+    "actual_value": "205 assists"
+   },
+   {
+    "name": "Bruno Fernandes",
+    "meets_criteria": true,
+    "actual_value": "186 assists"
+   },
+   {
+    "name": "Xavi Hernández",
+    "meets_criteria": true,
+    "actual_value": "232 assists"
+   },
+   {
+    "name": "Mesut Özil",
+    "meets_criteria": true,
+    "actual_value": "240 assists"
+   },
+   {
+    "name": "Lukas Podolski",
+    "meets_criteria": true,
+    "actual_value": "170 assists"
+   },
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": true,
+    "actual_value": "175 assists"
+   },
+   {
+    "name": "Jonathan David",
+    "meets_criteria": false,
+    "actual_value": "72 assists"
+   },
+   {
+    "name": "Didier Drogba",
+    "meets_criteria": false,
+    "actual_value": "74 assists"
+   },
+   {
+    "name": "Steven Gerrard",
+    "meets_criteria": false,
+    "actual_value": "84 assists"
+   },
+   {
+    "name": "Jack Grealish",
+    "meets_criteria": false,
+    "actual_value": "78 assists"
+   },
+   {
+    "name": "David Raum",
+    "meets_criteria": false,
+    "actual_value": "69 assists"
+   },
+   {
+    "name": "Marcus Rashford",
+    "meets_criteria": false,
+    "actual_value": "89 assists"
+   }
+  ],
+  "source": "TopBin player database (players.json)",
+  "verified_date": "2026-12-27"
  }
 ]
