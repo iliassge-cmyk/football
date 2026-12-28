@@ -11123,5 +11123,94 @@
   ],
   "source": "TopBin player database (players.json)",
   "verified_date": "2026-12-27"
+ },
+ {
+  "date": "2027-02-11",
+  "title": "Players with 175+ career goals",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Hugo Sánchez",
+    "meets_criteria": true,
+    "actual_value": "314 goals"
+   },
+   {
+    "name": "Klaas-Jan Huntelaar",
+    "meets_criteria": true,
+    "actual_value": "431 goals"
+   },
+   {
+    "name": "Bobby Charlton",
+    "meets_criteria": true,
+    "actual_value": "298 goals"
+   },
+   {
+    "name": "Francesco Totti",
+    "meets_criteria": true,
+    "actual_value": "316 goals"
+   },
+   {
+    "name": "Hristo Stoichkov",
+    "meets_criteria": true,
+    "actual_value": "305 goals"
+   },
+   {
+    "name": "Jupp Heynckes",
+    "meets_criteria": true,
+    "actual_value": "354 goals"
+   },
+   {
+    "name": "Giovane Élber",
+    "meets_criteria": true,
+    "actual_value": "299 goals"
+   },
+   {
+    "name": "Mario Gómez",
+    "meets_criteria": true,
+    "actual_value": "317 goals"
+   },
+   {
+    "name": "Arjen Robben",
+    "meets_criteria": true,
+    "actual_value": "246 goals"
+   },
+   {
+    "name": "Roberto Mancini",
+    "meets_criteria": true,
+    "actual_value": "213 goals"
+   },
+   {
+    "name": "Christian Pulisic",
+    "meets_criteria": false,
+    "actual_value": "131 goals"
+   },
+   {
+    "name": "José Antonio Reyes",
+    "meets_criteria": false,
+    "actual_value": "99 goals"
+   },
+   {
+    "name": "Frank Rijkaard",
+    "meets_criteria": false,
+    "actual_value": "107 goals"
+   },
+   {
+    "name": "Evanilson",
+    "meets_criteria": false,
+    "actual_value": "96 goals"
+   },
+   {
+    "name": "Igor Thiago",
+    "meets_criteria": false,
+    "actual_value": "92 goals"
+   },
+   {
+    "name": "Thierno Barry",
+    "meets_criteria": false,
+    "actual_value": "83 goals"
+   }
+  ],
+  "source": "TopBin player database (players.json)",
+  "verified_date": "2026-12-28"
  }
 ]
