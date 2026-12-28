@@ -1,0 +1,23 @@
+name: Check names
+
+# One club or footballer must not stand in the data under two names (Brighton / Brighton & Hove Albion on 2026-12-28, PSG before that):
+# in the Top 10 the second spelling counted as a wrong answer. Fails with the list of pairs, changes nothing. What to do: scripts/check-names.mjs.
+on:
+  push:
+    paths: ["src/data/**", "src/lib/clubAlias.js", "src/lib/playerAlias.js", "scripts/check-names.mjs"]
+  schedule:
+    - cron: "40 5 * * *" # the automatic data commits do not start a push run
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-names.mjs

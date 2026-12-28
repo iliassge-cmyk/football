@@ -45,23 +45,6 @@
     ]
   },
   {
-    "id": "ronaldo-nazario",
-    "name": "Ronaldo Nazário",
-    "club": "Corinthians",
-    "nationality": "Brazil",
-    "position": "Forward",
-    "career_goals": 418,
-    "career_assists": 54,
-    "market_value_eur": 0,
-    "silhouette_variant": "striker_1",
-    "club_crest_url": "/assets/clubs/corinthians.svg",
-    "source": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)",
-    "verified_date": null,
-    "born": "1976-09-22",
-    "status": "retired",
-    "club_id": "corinthians"
-  },
-  {
     "id": "ronaldinho",
     "name": "Ronaldinho",
     "club": "Fluminense Football Club",
@@ -134,7 +117,7 @@
       "ac-milan",
       "bologna-fc-1909",
       "inter-milan",
-      "brescia-calcio-2025"
+      "brescia"
     ],
     "titles": {
       "Winner Ballon d'Or": 1,
@@ -194,7 +177,7 @@
   {
     "id": "thierry-henry",
     "name": "Thierry Henry",
-    "club": "New York Red Bulls",
+    "club": "Red Bull New York",
     "nationality": "France",
     "position": "Forward",
     "career_goals": 411,
@@ -206,7 +189,7 @@
     "verified_date": "2026-09-14",
     "born": "1977-08-17",
     "status": "retired",
-    "club_id": "new-york-red-bulls",
+    "club_id": "red-bull-new-york",
     "clubs": [
       "as-monaco",
       "juventus-fc",
@@ -330,7 +313,7 @@
   {
     "id": "lothar-matthaus",
     "name": "Lothar Matthäus",
-    "club": "New York/New Jersey MetroStars",
+    "club": "Red Bull New York",
     "nationality": "Germany",
     "position": "Midfielder",
     "career_goals": 227,
@@ -342,7 +325,7 @@
     "verified_date": null,
     "born": "1961-03-21",
     "status": "retired",
-    "club_id": "new-york-new-jersey-metrostars",
+    "club_id": "red-bull-new-york",
     "clubs": [
       "borussia-monchengladbach",
       "bayern-munich",
@@ -1325,7 +1308,7 @@
   {
     "id": "harry-kane",
     "name": "Harry Kane",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "England",
     "position": "Forward",
     "career_goals": 545,
@@ -2417,7 +2400,7 @@
   {
     "id": "jamal-musiala",
     "name": "Jamal Musiala",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Midfielder",
     "career_goals": 83,
@@ -2748,7 +2731,7 @@
   {
     "id": "joshua-kimmich",
     "name": "Joshua Kimmich",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Midfielder",
     "career_goals": 62,
@@ -3176,7 +3159,7 @@
   {
     "id": "alphonso-davies",
     "name": "Alphonso Davies",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Canada",
     "position": "Defender",
     "career_goals": 47,
@@ -3485,7 +3468,7 @@
   {
     "id": "manuel-neuer",
     "name": "Manuel Neuer",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Goalkeeper",
     "career_goals": 0,
@@ -3678,7 +3661,7 @@
   {
     "id": "pierre-emerick-aubameyang",
     "name": "Pierre-Emerick Aubameyang",
-    "club": "Deportivo A Coruña",
+    "club": "Deportivo de La Coruña",
     "nationality": "Gabon",
     "position": "Forward",
     "career_goals": 416,
@@ -6064,7 +6047,7 @@
   {
     "id": "marc-casado",
     "name": "Marc Casadó",
-    "club": "Deportivo A Coruña",
+    "club": "Deportivo de La Coruña",
     "nationality": "Spain",
     "position": "Midfielder",
     "career_goals": 1,
@@ -6365,7 +6348,7 @@
   {
     "id": "jose-gimenez",
     "name": "José Giménez",
-    "club": "Deportivo A Coruña",
+    "club": "Deportivo de La Coruña",
     "nationality": "Uruguay",
     "position": "Defender",
     "career_goals": 22,
@@ -14518,7 +14501,7 @@
   {
     "id": "sven-ulreich",
     "name": "Sven Ulreich",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Goalkeeper",
     "career_goals": 0,
@@ -14559,7 +14542,7 @@
   {
     "id": "jonas-urbig",
     "name": "Jonas Urbig",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Goalkeeper",
     "career_goals": 0,
@@ -14591,7 +14574,7 @@
   {
     "id": "dayot-upamecano",
     "name": "Dayot Upamecano",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "France",
     "position": "Defender",
     "career_goals": 19,
@@ -14628,7 +14611,7 @@
   {
     "id": "jonathan-tah",
     "name": "Jonathan Tah",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Defender",
     "career_goals": 22,
@@ -14667,7 +14650,7 @@
   {
     "id": "hiroki-ito",
     "name": "Hiroki Ito",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Japan",
     "position": "Defender",
     "career_goals": 11,
@@ -14701,7 +14684,7 @@
   {
     "id": "raphael-guerreiro",
     "name": "Raphaël Guerreiro",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Portugal",
     "position": "Midfielder",
     "career_goals": 73,
@@ -14741,7 +14724,7 @@
   {
     "id": "josip-stanisic",
     "name": "Josip Stanišić",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Croatia",
     "position": "Defender",
     "career_goals": 8,
@@ -14773,7 +14756,7 @@
   {
     "id": "konrad-laimer",
     "name": "Konrad Laimer",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Austria",
     "position": "Defender",
     "career_goals": 39,
@@ -14859,7 +14842,7 @@
   {
     "id": "tom-bischof",
     "name": "Tom Bischof",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Defender",
     "career_goals": 11,
@@ -14889,7 +14872,7 @@
   {
     "id": "aleksandar-pavlovic",
     "name": "Aleksandar Pavlović",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Midfielder",
     "career_goals": 13,
@@ -14918,7 +14901,7 @@
   {
     "id": "michael-olise",
     "name": "Michael Olise",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "France",
     "position": "Forward",
     "career_goals": 92,
@@ -14949,7 +14932,7 @@
   {
     "id": "serge-gnabry",
     "name": "Serge Gnabry",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Midfielder",
     "career_goals": 152,
@@ -14992,7 +14975,7 @@
   {
     "id": "luis-diaz-bayern",
     "name": "Luis Díaz",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Colombia",
     "position": "Forward",
     "career_goals": 157,
@@ -21645,7 +21628,7 @@
     "clubs": [
       "az-alkmaar",
       "ajax-amsterdam",
-      "guangzhou-fc-1954-2024",
+      "guangzhou-fc",
       "sporting-cp",
       "sevilla-fc",
       "getafe-cf"
@@ -24111,7 +24094,17 @@
     "source": "https://www.fotmob.com/players/845943/cristian-casseres",
     "verified_date": "2026-10-08",
     "born": "2000-01-20",
-    "club_id": "fc-toulouse"
+    "club_id": "fc-toulouse",
+    "tm_id": "467632",
+    "clubs": [
+      "red-bull-new-york",
+      "fc-toulouse"
+    ],
+    "titles": {},
+    "coaches": [
+      "40683",
+      "5801"
+    ]
   },
   {
     "id": "giovanni-reyna",
@@ -27589,7 +27582,7 @@
     "status": "retired",
     "club_id": "juventus-fc",
     "clubs": [
-      "brescia-calcio-2025",
+      "brescia",
       "inter-milan",
       "reggina-calcio",
       "ac-milan",
@@ -27800,23 +27793,6 @@
     "coaches": [
       "3351"
     ]
-  },
-  {
-    "id": "cha-bum-kun",
-    "name": "Cha Bum-kun",
-    "club": "Bayer 04 Leverkusen",
-    "nationality": "South Korea",
-    "position": "Forward",
-    "career_goals": 117,
-    "career_assists": 0,
-    "market_value_eur": 0,
-    "silhouette_variant": "striker_1",
-    "club_crest_url": "/assets/clubs/bayer-04-leverkusen.svg",
-    "source": "https://www.bayer04.de/en-us/news/bayer04/bum-kun-cha-the-most-important-goal-of-my-life",
-    "verified_date": "2026-09-15",
-    "born": "1953-05-21",
-    "status": "retired",
-    "club_id": "bayer-04-leverkusen"
   },
   {
     "id": "claude-makelele",
@@ -28276,7 +28252,7 @@
   {
     "id": "garrincha",
     "name": "Garrincha",
-    "club": "Botafogo",
+    "club": "Botafogo de Futebol e Regatas",
     "nationality": "Brazil",
     "position": "Forward",
     "career_goals": 112,
@@ -28288,7 +28264,7 @@
     "verified_date": "2026-09-15",
     "born": "1933-10-28",
     "status": "retired",
-    "club_id": "botafogo",
+    "club_id": "botafogo-de-futebol-e-regatas",
     "clubs": [
       "botafogo-de-futebol-e-regatas",
       "sport-club-corinthians-paulista",
@@ -28494,7 +28470,7 @@
     "club_id": "galatasaray",
     "clubs": [
       "real-madrid",
-      "brescia-calcio-2025",
+      "brescia",
       "fc-barcelona",
       "galatasaray"
     ],
@@ -28715,7 +28691,7 @@
   {
     "id": "jairzinho",
     "name": "Jairzinho",
-    "club": "Botafogo",
+    "club": "Botafogo de Futebol e Regatas",
     "nationality": "Brazil",
     "position": "Forward",
     "career_goals": 214,
@@ -28727,7 +28703,7 @@
     "verified_date": "2026-09-15",
     "born": "1944-12-25",
     "status": "retired",
-    "club_id": "botafogo",
+    "club_id": "botafogo-de-futebol-e-regatas",
     "clubs": [
       "botafogo-de-futebol-e-regatas",
       "olympique-marseille",
@@ -29932,7 +29908,7 @@
   {
     "id": "socrates",
     "name": "Sócrates",
-    "club": "Corinthians",
+    "club": "Sport Club Corinthians Paulista",
     "nationality": "Brazil",
     "position": "Midfielder",
     "career_goals": 219,
@@ -29944,7 +29920,7 @@
     "verified_date": "2026-09-15",
     "born": "1954-02-19",
     "status": "retired",
-    "club_id": "corinthians",
+    "club_id": "sport-club-corinthians-paulista",
     "clubs": [
       "sport-club-corinthians-paulista",
       "acf-fiorentina",
@@ -32670,7 +32646,7 @@
     "born": "1993-02-17",
     "club_id": "hellas-verona",
     "clubs": [
-      "brescia-calcio-2025",
+      "brescia",
       "juventus-fc",
       "spezia-calcio",
       "frosinone-calcio",
@@ -32748,7 +32724,7 @@
       "ssc-bari",
       "as-roma",
       "ac-carpi",
-      "brescia-calcio-2025",
+      "brescia",
       "fc-empoli",
       "genoa-cfc"
     ],
@@ -35346,7 +35322,7 @@
   {
     "id": "lennart-karl",
     "name": "Lennart Karl",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Forward",
     "career_goals": 13,
@@ -38731,7 +38707,7 @@
       "real-madrid",
       "manchester-city",
       "ac-milan",
-      "guangzhou-fc-1954-2024",
+      "guangzhou-fc",
       "clube-atletico-mineiro",
       "sivasspor",
       "istanbul-basaksehir"
@@ -38915,7 +38891,7 @@
     "clubs": [
       "sport-club-corinthians-paulista",
       "tottenham-hotspur",
-      "guangzhou-fc-1954-2024",
+      "guangzhou-fc",
       "fc-barcelona"
     ],
     "titles": {
@@ -39711,7 +39687,7 @@
   {
     "id": "mario-balotelli",
     "name": "Mario Balotelli",
-    "club": "Al-Ittifaq FC",
+    "club": "Al-Ettifaq FC",
     "nationality": "Italy",
     "position": "Forward",
     "career_goals": 204,
@@ -39730,7 +39706,7 @@
       "liverpool-fc",
       "ogc-nice",
       "olympique-marseille",
-      "brescia-calcio-2025",
+      "brescia",
       "ac-monza",
       "adana-demirspor",
       "fc-sion",
@@ -39790,7 +39766,7 @@
   {
     "id": "diego-costa",
     "name": "Diego Costa",
-    "club": "Botafogo",
+    "club": "Botafogo de Futebol e Regatas",
     "nationality": "Spain",
     "position": "Forward",
     "career_goals": 203,
@@ -39802,7 +39778,7 @@
     "verified_date": null,
     "born": "1988-10-07",
     "status": "retired",
-    "club_id": "botafogo",
+    "club_id": "botafogo-de-futebol-e-regatas",
     "clubs": [
       "sc-braga",
       "atletico-de-madrid",
@@ -40089,7 +40065,7 @@
   {
     "id": "kim-min-jae",
     "name": "Kim Min-jae",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "South Korea",
     "position": "Defender",
     "career_goals": 15,
@@ -40127,7 +40103,7 @@
   {
     "id": "nathaniel-brown",
     "name": "Nathaniel Brown",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Defender",
     "career_goals": 15,
@@ -40157,7 +40133,7 @@
   {
     "id": "ismael-saibari",
     "name": "Ismael Saibari",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Morocco",
     "position": "Midfielder",
     "career_goals": 60,
@@ -40555,7 +40531,7 @@
     "born": "2000-05-08",
     "club_id": "tottenham-hotspur",
     "clubs": [
-      "brescia-calcio-2025",
+      "brescia",
       "ac-milan",
       "newcastle-united",
       "tottenham-hotspur"
@@ -42907,7 +42883,7 @@
     "clubs": [
       "csd-colo-colo",
       "borussia-dortmund",
-      "guangzhou-fc-1954-2024",
+      "guangzhou-fc",
       "spartak-moscow",
       "montpellier-hsc",
       "sociedade-esportiva-palmeiras",
@@ -43499,7 +43475,7 @@
       "acf-fiorentina",
       "genoa-cfc",
       "bologna-fc-1909",
-      "guangzhou-fc-1954-2024",
+      "guangzhou-fc",
       "palermo",
       "fc-empoli",
       "delfino-pescara-1936",
@@ -43564,7 +43540,7 @@
   {
     "id": "aleksandr-kerzhakov",
     "name": "Aleksandr Kerzhakov",
-    "club": "Zenit St. Petersburg",
+    "club": "Zenit Saint Petersburg",
     "nationality": "Russia",
     "position": "Forward",
     "career_goals": 241,
@@ -43576,7 +43552,7 @@
     "verified_date": "2026-12-13",
     "born": "1982-11-27",
     "status": "retired",
-    "club_id": "zenit-st-petersburg",
+    "club_id": "zenit-saint-petersburg",
     "tm_id": "15381",
     "clubs": [
       "zenit-saint-petersburg",
@@ -44171,7 +44147,7 @@
   },
   {
     "id": "bum-kun-cha",
-    "name": "Bum-kun Cha",
+    "name": "Cha Bum-kun",
     "club": "Bayer 04 Leverkusen",
     "nationality": "South Korea",
     "position": "Forward",
@@ -44430,7 +44406,7 @@
   {
     "id": "claudio-marchisio",
     "name": "Claudio Marchisio",
-    "club": "Zenit St. Petersburg",
+    "club": "Zenit Saint Petersburg",
     "nationality": "Italy",
     "position": "Midfielder",
     "career_goals": 47,
@@ -44442,7 +44418,7 @@
     "verified_date": "2026-12-13",
     "born": "1986-01-19",
     "status": "retired",
-    "club_id": "zenit-st-petersburg",
+    "club_id": "zenit-saint-petersburg",
     "tm_id": "44716",
     "clubs": [
       "juventus-fc",
@@ -44469,7 +44445,7 @@
   {
     "id": "claudio-ranieri",
     "name": "Claudio Ranieri",
-    "club": "Palermo FC",
+    "club": "Palermo",
     "nationality": "Italy",
     "position": "Defender",
     "career_goals": 11,
@@ -44481,7 +44457,7 @@
     "verified_date": "2026-12-13",
     "born": "1951-10-20",
     "status": "retired",
-    "club_id": "palermo-fc",
+    "club_id": "palermo",
     "tm_id": "169654",
     "clubs": [
       "as-roma",
@@ -46066,7 +46042,7 @@
   {
     "id": "joe-hart",
     "name": "Joe Hart",
-    "club": "Celtic FC",
+    "club": "Celtic",
     "nationality": "England",
     "position": "Goalkeeper",
     "career_goals": 0,
@@ -46078,7 +46054,7 @@
     "verified_date": "2026-12-13",
     "born": "1987-04-19",
     "status": "retired",
-    "club_id": "celtic-fc",
+    "club_id": "celtic",
     "tm_id": "40204",
     "clubs": [
       "manchester-city",
@@ -46562,7 +46538,7 @@
   {
     "id": "kasper-schmeichel",
     "name": "Kasper Schmeichel",
-    "club": "Celtic FC",
+    "club": "Celtic",
     "nationality": "Denmark",
     "position": "Goalkeeper",
     "career_goals": 0,
@@ -46574,7 +46550,7 @@
     "verified_date": "2026-12-13",
     "born": "1986-11-05",
     "status": "retired",
-    "club_id": "celtic-fc",
+    "club_id": "celtic",
     "tm_id": "16911",
     "clubs": [
       "manchester-city",
@@ -46817,7 +46793,7 @@
   {
     "id": "kolo-toure",
     "name": "Kolo Touré",
-    "club": "Celtic FC",
+    "club": "Celtic",
     "nationality": "Ivory Coast",
     "position": "Defender",
     "career_goals": 25,
@@ -46829,7 +46805,7 @@
     "verified_date": "2026-12-13",
     "born": "1981-03-19",
     "status": "retired",
-    "club_id": "celtic-fc",
+    "club_id": "celtic",
     "tm_id": "3202",
     "clubs": [
       "arsenal-fc",
@@ -47124,7 +47100,7 @@
     "club_id": "jupie-banska-bystrica",
     "tm_id": "38593",
     "clubs": [
-      "brescia-calcio-2025",
+      "brescia",
       "ssc-napoli",
       "trabzonspor"
     ],
@@ -47602,7 +47578,7 @@
   {
     "id": "paul-breitner",
     "name": "Paul Breitner",
-    "club": "FC Bayern Munich",
+    "club": "Bayern Munich",
     "nationality": "Germany",
     "position": "Defender",
     "career_goals": 145,
@@ -47614,7 +47590,7 @@
     "verified_date": "2026-12-13",
     "born": "1951-09-05",
     "status": "retired",
-    "club_id": "fc-bayern-munich",
+    "club_id": "bayern-munich",
     "tm_id": "13766",
     "clubs": [
       "bayern-munich",
@@ -47649,7 +47625,7 @@
     "tm_id": "5950",
     "clubs": [
       "fc-barcelona",
-      "brescia-calcio-2025",
+      "brescia",
       "as-roma"
     ],
     "titles": {
@@ -47985,7 +47961,7 @@
   {
     "id": "ricardo-quaresma",
     "name": "Ricardo Quaresma",
-    "club": "Vitória Guimarães SC",
+    "club": "Vitória Guimarães",
     "nationality": "Portugal",
     "position": "Forward",
     "career_goals": 130,
@@ -47997,7 +47973,7 @@
     "verified_date": "2026-12-13",
     "born": "1983-09-26",
     "status": "retired",
-    "club_id": "vitoria-guimaraes-sc",
+    "club_id": "vitoria-guimaraes",
     "tm_id": "4188",
     "clubs": [
       "sporting-cp",
@@ -48188,7 +48164,7 @@
   },
   {
     "id": "ronaldo",
-    "name": "Ronaldo",
+    "name": "Ronaldo Nazário",
     "club": "Sport Club Corinthians Paulista",
     "nationality": "Brazil",
     "position": "Forward",
@@ -48860,7 +48836,7 @@
   {
     "id": "victor-valdes",
     "name": "Víctor Valdés",
-    "club": "Middlesbrough FC",
+    "club": "Middlesbrough",
     "nationality": "Spain",
     "position": "Goalkeeper",
     "career_goals": 0,
@@ -48872,7 +48848,7 @@
     "verified_date": "2026-12-13",
     "born": "1982-01-14",
     "status": "retired",
-    "club_id": "middlesbrough-fc",
+    "club_id": "middlesbrough",
     "tm_id": "7589",
     "clubs": [
       "fc-barcelona",

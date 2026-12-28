@@ -132,7 +132,9 @@
   {
     "id": "al-ahli-jeddah",
     "name": "Al Ahli Jeddah",
-    "aliases": [],
+    "aliases": [
+      "Al-Ahli SFC"
+    ],
     "logo": "al-ahli-jeddah"
   },
   {
@@ -140,18 +142,6 @@
     "name": "Al Arabi Doha",
     "aliases": [],
     "logo": "al-arabi-doha"
-  },
-  {
-    "id": "al-hilal-riyadh",
-    "name": "Al Hilal Riyadh",
-    "aliases": [],
-    "logo": "al-hilal-sfc"
-  },
-  {
-    "id": "al-qadisiya",
-    "name": "Al Qadisiya",
-    "aliases": [],
-    "logo": null
   },
   {
     "id": "al-ain-fc",
@@ -201,6 +191,7 @@
     "id": "al-hilal-sfc",
     "name": "Al-Hilal SFC",
     "aliases": [
+      "Al Hilal Riyadh",
       "Al-Hilal"
     ],
     "logo": "al-hilal-sfc",
@@ -239,6 +230,7 @@
     "id": "al-qadsiah-fc",
     "name": "Al-Qadsiah FC",
     "aliases": [
+      "Al Qadisiya",
       "Al-Qadsiah"
     ],
     "logo": "al-qadsiah-fc",
@@ -266,14 +258,6 @@
     "logo": null
   },
   {
-    "id": "alaves",
-    "name": "Alavés",
-    "aliases": [],
-    "logo": "alaves",
-    "lon": -2.67,
-    "lat": 42.85
-  },
-  {
     "id": "amed-sk",
     "name": "Amed SK",
     "aliases": [],
@@ -288,14 +272,6 @@
     "logo": "amiens",
     "lon": 2.3,
     "lat": 49.89
-  },
-  {
-    "id": "anderlecht",
-    "name": "Anderlecht",
-    "aliases": [],
-    "logo": "anderlecht",
-    "lon": 4.31,
-    "lat": 50.83
   },
   {
     "id": "angers-sco",
@@ -350,12 +326,6 @@
     "logo": "as-roma",
     "lon": 12.5,
     "lat": 41.9
-  },
-  {
-    "id": "ascoli-picchio",
-    "name": "Ascoli Picchio",
-    "aliases": [],
-    "logo": "ascoli-calcio"
   },
   {
     "id": "aston-villa",
@@ -516,14 +486,6 @@
     "lat": 44.49
   },
   {
-    "id": "bordeaux",
-    "name": "Bordeaux",
-    "aliases": [],
-    "logo": "bordeaux",
-    "lon": -0.58,
-    "lat": 44.84
-  },
-  {
     "id": "borussia-dortmund",
     "name": "Borussia Dortmund",
     "aliases": [],
@@ -532,29 +494,21 @@
     "lat": 51.51
   },
   {
-    "id": "borussia-m-gladbach",
-    "name": "Borussia M'gladbach",
-    "aliases": [],
+    "id": "borussia-monchengladbach",
+    "name": "Borussia Mönchengladbach",
+    "aliases": [
+      "Borussia M'gladbach"
+    ],
     "logo": "borussia-m-gladbach",
     "lon": 6.44,
     "lat": 51.19
   },
   {
-    "id": "borussia-monchengladbach",
-    "name": "Borussia Mönchengladbach",
-    "aliases": [],
-    "logo": "borussia-m-gladbach"
-  },
-  {
-    "id": "botafogo",
-    "name": "Botafogo",
-    "aliases": [],
-    "logo": "botafogo"
-  },
-  {
     "id": "botafogo-de-futebol-e-regatas",
     "name": "Botafogo de Futebol e Regatas",
-    "aliases": [],
+    "aliases": [
+      "Botafogo"
+    ],
     "logo": "botafogo"
   },
   {
@@ -571,17 +525,12 @@
     "id": "brescia",
     "name": "Brescia",
     "aliases": [
-      "Brescia Calcio"
+      "Brescia Calcio",
+      "Brescia Calcio (- 2025)"
     ],
     "logo": "brescia",
     "lon": 10.21,
     "lat": 45.54
-  },
-  {
-    "id": "brescia-calcio-2025",
-    "name": "Brescia Calcio (- 2025)",
-    "aliases": [],
-    "logo": "brescia"
   },
   {
     "id": "brighton-hove-albion",
@@ -741,19 +690,12 @@
     "id": "cf-montreal",
     "name": "CF Montréal",
     "aliases": [
-      "Montreal"
+      "Montreal",
+      "Montreal Impact"
     ],
     "logo": "cf-montreal",
     "lon": -73.55,
     "lat": 45.5
-  },
-  {
-    "id": "charleroi",
-    "name": "Charleroi",
-    "aliases": [],
-    "logo": "charleroi",
-    "lon": 4.44,
-    "lat": 50.41
   },
   {
     "id": "chelsea-fc",
@@ -793,18 +735,14 @@
     "lat": -25.45
   },
   {
-    "id": "club-brugge",
-    "name": "Club Brugge",
-    "aliases": [],
+    "id": "club-brugge-kv",
+    "name": "Club Brugge KV",
+    "aliases": [
+      "Club Brugge"
+    ],
     "logo": "club-brugge",
     "lon": 3.22,
     "lat": 51.21
-  },
-  {
-    "id": "club-brugge-kv",
-    "name": "Club Brugge KV",
-    "aliases": [],
-    "logo": "club-brugge"
   },
   {
     "id": "club-estudiantes-de-la-plata",
@@ -857,24 +795,14 @@
     "lat": 45.81
   },
   {
-    "id": "corinthians",
-    "name": "Corinthians",
-    "aliases": [],
-    "logo": "corinthians"
-  },
-  {
-    "id": "coventry",
-    "name": "Coventry",
-    "aliases": [],
+    "id": "coventry-city",
+    "name": "Coventry City",
+    "aliases": [
+      "Coventry"
+    ],
     "logo": "coventry",
     "lon": -1.51,
     "lat": 52.41
-  },
-  {
-    "id": "coventry-city",
-    "name": "Coventry City",
-    "aliases": [],
-    "logo": "coventry"
   },
   {
     "id": "cr-flamengo",
@@ -963,8 +891,12 @@
   {
     "id": "deportivo-alaves",
     "name": "Deportivo Alavés",
-    "aliases": [],
-    "logo": "alaves"
+    "aliases": [
+      "Alavés"
+    ],
+    "logo": "alaves",
+    "lon": -2.67,
+    "lat": 42.85
   },
   {
     "id": "deportivo-de-la-coruna",
@@ -1006,14 +938,6 @@
     "logo": "dinamo-tbilisi",
     "lon": 44.8,
     "lat": 41.72
-  },
-  {
-    "id": "dinamo-zagreb",
-    "name": "Dinamo Zagreb",
-    "aliases": [],
-    "logo": "dinamo-zagreb",
-    "lon": 15.98,
-    "lat": 45.81
   },
   {
     "id": "dundee-united-fc",
@@ -1119,12 +1043,6 @@
     "lat": 41.38
   },
   {
-    "id": "fc-bari-1908",
-    "name": "FC Bari 1908",
-    "aliases": [],
-    "logo": "bari"
-  },
-  {
     "id": "fc-basel-1893",
     "name": "FC Basel 1893",
     "aliases": [
@@ -1149,8 +1067,12 @@
   {
     "id": "fc-girondins-bordeaux",
     "name": "FC Girondins Bordeaux",
-    "aliases": [],
-    "logo": "bordeaux"
+    "aliases": [
+      "Bordeaux"
+    ],
+    "logo": "bordeaux",
+    "lon": -0.58,
+    "lat": 44.84
   },
   {
     "id": "fc-midtjylland",
@@ -1307,14 +1229,6 @@
     "lat": 44.41
   },
   {
-    "id": "gent",
-    "name": "Gent",
-    "aliases": [],
-    "logo": "gent",
-    "lon": 3.72,
-    "lat": 51.05
-  },
-  {
     "id": "germany",
     "name": "Germany",
     "aliases": [],
@@ -1350,8 +1264,12 @@
   {
     "id": "gnk-dinamo-zagreb",
     "name": "GNK Dinamo Zagreb",
-    "aliases": [],
-    "logo": "dinamo-zagreb"
+    "aliases": [
+      "Dinamo Zagreb"
+    ],
+    "logo": "dinamo-zagreb",
+    "lon": 15.98,
+    "lat": 45.81
   },
   {
     "id": "gornik-zabrze",
@@ -1399,16 +1317,12 @@
     "lat": 53.22
   },
   {
-    "id": "guangzhou-evergrande-taobao",
-    "name": "Guangzhou Evergrande Taobao",
-    "aliases": [],
-    "logo": "guangzhou-fc"
-  },
-  {
     "id": "guangzhou-fc",
     "name": "Guangzhou FC",
     "aliases": [
-      "Guangzhou Evergrande"
+      "Guangzhou Evergrande",
+      "Guangzhou Evergrande Taobao",
+      "Guangzhou FC (1954 - 2024)"
     ],
     "logo": "guangzhou-fc"
   },
@@ -1437,17 +1351,11 @@
     "lat": 45.44
   },
   {
-    "id": "hertha-berlin",
-    "name": "Hertha Berlin",
-    "aliases": [],
-    "logo": "hertha-bsc",
-    "lon": 13.4,
-    "lat": 52.52
-  },
-  {
     "id": "hertha-bsc",
     "name": "Hertha BSC",
-    "aliases": [],
+    "aliases": [
+      "Hertha Berlin"
+    ],
     "logo": "hertha-bsc",
     "lon": 13.24,
     "lat": 52.51
@@ -1560,8 +1468,12 @@
   {
     "id": "kaa-gent",
     "name": "KAA Gent",
-    "aliases": [],
-    "logo": "gent"
+    "aliases": [
+      "Gent"
+    ],
+    "logo": "gent",
+    "lon": 3.72,
+    "lat": 51.05
   },
   {
     "id": "kaysar-kyzylorda",
@@ -1598,8 +1510,12 @@
   {
     "id": "krc-genk",
     "name": "KRC Genk",
-    "aliases": [],
-    "logo": "rc-genk"
+    "aliases": [
+      "RC Genk"
+    ],
+    "logo": "rc-genk",
+    "lon": 5.5,
+    "lat": 50.97
   },
   {
     "id": "kvc-westerlo",
@@ -1636,7 +1552,9 @@
   {
     "id": "leeds-united",
     "name": "Leeds United",
-    "aliases": [],
+    "aliases": [
+      "Leeds"
+    ],
     "logo": "leeds-united",
     "lon": -1.55,
     "lat": 53.8
@@ -1644,7 +1562,9 @@
   {
     "id": "leicester-city",
     "name": "Leicester City",
-    "aliases": [],
+    "aliases": [
+      "Leicester"
+    ],
     "logo": "leicester-city",
     "lon": -1.13,
     "lat": 52.63
@@ -1822,14 +1742,10 @@
   {
     "id": "montpellier-hsc",
     "name": "Montpellier HSC",
-    "aliases": [],
+    "aliases": [
+      "Montpellier"
+    ],
     "logo": "montpellier"
-  },
-  {
-    "id": "montreal-impact",
-    "name": "Montreal Impact",
-    "aliases": [],
-    "logo": "cf-montreal"
   },
   {
     "id": "mumbai-city-fc",
@@ -1867,21 +1783,11 @@
     "lat": 40.83
   },
   {
-    "id": "new-york-red-bulls",
-    "name": "New York Red Bulls",
-    "aliases": [],
-    "logo": "new-york-red-bulls"
-  },
-  {
-    "id": "new-york-new-jersey-metrostars",
-    "name": "New York/New Jersey MetroStars",
-    "aliases": [],
-    "logo": null
-  },
-  {
     "id": "newcastle-united",
     "name": "Newcastle United",
-    "aliases": [],
+    "aliases": [
+      "Newcastle"
+    ],
     "logo": "newcastle-united",
     "lon": -1.62,
     "lat": 54.98
@@ -1899,16 +1805,6 @@
     "logo": "nk-zagreb",
     "lon": 15.98,
     "lat": 45.81
-  },
-  {
-    "id": "nordsjaelland",
-    "name": "Nordsjaelland",
-    "aliases": [
-      "FC Nordsjaelland"
-    ],
-    "logo": "nordsjaelland",
-    "lon": 12.34,
-    "lat": 55.82
   },
   {
     "id": "northeast-united-fc",
@@ -1933,15 +1829,11 @@
     "lat": 52.95
   },
   {
-    "id": "novara-calcio-1908",
-    "name": "Novara Calcio 1908",
-    "aliases": [],
-    "logo": "novara"
-  },
-  {
     "id": "novara-fc",
     "name": "Novara FC",
-    "aliases": [],
+    "aliases": [
+      "Novara Calcio 1908"
+    ],
     "logo": "novara"
   },
   {
@@ -1984,16 +1876,9 @@
     "id": "olympique-lyon",
     "name": "Olympique Lyon",
     "aliases": [
-      "Lyon"
+      "Lyon",
+      "Olympique Lyonnais"
     ],
-    "logo": "olympique-lyonnais",
-    "lon": 4.83,
-    "lat": 45.76
-  },
-  {
-    "id": "olympique-lyonnais",
-    "name": "Olympique Lyonnais",
-    "aliases": [],
     "logo": "olympique-lyonnais",
     "lon": 4.83,
     "lat": 45.76
@@ -2034,12 +1919,6 @@
     "logo": "palermo",
     "lon": 13.36,
     "lat": 38.12
-  },
-  {
-    "id": "palmeiras",
-    "name": "Palmeiras",
-    "aliases": [],
-    "logo": "palmeiras"
   },
   {
     "id": "paok-thessaloniki",
@@ -2185,14 +2064,6 @@
     "lat": 51.34
   },
   {
-    "id": "rc-genk",
-    "name": "RC Genk",
-    "aliases": [],
-    "logo": "rc-genk",
-    "lon": 5.5,
-    "lat": 50.97
-  },
-  {
     "id": "rc-lens",
     "name": "RC Lens",
     "aliases": [
@@ -2289,22 +2160,22 @@
   {
     "id": "royal-charleroi-sc",
     "name": "Royal Charleroi SC",
-    "aliases": [],
-    "logo": "charleroi"
+    "aliases": [
+      "Charleroi"
+    ],
+    "logo": "charleroi",
+    "lon": 4.44,
+    "lat": 50.41
   },
   {
     "id": "rsc-anderlecht",
     "name": "RSC Anderlecht",
-    "aliases": [],
-    "logo": "anderlecht"
-  },
-  {
-    "id": "ru-saint-gilles",
-    "name": "RU Saint-Gilles",
-    "aliases": [],
-    "logo": "ru-saint-gilles",
-    "lon": 4.33,
-    "lat": 50.82
+    "aliases": [
+      "Anderlecht"
+    ],
+    "logo": "anderlecht",
+    "lon": 4.31,
+    "lat": 50.83
   },
   {
     "id": "rubin-kazan",
@@ -2331,22 +2202,6 @@
     "logo": "saint-etienne",
     "lon": 4.39,
     "lat": 45.44
-  },
-  {
-    "id": "salernitana",
-    "name": "Salernitana",
-    "aliases": [],
-    "logo": "salernitana",
-    "lon": 14.77,
-    "lat": 40.68
-  },
-  {
-    "id": "sampdoria",
-    "name": "Sampdoria",
-    "aliases": [],
-    "logo": "sampdoria",
-    "lon": 8.93,
-    "lat": 44.41
   },
   {
     "id": "sanfrecce-hiroshima",
@@ -2469,12 +2324,6 @@
     "lat": 48
   },
   {
-    "id": "shanghai-greenland-shenhua",
-    "name": "Shanghai Greenland Shenhua",
-    "aliases": [],
-    "logo": "shanghai-shenhua"
-  },
-  {
     "id": "shanghai-port",
     "name": "Shanghai Port",
     "aliases": [],
@@ -2485,7 +2334,9 @@
   {
     "id": "shanghai-shenhua",
     "name": "Shanghai Shenhua",
-    "aliases": [],
+    "aliases": [
+      "Shanghai Greenland Shenhua"
+    ],
     "logo": "shanghai-shenhua",
     "lon": 121.47,
     "lat": 31.22
@@ -2542,7 +2393,9 @@
   {
     "id": "sociedade-esportiva-palmeiras",
     "name": "Sociedade Esportiva Palmeiras",
-    "aliases": [],
+    "aliases": [
+      "Palmeiras"
+    ],
     "logo": "palmeiras"
   },
   {
@@ -2572,16 +2425,12 @@
   {
     "id": "spal",
     "name": "SPAL",
-    "aliases": [],
+    "aliases": [
+      "SPAL 2013"
+    ],
     "logo": "spal",
     "lon": 11.62,
     "lat": 44.84
-  },
-  {
-    "id": "spal-2013",
-    "name": "SPAL 2013",
-    "aliases": [],
-    "logo": "spal"
   },
   {
     "id": "spartak-moscow",
@@ -2600,7 +2449,9 @@
   {
     "id": "sport-club-corinthians-paulista",
     "name": "Sport Club Corinthians Paulista",
-    "aliases": [],
+    "aliases": [
+      "Corinthians"
+    ],
     "logo": "corinthians",
     "lon": -46.47,
     "lat": -23.55
@@ -2635,7 +2486,8 @@
     "id": "ssc-bari",
     "name": "SSC Bari",
     "aliases": [
-      "AS Bari"
+      "AS Bari",
+      "FC Bari 1908"
     ],
     "logo": "bari"
   },
@@ -2735,18 +2587,14 @@
     "lat": 53.07
   },
   {
-    "id": "swansea",
-    "name": "Swansea",
-    "aliases": [],
+    "id": "swansea-city",
+    "name": "Swansea City",
+    "aliases": [
+      "Swansea"
+    ],
     "logo": "swansea",
     "lon": -3.94,
     "lat": 51.62
-  },
-  {
-    "id": "swansea-city",
-    "name": "Swansea City",
-    "aliases": [],
-    "logo": "swansea"
   },
   {
     "id": "tigres-uanl",
@@ -2773,7 +2621,9 @@
   {
     "id": "tottenham-hotspur",
     "name": "Tottenham Hotspur",
-    "aliases": [],
+    "aliases": [
+      "Tottenham"
+    ],
     "logo": "tottenham-hotspur",
     "lon": -0.07,
     "lat": 51.6
@@ -2805,8 +2655,12 @@
   {
     "id": "uc-sampdoria",
     "name": "UC Sampdoria",
-    "aliases": [],
-    "logo": "sampdoria"
+    "aliases": [
+      "Sampdoria"
+    ],
+    "logo": "sampdoria",
+    "lon": 8.93,
+    "lat": 44.41
   },
   {
     "id": "ud-almeria",
@@ -2847,8 +2701,12 @@
   {
     "id": "us-salernitana-1919",
     "name": "US Salernitana 1919",
-    "aliases": [],
-    "logo": "salernitana"
+    "aliases": [
+      "Salernitana"
+    ],
+    "logo": "salernitana",
+    "lon": 14.77,
+    "lat": 40.68
   },
   {
     "id": "us-sassuolo",
@@ -2880,12 +2738,6 @@
     "logo": "vancouver-whitecaps",
     "lon": -123.11,
     "lat": 49.28
-  },
-  {
-    "id": "velez-sarsfield",
-    "name": "Vélez Sarsfield",
-    "aliases": [],
-    "logo": "velez-sarsfield"
   },
   {
     "id": "venezia-fc",
@@ -2996,18 +2848,12 @@
   {
     "id": "west-ham-united",
     "name": "West Ham United",
-    "aliases": [],
+    "aliases": [
+      "West Ham"
+    ],
     "logo": "west-ham-united",
     "lon": -0.02,
     "lat": 51.54
-  },
-  {
-    "id": "wigan",
-    "name": "Wigan",
-    "aliases": [],
-    "logo": "wigan",
-    "lon": -2.63,
-    "lat": 53.55
   },
   {
     "id": "wolverhampton-wanderers",
@@ -3049,8 +2895,11 @@
   {
     "id": "red-bull-new-york",
     "name": "Red Bull New York",
-    "aliases": [],
-    "logo": null
+    "aliases": [
+      "New York Red Bulls",
+      "New York/New Jersey MetroStars"
+    ],
+    "logo": "new-york-red-bulls"
   },
   {
     "id": "preston-north-end",
@@ -3085,7 +2934,9 @@
   {
     "id": "real-valladolid-cf",
     "name": "Real Valladolid CF",
-    "aliases": [],
+    "aliases": [
+      "Real Valladolid"
+    ],
     "logo": null
   },
   {
@@ -3103,8 +2954,10 @@
   {
     "id": "ascoli-calcio",
     "name": "Ascoli Calcio",
-    "aliases": [],
-    "logo": null
+    "aliases": [
+      "Ascoli Picchio"
+    ],
+    "logo": "ascoli-calcio"
   },
   {
     "id": "fc-empoli",
@@ -3121,7 +2974,9 @@
   {
     "id": "fc-sochaux-montbeliard",
     "name": "FC Sochaux-Montbéliard",
-    "aliases": [],
+    "aliases": [
+      "Sochaux"
+    ],
     "logo": null
   },
   {
@@ -3145,8 +3000,13 @@
   {
     "id": "fc-nordsj-lland",
     "name": "FC Nordsjælland",
-    "aliases": [],
-    "logo": null
+    "aliases": [
+      "FC Nordsjaelland",
+      "Nordsjaelland"
+    ],
+    "logo": "nordsjaelland",
+    "lon": 12.34,
+    "lat": 55.82
   },
   {
     "id": "us-cremonese",
@@ -3181,8 +3041,12 @@
   {
     "id": "wigan-athletic",
     "name": "Wigan Athletic",
-    "aliases": [],
-    "logo": null
+    "aliases": [
+      "Wigan"
+    ],
+    "logo": "wigan",
+    "lon": -2.63,
+    "lat": 53.55
   },
   {
     "id": "fortuna-dusseldorf",
@@ -3217,8 +3081,12 @@
   {
     "id": "union-saint-gilloise",
     "name": "Union Saint-Gilloise",
-    "aliases": [],
-    "logo": null
+    "aliases": [
+      "RU Saint-Gilles"
+    ],
+    "logo": "ru-saint-gilles",
+    "lon": 4.33,
+    "lat": 50.82
   },
   {
     "id": "bolton-wanderers",
@@ -3283,8 +3151,10 @@
   {
     "id": "ca-velez-sarsfield",
     "name": "CA Vélez Sarsfield",
-    "aliases": [],
-    "logo": null
+    "aliases": [
+      "Vélez Sarsfield"
+    ],
+    "logo": "velez-sarsfield"
   },
   {
     "id": "sint-truidense-vv",
@@ -3319,12 +3189,6 @@
   {
     "id": "yokohama-f-marinos",
     "name": "Yokohama F. Marinos",
-    "aliases": [],
-    "logo": null
-  },
-  {
-    "id": "guangzhou-fc-1954-2024",
-    "name": "Guangzhou FC (1954 - 2024)",
     "aliases": [],
     "logo": null
   },

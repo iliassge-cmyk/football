@@ -615,13 +615,13 @@
   {
     "id": "essien-lyon-chelsea-2005",
     "player_name": "Michael Essien",
-    "from_club": "Olympique Lyonnais",
+    "from_club": "Olympique Lyon",
     "to_club": "Chelsea FC",
     "year": 2005,
     "fee_eur": 38000000,
     "source": "https://www.ghanaweb.com/GhanaHomePage/SportsArchive/People-questioned-my-24-4-million-transfer-fee-to-Chelsea-Michael-Essien-1946461",
     "verified_date": "2026-09-14",
-    "from_club_id": "olympique-lyonnais",
+    "from_club_id": "olympique-lyon",
     "to_club_id": "chelsea-fc"
   },
   {
@@ -1224,25 +1224,25 @@
     "id": "gabriel-martinelli-al-hilal-riyadh-2026",
     "player_name": "Gabriel Martinelli",
     "from_club": "Arsenal FC",
-    "to_club": "Al Hilal Riyadh",
+    "to_club": "Al-Hilal SFC",
     "year": 2026,
     "fee_eur": 70000000,
     "source": "https://www.footballdatabase.eu/en/player/details/382177",
     "verified_date": "2026-10-05",
     "from_club_id": "arsenal-fc",
-    "to_club_id": "al-hilal-riyadh"
+    "to_club_id": "al-hilal-sfc"
   },
   {
     "id": "crysencio-summerville-al-hilal-riyadh-2026",
     "player_name": "Crysencio Summerville",
     "from_club": "West Ham United",
-    "to_club": "Al Hilal Riyadh",
+    "to_club": "Al-Hilal SFC",
     "year": 2026,
     "fee_eur": 64500000,
     "source": "https://www.footballdatabase.eu/en/player/details/374242",
     "verified_date": "2026-10-05",
     "from_club_id": "west-ham-united",
-    "to_club_id": "al-hilal-riyadh"
+    "to_club_id": "al-hilal-sfc"
   },
   {
     "id": "ezri-konsa-arsenal-2026",
@@ -1272,13 +1272,13 @@
     "id": "tijjani-reijnders-al-qadisiya-2026",
     "player_name": "Tijjani Reijnders",
     "from_club": "Manchester City",
-    "to_club": "Al Qadisiya",
+    "to_club": "Al-Qadsiah FC",
     "year": 2026,
     "fee_eur": 61000000,
     "source": "https://www.footballdatabase.eu/en/player/details/329526",
     "verified_date": "2026-10-05",
     "from_club_id": "manchester-city",
-    "to_club_id": "al-qadisiya"
+    "to_club_id": "al-qadsiah-fc"
   },
   {
     "id": "johan-manzambi-aston-villa-2026",
@@ -1672,13 +1672,13 @@
   {
     "id": "konstantinos-karetsas-borussia-dortmund-2026",
     "player_name": "Konstantinos Karetsas",
-    "from_club": "RC Genk",
+    "from_club": "KRC Genk",
     "to_club": "Borussia Dortmund",
     "year": 2026,
     "fee_eur": 30000000,
     "source": "https://www.footballdatabase.eu/en/player/details/531359",
     "verified_date": "2026-10-05",
-    "from_club_id": "rc-genk",
+    "from_club_id": "krc-genk",
     "to_club_id": "borussia-dortmund"
   },
   {
@@ -1747,13 +1747,13 @@
     "id": "karim-benzema-al-hilal-riyadh-2026",
     "player_name": "Karim Benzema",
     "from_club": "Al-Ittihad Club",
-    "to_club": "Al Hilal Riyadh",
+    "to_club": "Al-Hilal SFC",
     "year": 2026,
     "fee_eur": 25000000,
     "source": "https://www.footballdatabase.eu/en/player/details/11490",
     "verified_date": "2026-10-05",
     "from_club_id": "al-ittihad-club",
-    "to_club_id": "al-hilal-riyadh"
+    "to_club_id": "al-hilal-sfc"
   },
   {
     "id": "arthur-atta-fiorentina-2026",
@@ -1950,13 +1950,13 @@
   {
     "id": "nathan-de-cat-hoffenheim-2026",
     "player_name": "Nathan De Cat",
-    "from_club": "Anderlecht",
+    "from_club": "RSC Anderlecht",
     "to_club": "TSG 1899 Hoffenheim",
     "year": 2026,
     "fee_eur": 18500000,
     "source": "https://www.footballdatabase.eu/en/player/details/562133",
     "verified_date": "2026-10-05",
-    "from_club_id": "anderlecht",
+    "from_club_id": "rsc-anderlecht",
     "to_club_id": "tsg-1899-hoffenheim"
   },
   {
@@ -2266,13 +2266,13 @@
     "id": "darwin-nunez-al-hilal-riyadh-2025",
     "player_name": "Darwin Núñez",
     "from_club": "Liverpool FC",
-    "to_club": "Al Hilal Riyadh",
+    "to_club": "Al-Hilal SFC",
     "year": 2025,
     "fee_eur": 53000000,
     "source": "https://www.footballdatabase.eu/en/player/details/342394",
     "verified_date": "2026-10-05",
     "from_club_id": "liverpool-fc",
-    "to_club_id": "al-hilal-riyadh"
+    "to_club_id": "al-hilal-sfc"
   },
   {
     "id": "alvaro-carreras-real-madrid-2025",
@@ -2483,13 +2483,13 @@
   {
     "id": "ardon-jashari-ac-milan-2025",
     "player_name": "Ardon Jashari",
-    "from_club": "Club Brugge",
+    "from_club": "Club Brugge KV",
     "to_club": "AC Milan",
     "year": 2025,
     "fee_eur": 36000000,
     "source": "https://www.footballdatabase.eu/en/player/details/421421",
     "verified_date": "2026-10-05",
-    "from_club_id": "club-brugge",
+    "from_club_id": "club-brugge-kv",
     "to_club_id": "ac-milan"
   },
   {
@@ -2783,13 +2783,13 @@
   {
     "id": "equi-fernandez-bayer-leverkusen-2025",
     "player_name": "Equi Fernández",
-    "from_club": "Al Qadisiya",
+    "from_club": "Al-Qadsiah FC",
     "to_club": "Bayer 04 Leverkusen",
     "year": 2025,
     "fee_eur": 25000000,
     "source": "https://www.footballdatabase.eu/en/player/details/447382",
     "verified_date": "2026-10-05",
-    "from_club_id": "al-qadisiya",
+    "from_club_id": "al-qadsiah-fc",
     "to_club_id": "bayer-04-leverkusen"
   },
   {
@@ -2808,13 +2808,13 @@
     "id": "theo-hernandez-al-hilal-riyadh-2025",
     "player_name": "Théo Hernández",
     "from_club": "AC Milan",
-    "to_club": "Al Hilal Riyadh",
+    "to_club": "Al-Hilal SFC",
     "year": 2025,
     "fee_eur": 25000000,
     "source": "https://www.footballdatabase.eu/en/player/details/243395",
     "verified_date": "2026-10-05",
     "from_club_id": "ac-milan",
-    "to_club_id": "al-hilal-riyadh"
+    "to_club_id": "al-hilal-sfc"
   },
   {
     "id": "donyell-malen-aston-villa-2025",
@@ -2927,13 +2927,13 @@
   {
     "id": "martin-baturina-como-2025",
     "player_name": "Martin Baturina",
-    "from_club": "Dinamo Zagreb",
+    "from_club": "GNK Dinamo Zagreb",
     "to_club": "Como 1907",
     "year": 2025,
     "fee_eur": 18000000,
     "source": "https://www.footballdatabase.eu/en/player/details/441921",
     "verified_date": "2026-10-05",
-    "from_club_id": "dinamo-zagreb",
+    "from_club_id": "gnk-dinamo-zagreb",
     "to_club_id": "como-1907"
   },
   {
@@ -2975,13 +2975,13 @@
   {
     "id": "thiago-almada-atletico-madrid-2025",
     "player_name": "Thiago Almada",
-    "from_club": "Botafogo",
+    "from_club": "Botafogo de Futebol e Regatas",
     "to_club": "Atlético de Madrid",
     "year": 2025,
     "fee_eur": 21000000,
     "source": "https://www.footballdatabase.eu/en/player/details/363139",
     "verified_date": "2026-10-05",
-    "from_club_id": "botafogo",
+    "from_club_id": "botafogo-de-futebol-e-regatas",
     "to_club_id": "atletico-de-madrid"
   },
   {
@@ -3131,13 +3131,13 @@
   {
     "id": "joaquin-panichelli-strasbourg-2025",
     "player_name": "Joaquín Panichelli",
-    "from_club": "Alavés",
+    "from_club": "Deportivo Alavés",
     "to_club": "RC Strasbourg Alsace",
     "year": 2025,
     "fee_eur": 17000000,
     "source": "https://www.footballdatabase.eu/en/player/details/524224",
     "verified_date": "2026-10-05",
-    "from_club_id": "alaves",
+    "from_club_id": "deportivo-alaves",
     "to_club_id": "rc-strasbourg-alsace"
   },
   {
@@ -3434,13 +3434,13 @@
   {
     "id": "igor-thiago-brentford-2024",
     "player_name": "Igor Thiago",
-    "from_club": "Club Brugge",
+    "from_club": "Club Brugge KV",
     "to_club": "Brentford FC",
     "year": 2024,
     "fee_eur": 33000000,
     "source": "https://www.footballdatabase.eu/en/player/details/405725",
     "verified_date": "2026-10-05",
-    "from_club_id": "club-brugge",
+    "from_club_id": "club-brugge-kv",
     "to_club_id": "brentford-fc"
   },
   {
@@ -3470,13 +3470,13 @@
   {
     "id": "endrick-real-madrid-2024",
     "player_name": "Endrick",
-    "from_club": "Palmeiras",
+    "from_club": "Sociedade Esportiva Palmeiras",
     "to_club": "Real Madrid",
     "year": 2024,
     "fee_eur": 47500000,
     "source": "https://www.footballdatabase.eu/en/player/details/500685",
     "verified_date": "2026-10-05",
-    "from_club_id": "palmeiras",
+    "from_club_id": "sociedade-esportiva-palmeiras",
     "to_club_id": "real-madrid"
   },
   {
@@ -3808,13 +3808,13 @@
   {
     "id": "antonio-nusa-rb-leipzig-2024",
     "player_name": "Antonio Nusa",
-    "from_club": "Club Brugge",
+    "from_club": "Club Brugge KV",
     "to_club": "RB Leipzig",
     "year": 2024,
     "fee_eur": 21000000,
     "source": "https://www.footballdatabase.eu/en/player/details/450504",
     "verified_date": "2026-10-05",
-    "from_club_id": "club-brugge",
+    "from_club_id": "club-brugge-kv",
     "to_club_id": "rb-leipzig"
   },
   {
@@ -3844,13 +3844,13 @@
   {
     "id": "bilal-el-khannouss-leicester-city-2024",
     "player_name": "Bilal El Khannouss",
-    "from_club": "RC Genk",
+    "from_club": "KRC Genk",
     "to_club": "Leicester City",
     "year": 2024,
     "fee_eur": 22500000,
     "source": "https://www.footballdatabase.eu/en/player/details/481766",
     "verified_date": "2026-10-05",
-    "from_club_id": "rc-genk",
+    "from_club_id": "krc-genk",
     "to_club_id": "leicester-city"
   },
   {
@@ -3917,37 +3917,37 @@
     "id": "thiago-almada-botafogo-2024",
     "player_name": "Thiago Almada",
     "from_club": "Atlanta United FC",
-    "to_club": "Botafogo",
+    "to_club": "Botafogo de Futebol e Regatas",
     "year": 2024,
     "fee_eur": 24150000,
     "source": "https://www.footballdatabase.eu/en/player/details/363139",
     "verified_date": "2026-10-05",
     "from_club_id": "atlanta-united-fc",
-    "to_club_id": "botafogo"
+    "to_club_id": "botafogo-de-futebol-e-regatas"
   },
   {
     "id": "conrad-harder-sporting-cp-2024",
     "player_name": "Conrad Harder",
-    "from_club": "Nordsjaelland",
+    "from_club": "FC Nordsjælland",
     "to_club": "Sporting CP",
     "year": 2024,
     "fee_eur": 19000000,
     "source": "https://www.footballdatabase.eu/en/player/details/526792",
     "verified_date": "2026-10-05",
-    "from_club_id": "nordsjaelland",
+    "from_club_id": "fc-nordsj-lland",
     "to_club_id": "sporting-cp"
   },
   {
     "id": "equi-fernandez-al-qadisiya-2024",
     "player_name": "Equi Fernández",
     "from_club": "Boca Juniors",
-    "to_club": "Al Qadisiya",
+    "to_club": "Al-Qadsiah FC",
     "year": 2024,
     "fee_eur": 18700000,
     "source": "https://www.footballdatabase.eu/en/player/details/447382",
     "verified_date": "2026-10-05",
     "from_club_id": "boca-juniors",
-    "to_club_id": "al-qadisiya"
+    "to_club_id": "al-qadsiah-fc"
   },
   {
     "id": "georges-mikautadze-lyon-2024",
@@ -3976,13 +3976,13 @@
   {
     "id": "manu-kone-as-roma-2024",
     "player_name": "Manu Koné",
-    "from_club": "Borussia M'gladbach",
+    "from_club": "Borussia Mönchengladbach",
     "to_club": "AS Roma",
     "year": 2024,
     "fee_eur": 18000000,
     "source": "https://www.footballdatabase.eu/en/player/details/374805",
     "verified_date": "2026-10-05",
-    "from_club_id": "borussia-m-gladbach",
+    "from_club_id": "borussia-monchengladbach",
     "to_club_id": "as-roma"
   },
   {
@@ -4037,13 +4037,13 @@
   {
     "id": "mohamed-amoura-wolfsburg-2024",
     "player_name": "Mohamed Amoura",
-    "from_club": "RU Saint-Gilles",
+    "from_club": "Union Saint-Gilloise",
     "to_club": "VfL Wolfsburg",
     "year": 2024,
     "fee_eur": 17800000,
     "source": "https://www.footballdatabase.eu/en/player/details/406846",
     "verified_date": "2026-10-05",
-    "from_club_id": "ru-saint-gilles",
+    "from_club_id": "union-saint-gilloise",
     "to_club_id": "vfl-wolfsburg"
   },
   {
@@ -4157,13 +4157,13 @@
   {
     "id": "malick-fofana-lyon-2024",
     "player_name": "Malick Fofana",
-    "from_club": "Gent",
+    "from_club": "KAA Gent",
     "to_club": "Olympique Lyon",
     "year": 2024,
     "fee_eur": 19500000,
     "source": "https://www.footballdatabase.eu/en/player/details/486181",
     "verified_date": "2026-10-05",
-    "from_club_id": "gent",
+    "from_club_id": "kaa-gent",
     "to_club_id": "olympique-lyon"
   },
   {
@@ -4232,13 +4232,13 @@
     "id": "neymar-al-hilal-riyadh-2023",
     "player_name": "Neymar",
     "from_club": "Paris Saint-Germain",
-    "to_club": "Al Hilal Riyadh",
+    "to_club": "Al-Hilal SFC",
     "year": 2023,
     "fee_eur": 90000000,
     "source": "https://www.footballdatabase.eu/en/player/details/62381",
     "verified_date": "2026-10-05",
     "from_club_id": "paris-saint-germain",
-    "to_club_id": "al-hilal-riyadh"
+    "to_club_id": "al-hilal-sfc"
   },
   {
     "id": "randal-kolo-muani-paris-saint-germain-2023",
@@ -4368,13 +4368,13 @@
     "id": "malcom-al-hilal-riyadh-2023",
     "player_name": "Malcom",
     "from_club": "Zenit Saint Petersburg",
-    "to_club": "Al Hilal Riyadh",
+    "to_club": "Al-Hilal SFC",
     "year": 2023,
     "fee_eur": 60000000,
     "source": "https://www.footballdatabase.eu/en/player/details/230447",
     "verified_date": "2026-10-05",
     "from_club_id": "zenit-saint-petersburg",
-    "to_club_id": "al-hilal-riyadh"
+    "to_club_id": "al-hilal-sfc"
   },
   {
     "id": "brennan-johnson-tottenham-hotspur-2023",
@@ -4914,13 +4914,13 @@
   {
     "id": "ernest-nuamah-rwd-molenbeek-2023",
     "player_name": "Ernest Nuamah",
-    "from_club": "Nordsjaelland",
+    "from_club": "FC Nordsjælland",
     "to_club": "RWD Molenbeek",
     "year": 2023,
     "fee_eur": 25000000,
     "source": "https://www.footballdatabase.eu/en/player/details/486274",
     "verified_date": "2026-10-05",
-    "from_club_id": "nordsjaelland",
+    "from_club_id": "fc-nordsj-lland",
     "to_club_id": "rwd-molenbeek"
   },
   {
@@ -4950,13 +4950,13 @@
   {
     "id": "viktor-gyokeres-sporting-cp-2023",
     "player_name": "Viktor Gyökeres",
-    "from_club": "Coventry",
+    "from_club": "Coventry City",
     "to_club": "Sporting CP",
     "year": 2023,
     "fee_eur": 32000000,
     "source": "https://www.footballdatabase.eu/en/player/details/271362",
     "verified_date": "2026-10-05",
-    "from_club_id": "coventry",
+    "from_club_id": "coventry-city",
     "to_club_id": "sporting-cp"
   },
   {
@@ -5046,13 +5046,13 @@
   {
     "id": "victor-boniface-bayer-leverkusen-2023",
     "player_name": "Victor Boniface",
-    "from_club": "RU Saint-Gilles",
+    "from_club": "Union Saint-Gilloise",
     "to_club": "Bayer 04 Leverkusen",
     "year": 2023,
     "fee_eur": 20500000,
     "source": "https://www.footballdatabase.eu/en/player/details/377677",
     "verified_date": "2026-10-05",
-    "from_club_id": "ru-saint-gilles",
+    "from_club_id": "union-saint-gilloise",
     "to_club_id": "bayer-04-leverkusen"
   },
   {
@@ -5580,13 +5580,13 @@
   {
     "id": "charles-de-ketelaere-ac-milan-2022",
     "player_name": "Charles De Ketelaere",
-    "from_club": "Club Brugge",
+    "from_club": "Club Brugge KV",
     "to_club": "AC Milan",
     "year": 2022,
     "fee_eur": 36500000,
     "source": "https://www.footballdatabase.eu/en/player/details/367589",
     "verified_date": "2026-10-05",
-    "from_club_id": "club-brugge",
+    "from_club_id": "club-brugge-kv",
     "to_club_id": "ac-milan"
   },
   {
@@ -6097,13 +6097,13 @@
   {
     "id": "mikkel-damsgaard-brentford-2022",
     "player_name": "Mikkel Damsgaard",
-    "from_club": "Sampdoria",
+    "from_club": "UC Sampdoria",
     "to_club": "Brentford FC",
     "year": 2022,
     "fee_eur": 15000000,
     "source": "https://www.footballdatabase.eu/en/player/details/336015",
     "verified_date": "2026-10-05",
-    "from_club_id": "sampdoria",
+    "from_club_id": "uc-sampdoria",
     "to_club_id": "brentford-fc"
   },
   {
@@ -6121,26 +6121,26 @@
   {
     "id": "thiago-almada-atlanta-united-2022",
     "player_name": "Thiago Almada",
-    "from_club": "Vélez Sarsfield",
+    "from_club": "CA Vélez Sarsfield",
     "to_club": "Atlanta United FC",
     "year": 2022,
     "fee_eur": 14500000,
     "source": "https://www.footballdatabase.eu/en/player/details/363139",
     "verified_date": "2026-10-05",
-    "from_club_id": "velez-sarsfield",
+    "from_club_id": "ca-velez-sarsfield",
     "to_club_id": "atlanta-united-fc"
   },
   {
     "id": "boulaye-dia-salernitana-2022",
     "player_name": "Boulaye Dia",
     "from_club": "Villarreal CF",
-    "to_club": "Salernitana",
+    "to_club": "US Salernitana 1919",
     "year": 2022,
     "fee_eur": 14400000,
     "source": "https://www.footballdatabase.eu/en/player/details/330582",
     "verified_date": "2026-10-05",
     "from_club_id": "villarreal-cf",
-    "to_club_id": "salernitana"
+    "to_club_id": "us-salernitana-1919"
   },
   {
     "id": "nick-pope-newcastle-united-2022",
@@ -6317,13 +6317,13 @@
   {
     "id": "matheus-cunha-atletico-madrid-2021",
     "player_name": "Matheus Cunha",
-    "from_club": "Hertha Berlin",
+    "from_club": "Hertha BSC",
     "to_club": "Atlético de Madrid",
     "year": 2021,
     "fee_eur": 35000000,
     "source": "https://www.footballdatabase.eu/en/player/details/325494",
     "verified_date": "2026-10-05",
-    "from_club_id": "hertha-berlin",
+    "from_club_id": "hertha-bsc",
     "to_club_id": "atletico-de-madrid",
     "fee_source": "transfermarkt",
     "fee_eur_previous": 30000000
@@ -6511,13 +6511,13 @@
   {
     "id": "josko-gvardiol-rb-leipzig-2021",
     "player_name": "Joško Gvardiol",
-    "from_club": "Dinamo Zagreb",
+    "from_club": "GNK Dinamo Zagreb",
     "to_club": "RB Leipzig",
     "year": 2021,
     "fee_eur": 36800000,
     "source": "https://www.footballdatabase.eu/en/player/details/377130",
     "verified_date": "2026-10-05",
-    "from_club_id": "dinamo-zagreb",
+    "from_club_id": "gnk-dinamo-zagreb",
     "to_club_id": "rb-leipzig"
   },
   {
@@ -6623,13 +6623,13 @@
   {
     "id": "kamaldeen-sulemana-rennes-2021",
     "player_name": "Kamaldeen Sulemana",
-    "from_club": "Nordsjaelland",
+    "from_club": "FC Nordsjælland",
     "to_club": "Stade Rennais FC",
     "year": 2021,
     "fee_eur": 15000000,
     "source": "https://www.footballdatabase.eu/en/player/details/412628",
     "verified_date": "2026-10-05",
-    "from_club_id": "nordsjaelland",
+    "from_club_id": "fc-nordsj-lland",
     "to_club_id": "stade-rennais-fc"
   },
   {
@@ -6792,13 +6792,13 @@
   {
     "id": "jonathan-david-lille-2020",
     "player_name": "Jonathan David",
-    "from_club": "Gent",
+    "from_club": "KAA Gent",
     "to_club": "LOSC Lille",
     "year": 2020,
     "fee_eur": 27000000,
     "source": "https://www.footballdatabase.eu/en/player/details/356646",
     "verified_date": "2026-10-05",
-    "from_club_id": "gent",
+    "from_club_id": "kaa-gent",
     "to_club_id": "losc-lille"
   },
   {
@@ -6840,25 +6840,25 @@
   {
     "id": "dani-olmo-rb-leipzig-2020",
     "player_name": "Dani Olmo",
-    "from_club": "Dinamo Zagreb",
+    "from_club": "GNK Dinamo Zagreb",
     "to_club": "RB Leipzig",
     "year": 2020,
     "fee_eur": 34200000,
     "source": "https://www.footballdatabase.eu/en/player/details/254388",
     "verified_date": "2026-10-05",
-    "from_club_id": "dinamo-zagreb",
+    "from_club_id": "gnk-dinamo-zagreb",
     "to_club_id": "rb-leipzig"
   },
   {
     "id": "jeremy-doku-rennes-2020",
     "player_name": "Jérémy Doku",
-    "from_club": "Anderlecht",
+    "from_club": "RSC Anderlecht",
     "to_club": "Stade Rennais FC",
     "year": 2020,
     "fee_eur": 26000000,
     "source": "https://www.footballdatabase.eu/en/player/details/366318",
     "verified_date": "2026-10-05",
-    "from_club_id": "anderlecht",
+    "from_club_id": "rsc-anderlecht",
     "to_club_id": "stade-rennais-fc"
   },
   {
@@ -6951,13 +6951,13 @@
   {
     "id": "sander-berge-sheffield-united-2020",
     "player_name": "Sander Berge",
-    "from_club": "RC Genk",
+    "from_club": "KRC Genk",
     "to_club": "Sheffield United",
     "year": 2020,
     "fee_eur": 25000000,
     "source": "https://www.footballdatabase.eu/en/player/details/255772",
     "verified_date": "2026-10-05",
-    "from_club_id": "rc-genk",
+    "from_club_id": "krc-genk",
     "to_club_id": "sheffield-united"
   },
   {
@@ -7071,13 +7071,13 @@
   {
     "id": "aurelien-tchouameni-as-monaco-2020",
     "player_name": "Aurélien Tchouaméni",
-    "from_club": "Bordeaux",
+    "from_club": "FC Girondins Bordeaux",
     "to_club": "AS Monaco",
     "year": 2020,
     "fee_eur": 18000000,
     "source": "https://www.footballdatabase.eu/en/player/details/332186",
     "verified_date": "2026-10-05",
-    "from_club_id": "bordeaux",
+    "from_club_id": "fc-girondins-bordeaux",
     "to_club_id": "as-monaco"
   },
   {
@@ -7168,13 +7168,13 @@
     "id": "matheus-cunha-hertha-berlin-2020",
     "player_name": "Matheus Cunha",
     "from_club": "RB Leipzig",
-    "to_club": "Hertha Berlin",
+    "to_club": "Hertha BSC",
     "year": 2020,
     "fee_eur": 18000000,
     "source": "https://www.footballdatabase.eu/en/player/details/325494",
     "verified_date": "2026-10-05",
     "from_club_id": "rb-leipzig",
-    "to_club_id": "hertha-berlin",
+    "to_club_id": "hertha-bsc",
     "fee_source": "transfermarkt",
     "fee_eur_previous": 15000000
   },
@@ -7582,13 +7582,13 @@
   {
     "id": "jules-kounde-sevilla-2019",
     "player_name": "Jules Koundé",
-    "from_club": "Bordeaux",
+    "from_club": "FC Girondins Bordeaux",
     "to_club": "Sevilla FC",
     "year": 2019,
     "fee_eur": 35000000,
     "source": "https://www.footballdatabase.eu/en/player/details/282291",
     "verified_date": "2026-10-05",
-    "from_club_id": "bordeaux",
+    "from_club_id": "fc-girondins-bordeaux",
     "to_club_id": "sevilla-fc"
   },
   {
@@ -7618,25 +7618,25 @@
   {
     "id": "thorgan-hazard-borussia-dortmund-2019",
     "player_name": "Thorgan Hazard",
-    "from_club": "Borussia M'gladbach",
+    "from_club": "Borussia Mönchengladbach",
     "to_club": "Borussia Dortmund",
     "year": 2019,
     "fee_eur": 25000000,
     "source": "https://www.footballdatabase.eu/en/player/details/114036",
     "verified_date": "2026-10-05",
-    "from_club_id": "borussia-m-gladbach",
+    "from_club_id": "borussia-monchengladbach",
     "to_club_id": "borussia-dortmund"
   },
   {
     "id": "joachim-andersen-lyon-2019",
     "player_name": "Joachim Andersen",
-    "from_club": "Sampdoria",
+    "from_club": "UC Sampdoria",
     "to_club": "Olympique Lyon",
     "year": 2019,
     "fee_eur": 24000000,
     "source": "https://www.footballdatabase.eu/en/player/details/216182",
     "verified_date": "2026-10-05",
-    "from_club_id": "sampdoria",
+    "from_club_id": "uc-sampdoria",
     "to_club_id": "olympique-lyon"
   },
   {
@@ -7654,13 +7654,13 @@
   {
     "id": "victor-osimhen-lille-2019",
     "player_name": "Victor Osimhen",
-    "from_club": "Charleroi",
+    "from_club": "Royal Charleroi SC",
     "to_club": "LOSC Lille",
     "year": 2019,
     "fee_eur": 22400000,
     "source": "https://www.footballdatabase.eu/en/player/details/282707",
     "verified_date": "2026-10-05",
-    "from_club_id": "charleroi",
+    "from_club_id": "royal-charleroi-sc",
     "to_club_id": "losc-lille"
   },
   {
@@ -7678,13 +7678,13 @@
   {
     "id": "valentino-lazaro-inter-milan-2019",
     "player_name": "Valentino Lazaro",
-    "from_club": "Hertha Berlin",
+    "from_club": "Hertha BSC",
     "to_club": "Inter Milan",
     "year": 2019,
     "fee_eur": 22000000,
     "source": "https://www.footballdatabase.eu/en/player/details/184707",
     "verified_date": "2026-10-05",
-    "from_club_id": "hertha-berlin",
+    "from_club_id": "hertha-bsc",
     "to_club_id": "inter-milan"
   },
   {
@@ -7726,13 +7726,13 @@
   {
     "id": "leandro-trossard-brighton-hove-albion-2019",
     "player_name": "Leandro Trossard",
-    "from_club": "RC Genk",
+    "from_club": "KRC Genk",
     "to_club": "Brighton & Hove Albion",
     "year": 2019,
     "fee_eur": 15550000,
     "source": "https://www.footballdatabase.eu/en/player/details/154881",
     "verified_date": "2026-10-05",
-    "from_club_id": "rc-genk",
+    "from_club_id": "krc-genk",
     "to_club_id": "brighton-hove-albion"
   },
   {
@@ -7810,13 +7810,13 @@
   {
     "id": "oli-mcburnie-sheffield-united-2019",
     "player_name": "Oli McBurnie",
-    "from_club": "Swansea",
+    "from_club": "Swansea City",
     "to_club": "Sheffield United",
     "year": 2019,
     "fee_eur": 19100000,
     "source": "https://www.footballdatabase.eu/en/player/details/217187",
     "verified_date": "2026-10-05",
-    "from_club_id": "swansea",
+    "from_club_id": "swansea-city",
     "to_club_id": "sheffield-united"
   },
   {
@@ -7836,25 +7836,25 @@
   {
     "id": "guillermo-maripan-as-monaco-2019",
     "player_name": "Guillermo Maripán",
-    "from_club": "Alavés",
+    "from_club": "Deportivo Alavés",
     "to_club": "AS Monaco",
     "year": 2019,
     "fee_eur": 18000000,
     "source": "https://www.footballdatabase.eu/en/player/details/183356",
     "verified_date": "2026-10-05",
-    "from_club_id": "alaves",
+    "from_club_id": "deportivo-alaves",
     "to_club_id": "as-monaco"
   },
   {
     "id": "daniel-james-manchester-united-2019",
     "player_name": "Daniel James",
-    "from_club": "Swansea",
+    "from_club": "Swansea City",
     "to_club": "Manchester United",
     "year": 2019,
     "fee_eur": 17800000,
     "source": "https://www.footballdatabase.eu/en/player/details/248327",
     "verified_date": "2026-10-05",
-    "from_club_id": "swansea",
+    "from_club_id": "swansea-city",
     "to_club_id": "manchester-united"
   },
   {
@@ -8018,13 +8018,13 @@
   {
     "id": "malcom-fc-barcelona-2018",
     "player_name": "Malcom",
-    "from_club": "Bordeaux",
+    "from_club": "FC Girondins Bordeaux",
     "to_club": "FC Barcelona",
     "year": 2018,
     "fee_eur": 41000000,
     "source": "https://www.footballdatabase.eu/en/player/details/230447",
     "verified_date": "2026-10-05",
-    "from_club_id": "bordeaux",
+    "from_club_id": "fc-girondins-bordeaux",
     "to_club_id": "fc-barcelona"
   },
   {
@@ -8357,13 +8357,13 @@
     "id": "duvan-zapata-sampdoria-2018",
     "player_name": "Duván Zapata",
     "from_club": "SSC Napoli",
-    "to_club": "Sampdoria",
+    "to_club": "UC Sampdoria",
     "year": 2018,
     "fee_eur": 20000000,
     "source": "https://www.footballdatabase.eu/en/player/details/59180",
     "verified_date": "2026-10-05",
     "from_club_id": "ssc-napoli",
-    "to_club_id": "sampdoria"
+    "to_club_id": "uc-sampdoria"
   },
   {
     "id": "gerard-moreno-villarreal-2018",
@@ -8501,13 +8501,13 @@
   {
     "id": "patrik-schick-as-roma-2018",
     "player_name": "Patrik Schick",
-    "from_club": "Sampdoria",
+    "from_club": "UC Sampdoria",
     "to_club": "AS Roma",
     "year": 2018,
     "fee_eur": 42000000,
     "source": "https://www.footballdatabase.eu/en/player/details/214242",
     "verified_date": "2026-10-05",
-    "from_club_id": "sampdoria",
+    "from_club_id": "uc-sampdoria",
     "to_club_id": "as-roma"
   },
   {
@@ -8597,13 +8597,13 @@
   {
     "id": "gabriel-jesus-manchester-city-2017",
     "player_name": "Gabriel Jesus",
-    "from_club": "Palmeiras",
+    "from_club": "Sociedade Esportiva Palmeiras",
     "to_club": "Manchester City",
     "year": 2017,
     "fee_eur": 32000000,
     "source": "https://www.footballdatabase.eu/en/player/details/261588",
     "verified_date": "2026-10-05",
-    "from_club_id": "palmeiras",
+    "from_club_id": "sociedade-esportiva-palmeiras",
     "to_club_id": "manchester-city"
   },
   {
@@ -8633,13 +8633,13 @@
   {
     "id": "youri-tielemans-as-monaco-2017",
     "player_name": "Youri Tielemans",
-    "from_club": "Anderlecht",
+    "from_club": "RSC Anderlecht",
     "to_club": "AS Monaco",
     "year": 2017,
     "fee_eur": 25000000,
     "source": "https://www.footballdatabase.eu/en/player/details/207190",
     "verified_date": "2026-10-05",
-    "from_club_id": "anderlecht",
+    "from_club_id": "rsc-anderlecht",
     "to_club_id": "as-monaco"
   },
   {
@@ -8886,13 +8886,13 @@
   {
     "id": "granit-xhaka-arsenal-2016",
     "player_name": "Granit Xhaka",
-    "from_club": "Borussia M'gladbach",
+    "from_club": "Borussia Mönchengladbach",
     "to_club": "Arsenal FC",
     "year": 2016,
     "fee_eur": 45000000,
     "source": "https://www.footballdatabase.eu/en/player/details/102164",
     "verified_date": "2026-10-05",
-    "from_club_id": "borussia-m-gladbach",
+    "from_club_id": "borussia-monchengladbach",
     "to_club_id": "arsenal-fc"
   },
   {
@@ -9952,13 +9952,13 @@
   {
     "id": "paulinho-tottenham-hotspur-2013",
     "player_name": "Paulinho",
-    "from_club": "Corinthians",
+    "from_club": "Sport Club Corinthians Paulista",
     "to_club": "Tottenham Hotspur",
     "year": 2013,
     "fee_eur": 19700000,
     "source": "https://www.footballdatabase.eu/en/player/details/74590",
     "verified_date": "2026-10-05",
-    "from_club_id": "corinthians",
+    "from_club_id": "sport-club-corinthians-paulista",
     "to_club_id": "tottenham-hotspur"
   },
   {
@@ -10151,25 +10151,25 @@
   {
     "id": "joe-allen-liverpool-2012",
     "player_name": "Joe Allen",
-    "from_club": "Swansea",
+    "from_club": "Swansea City",
     "to_club": "Liverpool FC",
     "year": 2012,
     "fee_eur": 19000000,
     "source": "https://www.footballdatabase.eu/en/player/details/36226",
     "verified_date": "2026-10-05",
-    "from_club_id": "swansea",
+    "from_club_id": "swansea-city",
     "to_club_id": "liverpool-fc"
   },
   {
     "id": "marco-reus-borussia-dortmund-2012",
     "player_name": "Marco Reus",
-    "from_club": "Borussia M'gladbach",
+    "from_club": "Borussia Mönchengladbach",
     "to_club": "Borussia Dortmund",
     "year": 2012,
     "fee_eur": 17100000,
     "source": "https://www.footballdatabase.eu/en/player/details/78724",
     "verified_date": "2026-10-05",
-    "from_club_id": "borussia-m-gladbach",
+    "from_club_id": "borussia-monchengladbach",
     "to_club_id": "borussia-dortmund"
   },
   {
@@ -10370,13 +10370,13 @@
   {
     "id": "romelu-lukaku-chelsea-2011",
     "player_name": "Romelu Lukaku",
-    "from_club": "Anderlecht",
+    "from_club": "RSC Anderlecht",
     "to_club": "Chelsea FC",
     "year": 2011,
     "fee_eur": 15000000,
     "source": "https://www.footballdatabase.eu/en/player/details/70663",
     "verified_date": "2026-10-05",
-    "from_club_id": "anderlecht",
+    "from_club_id": "rsc-anderlecht",
     "to_club_id": "chelsea-fc",
     "fee_source": "transfermarkt"
   },
@@ -10619,13 +10619,13 @@
   {
     "id": "antonio-valencia-manchester-united-2009",
     "player_name": "Antonio Valencia",
-    "from_club": "Wigan",
+    "from_club": "Wigan Athletic",
     "to_club": "Manchester United",
     "year": 2009,
     "fee_eur": 19000000,
     "source": "https://www.footballdatabase.eu/en/player/details/10557",
     "verified_date": "2026-10-05",
-    "from_club_id": "wigan",
+    "from_club_id": "wigan-athletic",
     "to_club_id": "manchester-united"
   },
   {
@@ -10960,25 +10960,25 @@
   {
     "id": "javier-mascherano-west-ham-united-2006",
     "player_name": "Javier Mascherano",
-    "from_club": "Corinthians",
+    "from_club": "Sport Club Corinthians Paulista",
     "to_club": "West Ham United",
     "year": 2006,
     "fee_eur": 14600000,
     "source": "https://www.footballdatabase.eu/en/player/details/6102",
     "verified_date": "2026-10-05",
-    "from_club_id": "corinthians",
+    "from_club_id": "sport-club-corinthians-paulista",
     "to_club_id": "west-ham-united"
   },
   {
     "id": "carlos-tevez-west-ham-united-2006",
     "player_name": "Carlos Tévez",
-    "from_club": "Corinthians",
+    "from_club": "Sport Club Corinthians Paulista",
     "to_club": "West Ham United",
     "year": 2006,
     "fee_eur": 14600000,
     "source": "https://www.footballdatabase.eu/en/player/details/5476",
     "verified_date": "2026-10-05",
-    "from_club_id": "corinthians",
+    "from_club_id": "sport-club-corinthians-paulista",
     "to_club_id": "west-ham-united"
   },
   {
@@ -11035,13 +11035,13 @@
     "id": "carlos-tevez-corinthians-2005",
     "player_name": "Carlos Tévez",
     "from_club": "Boca Juniors",
-    "to_club": "Corinthians",
+    "to_club": "Sport Club Corinthians Paulista",
     "year": 2005,
     "fee_eur": 15000000,
     "source": "https://www.footballdatabase.eu/en/player/details/5476",
     "verified_date": "2026-10-05",
     "from_club_id": "boca-juniors",
-    "to_club_id": "corinthians"
+    "to_club_id": "sport-club-corinthians-paulista"
   },
   {
     "id": "didier-drogba-chelsea-2004",
@@ -11388,13 +11388,13 @@
   {
     "id": "sylvain-wiltord-arsenal-2000",
     "player_name": "Sylvain Wiltord",
-    "from_club": "Bordeaux",
+    "from_club": "FC Girondins Bordeaux",
     "to_club": "Arsenal FC",
     "year": 2000,
     "fee_eur": 17500000,
     "source": "https://www.footballdatabase.eu/en/player/details/349",
     "verified_date": "2026-10-05",
-    "from_club_id": "bordeaux",
+    "from_club_id": "fc-girondins-bordeaux",
     "to_club_id": "arsenal-fc"
   },
   {

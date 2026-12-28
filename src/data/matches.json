@@ -441,7 +441,7 @@
     "stage": "Final",
     "year": 1992,
     "home_team": "FC Barcelona",
-    "away_team": "Sampdoria",
+    "away_team": "UC Sampdoria",
     "score": "1:0",
     "scorers": [
       {
@@ -453,7 +453,7 @@
     "venue": "Wembley Stadium, London",
     "source": "https://en.wikipedia.org/wiki/1992_European_Cup_final",
     "home_id": "fc-barcelona",
-    "away_id": "sampdoria"
+    "away_id": "uc-sampdoria"
   },
   {
     "id": "ac-milan-barcelona-1994",
@@ -1641,7 +1641,7 @@
     "stage": "Final, 2nd leg (AET; agg 2-2; Tottenham won 4-3 on penalties)",
     "year": 1984,
     "home_team": "Tottenham Hotspur",
-    "away_team": "Anderlecht",
+    "away_team": "RSC Anderlecht",
     "score": "1:1",
     "scorers": [
       {
@@ -1656,7 +1656,7 @@
     "venue": "White Hart Lane, London",
     "source": "https://en.wikipedia.org/wiki/1984_UEFA_Cup_final",
     "home_id": "tottenham-hotspur",
-    "away_id": "anderlecht"
+    "away_id": "rsc-anderlecht"
   },
   {
     "id": "chelsea-arsenal-europa-league-2019",
@@ -1830,7 +1830,7 @@
     "stage": "Final (AET; Liverpool won on golden goal)",
     "year": 2001,
     "home_team": "Liverpool FC",
-    "away_team": "Alavés",
+    "away_team": "Deportivo Alavés",
     "score": "5:4",
     "scorers": [
       {
@@ -1877,7 +1877,7 @@
     "venue": "Westfalenstadion, Dortmund",
     "source": "https://en.wikipedia.org/wiki/2001_UEFA_Cup_final",
     "home_id": "liverpool-fc",
-    "away_id": "alaves"
+    "away_id": "deportivo-alaves"
   },
   {
     "id": "frankfurt-rangers-europa-league-2022",
@@ -3112,7 +3112,7 @@
     "stage": "Final",
     "year": 1989,
     "home_team": "FC Barcelona",
-    "away_team": "Sampdoria",
+    "away_team": "UC Sampdoria",
     "score": "2:0",
     "scorers": [
       {
@@ -3129,6 +3129,6 @@
     "venue": "Wankdorf Stadium, Bern",
     "source": "https://en.wikipedia.org/wiki/1989_European_Cup_Winners%27_Cup_final",
     "home_id": "fc-barcelona",
-    "away_id": "sampdoria"
+    "away_id": "uc-sampdoria"
   }
 ]

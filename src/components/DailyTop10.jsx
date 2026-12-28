@@ -19,7 +19,7 @@ import {
 import players from '../data/players.json'
 import extraNames from '../data/extra_search_names.json'
 import { CLUB_NAMES } from '../lib/clubNames'
-import { buildSuggestionPool } from '../lib/suggestionPool'
+import { answerKey, buildSuggestionPool, searchNames } from '../lib/suggestionPool'
 import { normalizeSearch } from '../lib/textNormalize'
 import { scrollToTopOnFocus, useDropUp } from '../lib/mobileScroll'
 import { canonicalClub } from '../lib/clubAlias'
@@ -45,7 +45,7 @@ const PLAYER_INFO = new Map([
 /** Flag and club crest behind a revealed answer (only the crest for a club answer). */
 function AnswerBadges({ name, kind }) {
   if (!name) return null
-  const p = kind === 'player' ? PLAYER_INFO.get(normalize(name)) : null
+  const p = kind === 'player' ? (PLAYER_INFO.get(normalize(name)) ?? PLAYER_INFO.get(answerKey(name))) : null
   return (
     <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.15 }} className="ml-auto flex shrink-0 items-center gap-1.5">
       {p && <Flag nation={p.nationality} className="h-3 w-[18px]" />}
@@ -204,12 +204,7 @@ function ChallengeRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
   const suggestions = useMemo(() => {
     if (!input.trim() || !challenge) return []
     // Includes the challenge's near misses (places 11+), so someone who just missed the top 10 is still findable.
-    const pool = buildSuggestionPool(challenge, SEARCH_POOLS)
-    const q = normalize(input)
-    const hits = pool.filter((n) => normalize(n).includes(q))
-    // club answers saved under an old spelling are shown under today's spelling, once
-    const shown = questionKind === 'club' ? [...new Set(hits.map((n) => canonicalClub(n)))] : hits
-    return shown.slice(0, 6)
+    return searchNames(buildSuggestionPool(challenge, SEARCH_POOLS), input, questionKind)
   }, [input, challenge, questionKind])
   const inputBoxRef = useRef(null)
   // phones: the keyboard covers the space under the field, so the list opens upwards there
@@ -266,10 +261,9 @@ function ChallengeRunner({ mode, date, isSignedIn, owner, isAnonymous }) {
   async function submitGuess(name) {
     if (status !== 'playing' || scanningRank !== null || !name.trim()) return
     const roundId = roundIdRef.current
-    // club answers saved under an old spelling ("Lyon") also accept the current one ("Olympique Lyon")
-    const answerKey = (n) => normalize(questionKind === 'club' ? canonicalClub(n) : n)
-    const guess = answerKey(name)
-    const match = challenge.entries.find((e) => answerKey(e.name) === guess)
+    // every spelling of the same club or footballer counts ("Brighton" = "Brighton & Hove Albion", "Raúl" = "Raúl González")
+    const guess = answerKey(name, questionKind)
+    const match = challenge.entries.find((e) => answerKey(e.name, questionKind) === guess)
     const alreadyFound = match && found[match.rank]
 
     setInput('')
