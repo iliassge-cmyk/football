@@ -10273,5 +10273,93 @@
   ],
   "source": "TopBin player database (players.json)",
   "verified_date": "2026-12-28"
+ },
+ {
+  "title": "Retired players with more career assists than goals",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "David Beckham",
+    "meets_criteria": true,
+    "actual_value": "260 assists, 145 goals"
+   },
+   {
+    "name": "Miralem Pjanić",
+    "meets_criteria": true,
+    "actual_value": "138 assists, 94 goals"
+   },
+   {
+    "name": "Deco",
+    "meets_criteria": true,
+    "actual_value": "192 assists, 88 goals"
+   },
+   {
+    "name": "Jesús Navas",
+    "meets_criteria": true,
+    "actual_value": "168 assists, 54 goals"
+   },
+   {
+    "name": "Andrea Pirlo",
+    "meets_criteria": true,
+    "actual_value": "128 assists, 87 goals"
+   },
+   {
+    "name": "Yasuhito Endo",
+    "meets_criteria": true,
+    "actual_value": "223 assists, 155 goals"
+   },
+   {
+    "name": "Andrés Iniesta",
+    "meets_criteria": true,
+    "actual_value": "176 assists, 105 goals"
+   },
+   {
+    "name": "Andrey Arshavin",
+    "meets_criteria": true,
+    "actual_value": "221 assists, 163 goals"
+   },
+   {
+    "name": "Ricardo Quaresma",
+    "meets_criteria": true,
+    "actual_value": "203 assists, 130 goals"
+   },
+   {
+    "name": "Xavi Hernández",
+    "meets_criteria": true,
+    "actual_value": "232 assists, 125 goals"
+   },
+   {
+    "name": "Wayne Rooney",
+    "meets_criteria": false,
+    "actual_value": "133 assists, 366 goals"
+   },
+   {
+    "name": "Miroslav Klose",
+    "meets_criteria": false,
+    "actual_value": "32 assists, 301 goals"
+   },
+   {
+    "name": "Jermain Defoe",
+    "meets_criteria": false,
+    "actual_value": "37 assists, 325 goals"
+   },
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": false,
+    "actual_value": "175 assists, 411 goals"
+   },
+   {
+    "name": "Ole Gunnar Solskjaer",
+    "meets_criteria": false,
+    "actual_value": "60 assists, 192 goals"
+   },
+   {
+    "name": "Nani",
+    "meets_criteria": false,
+    "actual_value": "109 assists, 154 goals"
+   }
+  ],
+  "source": "TopBin player database (players.json)",
+  "verified_date": "2026-12-29"
  }
 ]
