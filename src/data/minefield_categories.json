@@ -10361,5 +10361,93 @@
   ],
   "source": "TopBin player database (players.json)",
   "verified_date": "2026-12-29"
+ },
+ {
+  "title": "Retired players with 50+ career assists",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "David Trezeguet",
+    "meets_criteria": true,
+    "actual_value": "60 assists"
+   },
+   {
+    "name": "Zinedine Zidane",
+    "meets_criteria": true,
+    "actual_value": "144 assists"
+   },
+   {
+    "name": "Rafael van der Vaart",
+    "meets_criteria": true,
+    "actual_value": "150 assists"
+   },
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": true,
+    "actual_value": "175 assists"
+   },
+   {
+    "name": "Filippo Inzaghi",
+    "meets_criteria": true,
+    "actual_value": "60 assists"
+   },
+   {
+    "name": "Carlos Tévez",
+    "meets_criteria": true,
+    "actual_value": "79 assists"
+   },
+   {
+    "name": "Roberto Carlos",
+    "meets_criteria": true,
+    "actual_value": "68 assists"
+   },
+   {
+    "name": "Florent Malouda",
+    "meets_criteria": true,
+    "actual_value": "73 assists"
+   },
+   {
+    "name": "Nicklas Bendtner",
+    "meets_criteria": true,
+    "actual_value": "62 assists"
+   },
+   {
+    "name": "Didier Drogba",
+    "meets_criteria": true,
+    "actual_value": "74 assists"
+   },
+   {
+    "name": "Diego Milito",
+    "meets_criteria": false,
+    "actual_value": "33 assists"
+   },
+   {
+    "name": "Mats Hummels",
+    "meets_criteria": false,
+    "actual_value": "31 assists"
+   },
+   {
+    "name": "Layvin Kurzawa",
+    "meets_criteria": false,
+    "actual_value": "33 assists"
+   },
+   {
+    "name": "Lucas Biglia",
+    "meets_criteria": false,
+    "actual_value": "33 assists"
+   },
+   {
+    "name": "Jan Vertonghen",
+    "meets_criteria": false,
+    "actual_value": "28 assists"
+   },
+   {
+    "name": "Diego Godín",
+    "meets_criteria": false,
+    "actual_value": "32 assists"
+   }
+  ],
+  "source": "TopBin player database (players.json)",
+  "verified_date": "2026-12-30"
  }
 ]
