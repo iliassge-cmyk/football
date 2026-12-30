@@ -11390,5 +11390,450 @@
   ],
   "source": "TopBin player database (players.json)",
   "verified_date": "2026-12-30"
+ },
+ {
+  "date": "2027-02-14",
+  "title": "Players who won a World Cup Golden Boot",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Eusébio",
+    "meets_criteria": true,
+    "actual_value": "1966, 9 goals"
+   },
+   {
+    "name": "Gerd Müller",
+    "meets_criteria": true,
+    "actual_value": "1970, 10 goals"
+   },
+   {
+    "name": "Mario Kempes",
+    "meets_criteria": true,
+    "actual_value": "1978, 6 goals"
+   },
+   {
+    "name": "Gary Lineker",
+    "meets_criteria": true,
+    "actual_value": "1986, 6 goals"
+   },
+   {
+    "name": "Davor Suker",
+    "meets_criteria": true,
+    "actual_value": "1998, 6 goals"
+   },
+   {
+    "name": "Ronaldo Nazário",
+    "meets_criteria": true,
+    "actual_value": "2002, 8 goals"
+   },
+   {
+    "name": "Miroslav Klose",
+    "meets_criteria": true,
+    "actual_value": "2006, 5 goals"
+   },
+   {
+    "name": "James Rodríguez",
+    "meets_criteria": true,
+    "actual_value": "2014, 6 goals"
+   },
+   {
+    "name": "Harry Kane",
+    "meets_criteria": true,
+    "actual_value": "2018, 6 goals"
+   },
+   {
+    "name": "Kylian Mbappé",
+    "meets_criteria": true,
+    "actual_value": "Won in 2022 and 2026"
+   },
+   {
+    "name": "Pelé",
+    "meets_criteria": false,
+    "actual_value": "Never a World Cup top scorer"
+   },
+   {
+    "name": "Lionel Messi",
+    "meets_criteria": false,
+    "actual_value": "Runner-up in 2022 and 2026 races"
+   },
+   {
+    "name": "Cristiano Ronaldo",
+    "meets_criteria": false,
+    "actual_value": "Never won it"
+   },
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": false,
+    "actual_value": "Never won it"
+   },
+   {
+    "name": "Romário",
+    "meets_criteria": false,
+    "actual_value": "5 goals in 1994, one short"
+   },
+   {
+    "name": "Neymar",
+    "meets_criteria": false,
+    "actual_value": "Never won it"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/FIFA_World_Cup_awards https://www.espn.com/soccer/story/_/id/49397919/kylian-mbappe-wins-golden-boot-2026-world-cup-lionel-messi-goalless-final",
+  "verified_date": "2026-12-30"
+ },
+ {
+  "date": "2027-02-15",
+  "title": "Players who captained their country to World Cup glory",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Bobby Moore",
+    "meets_criteria": true,
+    "actual_value": "England captain, 1966"
+   },
+   {
+    "name": "Carlos Alberto",
+    "meets_criteria": true,
+    "actual_value": "Brazil captain, 1970"
+   },
+   {
+    "name": "Franz Beckenbauer",
+    "meets_criteria": true,
+    "actual_value": "West Germany captain, 1974"
+   },
+   {
+    "name": "Diego Maradona",
+    "meets_criteria": true,
+    "actual_value": "Argentina captain, 1986"
+   },
+   {
+    "name": "Lothar Matthäus",
+    "meets_criteria": true,
+    "actual_value": "West Germany captain, 1990"
+   },
+   {
+    "name": "Dunga",
+    "meets_criteria": true,
+    "actual_value": "Brazil captain, 1994"
+   },
+   {
+    "name": "Didier Deschamps",
+    "meets_criteria": true,
+    "actual_value": "France captain, 1998"
+   },
+   {
+    "name": "Cafu",
+    "meets_criteria": true,
+    "actual_value": "Brazil captain, 2002"
+   },
+   {
+    "name": "Iker Casillas",
+    "meets_criteria": true,
+    "actual_value": "Spain captain, 2010"
+   },
+   {
+    "name": "Lionel Messi",
+    "meets_criteria": true,
+    "actual_value": "Argentina captain, 2022"
+   },
+   {
+    "name": "Pelé",
+    "meets_criteria": false,
+    "actual_value": "Won three, never as captain"
+   },
+   {
+    "name": "Johan Cruyff",
+    "meets_criteria": false,
+    "actual_value": "Lost the 1974 final"
+   },
+   {
+    "name": "Zinédine Zidane",
+    "meets_criteria": false,
+    "actual_value": "Captain in lost 2006 final"
+   },
+   {
+    "name": "Paolo Maldini",
+    "meets_criteria": false,
+    "actual_value": "Never won a World Cup"
+   },
+   {
+    "name": "Luka Modrić",
+    "meets_criteria": false,
+    "actual_value": "Lost the 2018 final"
+   },
+   {
+    "name": "Manuel Neuer",
+    "meets_criteria": false,
+    "actual_value": "Won 2014, but Lahm was captain"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_winning_captains https://en.wikipedia.org/wiki/FIFA_World_Cup",
+  "verified_date": "2026-12-30"
+ },
+ {
+  "date": "2027-02-16",
+  "title": "Players who won the Golden Boy award",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Wayne Rooney",
+    "meets_criteria": true,
+    "actual_value": "Golden Boy 2004"
+   },
+   {
+    "name": "Lionel Messi",
+    "meets_criteria": true,
+    "actual_value": "Golden Boy 2005"
+   },
+   {
+    "name": "Cesc Fàbregas",
+    "meets_criteria": true,
+    "actual_value": "Golden Boy 2006"
+   },
+   {
+    "name": "Sergio Agüero",
+    "meets_criteria": true,
+    "actual_value": "Golden Boy 2007"
+   },
+   {
+    "name": "Mario Balotelli",
+    "meets_criteria": true,
+    "actual_value": "Golden Boy 2010"
+   },
+   {
+    "name": "Paul Pogba",
+    "meets_criteria": true,
+    "actual_value": "Golden Boy 2013"
+   },
+   {
+    "name": "Erling Haaland",
+    "meets_criteria": true,
+    "actual_value": "Golden Boy 2020"
+   },
+   {
+    "name": "Pedri",
+    "meets_criteria": true,
+    "actual_value": "Golden Boy 2021"
+   },
+   {
+    "name": "Jude Bellingham",
+    "meets_criteria": true,
+    "actual_value": "Golden Boy 2023"
+   },
+   {
+    "name": "Lamine Yamal",
+    "meets_criteria": true,
+    "actual_value": "Golden Boy 2024"
+   },
+   {
+    "name": "Neymar",
+    "meets_criteria": false,
+    "actual_value": "Never won Golden Boy"
+   },
+   {
+    "name": "Vinícius Júnior",
+    "meets_criteria": false,
+    "actual_value": "Never won Golden Boy"
+   },
+   {
+    "name": "Phil Foden",
+    "meets_criteria": false,
+    "actual_value": "Never won Golden Boy"
+   },
+   {
+    "name": "Jamal Musiala",
+    "meets_criteria": false,
+    "actual_value": "Never won Golden Boy"
+   },
+   {
+    "name": "Bukayo Saka",
+    "meets_criteria": false,
+    "actual_value": "Never won Golden Boy"
+   },
+   {
+    "name": "Rodrygo",
+    "meets_criteria": false,
+    "actual_value": "Never won Golden Boy"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/Golden_Boy_(award)",
+  "verified_date": "2026-12-30"
+ },
+ {
+  "date": "2027-02-17",
+  "title": "Players who won the 2010 treble with Inter",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Javier Zanetti",
+    "meets_criteria": true,
+    "actual_value": "Captain in 2010"
+   },
+   {
+    "name": "Esteban Cambiasso",
+    "meets_criteria": true,
+    "actual_value": "Started 2010 CL final"
+   },
+   {
+    "name": "Wesley Sneijder",
+    "meets_criteria": true,
+    "actual_value": "Joined 2009, started CL final"
+   },
+   {
+    "name": "Samuel Eto'o",
+    "meets_criteria": true,
+    "actual_value": "Joined from Barcelona in 2009"
+   },
+   {
+    "name": "Diego Milito",
+    "meets_criteria": true,
+    "actual_value": "Scored twice in CL final"
+   },
+   {
+    "name": "Walter Samuel",
+    "meets_criteria": true,
+    "actual_value": "Started 2010 CL final"
+   },
+   {
+    "name": "Maicon",
+    "meets_criteria": true,
+    "actual_value": "Started 2010 CL final"
+   },
+   {
+    "name": "Dejan Stanković",
+    "meets_criteria": true,
+    "actual_value": "Came on in CL final"
+   },
+   {
+    "name": "Goran Pandev",
+    "meets_criteria": true,
+    "actual_value": "Started 2010 CL final"
+   },
+   {
+    "name": "Júlio César",
+    "meets_criteria": true,
+    "actual_value": "Goalkeeper in CL final"
+   },
+   {
+    "name": "Zlatan Ibrahimović",
+    "meets_criteria": false,
+    "actual_value": "Left for Barcelona in 2009"
+   },
+   {
+    "name": "Luís Figo",
+    "meets_criteria": false,
+    "actual_value": "Retired in 2009"
+   },
+   {
+    "name": "Hernán Crespo",
+    "meets_criteria": false,
+    "actual_value": "Left for Genoa in 2009"
+   },
+   {
+    "name": "Andrea Pirlo",
+    "meets_criteria": false,
+    "actual_value": "Played for AC Milan in 2009-10"
+   },
+   {
+    "name": "Roberto Carlos",
+    "meets_criteria": false,
+    "actual_value": "Left Inter in 1996"
+   },
+   {
+    "name": "Mauro Icardi",
+    "meets_criteria": false,
+    "actual_value": "Joined Inter in 2013"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/2010_UEFA_Champions_League_final https://www.wikipedia.com/wiki/2009%E2%80%9310_Inter_Milan_season https://www.inter.it/en/club/honours/champions-league",
+  "verified_date": "2026-12-30"
+ },
+ {
+  "date": "2027-02-18",
+  "title": "Players whose transfer broke the world record fee",
+  "criteria_description": null,
+  "tiles": [
+   {
+    "name": "Johan Cruyff",
+    "meets_criteria": true,
+    "actual_value": "Ajax to Barcelona, 1973"
+   },
+   {
+    "name": "Diego Maradona",
+    "meets_criteria": true,
+    "actual_value": "Record in 1982 and 1984"
+   },
+   {
+    "name": "Ruud Gullit",
+    "meets_criteria": true,
+    "actual_value": "PSV to AC Milan, 1987"
+   },
+   {
+    "name": "Ronaldo Nazário",
+    "meets_criteria": true,
+    "actual_value": "Record in 1996 and 1997"
+   },
+   {
+    "name": "Hernán Crespo",
+    "meets_criteria": true,
+    "actual_value": "Parma to Lazio, 2000"
+   },
+   {
+    "name": "Luís Figo",
+    "meets_criteria": true,
+    "actual_value": "Barcelona to Real Madrid, 2000"
+   },
+   {
+    "name": "Zinédine Zidane",
+    "meets_criteria": true,
+    "actual_value": "Juventus to Real Madrid, 2001"
+   },
+   {
+    "name": "Kaká",
+    "meets_criteria": true,
+    "actual_value": "AC Milan to Real Madrid, 2009"
+   },
+   {
+    "name": "Paul Pogba",
+    "meets_criteria": true,
+    "actual_value": "Juventus to Man United, 2016"
+   },
+   {
+    "name": "Neymar",
+    "meets_criteria": true,
+    "actual_value": "€222m to PSG, 2017"
+   },
+   {
+    "name": "Kylian Mbappé",
+    "meets_criteria": false,
+    "actual_value": "PSG fee was below Neymar's"
+   },
+   {
+    "name": "David Beckham",
+    "meets_criteria": false,
+    "actual_value": "2003 Real move, below Zidane fee"
+   },
+   {
+    "name": "Thierry Henry",
+    "meets_criteria": false,
+    "actual_value": "No move set a world record"
+   },
+   {
+    "name": "Andriy Shevchenko",
+    "meets_criteria": false,
+    "actual_value": "2006 Chelsea move, below record"
+   },
+   {
+    "name": "Ronaldinho",
+    "meets_criteria": false,
+    "actual_value": "2003 Barça move, below record"
+   },
+   {
+    "name": "Erling Haaland",
+    "meets_criteria": false,
+    "actual_value": "2022 City move, far below record"
+   }
+  ],
+  "source": "https://en.wikipedia.org/wiki/World_football_transfer_record",
+  "verified_date": "2026-12-30"
  }
 ]
