@@ -10,6 +10,7 @@ const korea = rect(0, 0, 60, 40, '#fff') + '<path d="M20 20a10 10 0 0 1 20 0" fi
 const ivory = v('#f77f00', '#fff', '#009e60')
 const czech = h('#fff', '#d7141a') + poly('0,0 30,20 0,40', '#11457e')
 const bosnia = rect(0, 0, 60, 40, '#002395') + poly('16,0 48,0 48,40', '#fecb00')
+const georgia = [13, 47].flatMap((x) => [8, 32].map((y) => rect(x - 3.5, y - 1, 7, 2, '#f00') + rect(x - 1, y - 3.5, 2, 7, '#f00'))).join('') // the four small crosses; without them it is England's flag
 
 const FLAGS = {
   Germany: h('#000', '#d00', '#ffce00'),
@@ -57,7 +58,7 @@ const FLAGS = {
   'Bosnia-Herzegovina': bosnia,
   Cameroon: v('#007a5e', '#ce1126', '#fcd116') + star(30, 20, 6, '#fcd116'),
   Hungary: h('#ce2939', '#fff', '#477050'),
-  Georgia: rect(0, 0, 60, 40, '#fff') + rect(26, 0, 8, 40, '#f00') + rect(0, 16, 60, 8, '#f00'),
+  Georgia: rect(0, 0, 60, 40, '#fff') + rect(26, 0, 8, 40, '#f00') + rect(0, 16, 60, 8, '#f00') + georgia,
   Slovakia: h('#fff', '#0b4ea2', '#ee1c25'),
   Slovenia: h('#fff', '#005da4', '#ed1c24'),
   Mali: v('#14b53a', '#fcd116', '#ce1126'),
