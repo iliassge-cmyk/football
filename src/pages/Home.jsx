@@ -11,16 +11,6 @@ import { useRankedStatus } from '../lib/useRankedStatus'
 
 const TODAY_GAMES = [
   {
-    to: '/game/guess-the-player',
-    name: 'Guess the Player',
-    tagline: 'Three players, four hints each. The fewer you need, the more points.',
-    icon: <ChartLineUp weight="fill" size={32} />,
-    badge: 'Ranked · Daily',
-    ranked: true,
-    statusKey: 'guess_the_player',
-    art: <GuessArt />,
-  },
-  {
     to: '/game/triple-challenge',
     name: 'Triple Challenge',
     tagline: 'One try per round, one point per match. Can you score 9?',
@@ -49,6 +39,16 @@ const TODAY_GAMES = [
     ranked: true,
     statusKey: 'minefield',
     art: <MinefieldArt />,
+  },
+  {
+    to: '/game/guess-the-player',
+    name: 'Guess the Player',
+    tagline: 'Three players, four hints each. The fewer you need, the more points.',
+    icon: <ChartLineUp weight="fill" size={32} />,
+    badge: 'Ranked · Daily',
+    ranked: true,
+    statusKey: 'guess_the_player',
+    art: <GuessArt />,
   },
 ]
 

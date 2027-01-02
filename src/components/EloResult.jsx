@@ -85,10 +85,10 @@ export default function EloResult({ delta, live = true }) {
 }
 
 const DAILY = [
-  { key: 'guess_the_player', name: 'Guess the Player', icon: ChartLineUp, to: '/game/guess-the-player' },
   { key: 'triple_challenge', name: 'Triple Challenge', icon: Target, to: '/game/triple-challenge' },
   { key: 'daily_top10', name: 'Daily Top 10', icon: Trophy, to: '/game/daily-top10' },
   { key: 'minefield', name: 'Minefield', icon: Bomb, to: '/game/minefield' },
+  { key: 'guess_the_player', name: 'Guess the Player', icon: ChartLineUp, to: '/game/guess-the-player' },
 ]
 
 /**

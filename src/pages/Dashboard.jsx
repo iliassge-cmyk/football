@@ -20,10 +20,10 @@ import { useNoIndex } from '../lib/useNoIndex'
 
 const RUN_GAMES = ['goal_duel', 'market_value_duel', 'assist_duel', 'transfer_duel', 'guess_the_year']
 const DAILY = [
-  { key: 'guess_the_player', short: 'Guess', name: 'Guess the Player', to: '/game/guess-the-player', icon: ChartLineUp },
   { key: 'triple_challenge', short: 'Triple', name: 'Triple Challenge', to: '/game/triple-challenge', icon: Target },
   { key: 'daily_top10', short: 'Top 10', name: 'Daily Top 10', to: '/game/daily-top10', icon: Trophy },
   { key: 'minefield', short: 'Minefield', name: 'Minefield', to: '/game/minefield', icon: Bomb },
+  { key: 'guess_the_player', short: 'Guess', name: 'Guess the Player', to: '/game/guess-the-player', icon: ChartLineUp },
 ]
 const GRID_DAYS = 14
 
